@@ -1,0 +1,45 @@
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@200;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Foldit:wght@100;200;300;400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@100;200;300;400;500;600;700;800;900&family=Foldit:wght@100;200;300;400;500;600;700;800;900&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: "Oswald", system-ui, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    scroll-behavior: smooth;
+  }
+  .brand {
+    font-family: 'Foldit', sans-serif;
+  }
+}
+
+@layer utilities {
+
+  .masonry {
+    column-gap: 1.5em;
+    column-count: 1;
+  }
+
+  .masonry-sm {
+    column-gap: 1.5em;
+    column-count: 2;
+  }
+
+  .masonry-md {
+    column-gap: 1.5em;
+    column-count: 3;
+  }
+
+  .break-inside {
+    break-inside: avoid;
+  }
+
+
+}

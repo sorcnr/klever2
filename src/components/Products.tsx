@@ -1,0 +1,27 @@
+import React from 'react'
+import mas1 from '../img/masonry (1).png'
+import mas2 from '../img/masonry (2).png'
+import mas3 from '../img/masonry (3).png'
+import mas4 from '../img/masonry (4).png'
+import mas5 from '../img/masonry (5).png'
+
+function Products() {
+    return (
+        <div className='max-w-[1440px] h- m-auto py-16 px-4 grid lg:grid-cols-2 gap-4 bg-web-50' id='products'>
+            <div className='grid grid-cols-2 grid-rows-6 h-[80vh]'> 
+                <img className='row-span-3 object-cover h-full w-full p-2' src={mas1} alt="" />
+                <img className='row-span-2 object-cover h-full w-full p-2' src={mas2} alt="" />
+                <img className='row-span-2 object-cover h-full w-full p-2' src={mas3} alt="" />
+                <img className='row-span-3 object-cover h-full w-full p-2' src={mas4} alt="" />
+                <img className='row-span-2 object-cover h-full w-full p-2' src={mas5} alt="" />
+            </div>
+            <div className='flex flex-col w-full justify-center lg:pr-5'>
+                <h2 className='font-menu font-bold text-3xl md:text-5xl text-web-200'>Her Durumda Şık ve Güçlü</h2>
+                <p className='font-medium my-6 pl-4 text-web-300'>Lorem ipsum dolor sit amet consectetur adipisicing elit. Non, voluptatem!</p>
+                <p className='font-light text-justify pl-4 text-web-300'>Lorem ipsum dolor sit amet consectetur adipisicing elit. Facere, id tenetur earum at aspernatur doloremque vitae libero incidunt molestias. Reprehenderit aut quo ipsam deserunt autem facilis suscipit dignissimos voluptatum dolorum!</p>
+            </div>
+        </div>
+    )
+}
+
+export default Products
