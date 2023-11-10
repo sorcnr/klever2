@@ -1,4 +1,4 @@
-import React from 'react'
+
 import mas1 from '../img/masonry (1).png'
 import mas2 from '../img/masonry (2).png'
 import mas3 from '../img/masonry (3).png'

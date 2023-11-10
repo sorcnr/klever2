@@ -1,4 +1,4 @@
-import React from 'react'
+
 import { Carousel } from "@material-tailwind/react";
 import s1 from '../img/slide (1).png'
 import s2 from '../img/slide (2).png'
