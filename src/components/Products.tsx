@@ -4,16 +4,17 @@ import mas2 from '../img/masonry (2).png'
 import mas3 from '../img/masonry (3).png'
 import mas4 from '../img/masonry (4).png'
 import mas5 from '../img/masonry (5).png'
+import { LazyLoadImage } from "react-lazy-load-image-component";
 
 function Products() {
     return (
         <div className='max-w-[1440px] h- m-auto py-16 px-4 grid lg:grid-cols-2 gap-4 bg-web-50' id='products'>
             <div className='grid grid-cols-2 grid-rows-6 h-[80vh]'> 
-                <img className='row-span-3 object-cover h-full w-full p-2' src={mas1} alt="" />
-                <img className='row-span-2 object-cover h-full w-full p-2' src={mas2} alt="" />
-                <img className='row-span-2 object-cover h-full w-full p-2' src={mas3} alt="" />
-                <img className='row-span-3 object-cover h-full w-full p-2' src={mas4} alt="" />
-                <img className='row-span-2 object-cover h-full w-full p-2' src={mas5} alt="" />
+                <LazyLoadImage className='row-span-3 object-cover h-full w-full p-2' src={mas1} alt="" />
+                <LazyLoadImage className='row-span-2 object-cover h-full w-full p-2' src={mas2} alt="" />
+                <LazyLoadImage className='row-span-2 object-cover h-full w-full p-2' src={mas3} alt="" />
+                <LazyLoadImage className='row-span-3 object-cover h-full w-full p-2' src={mas4} alt="" />
+                <LazyLoadImage className='row-span-2 object-cover h-full w-full p-2' src={mas5} alt="" />
             </div>
             <div className='flex flex-col w-full justify-center lg:pr-5'>
                 <h2 className='font-menu font-bold text-3xl md:text-5xl text-web-200'>Her Durumda Şık ve Güçlü</h2>

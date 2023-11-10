@@ -4,7 +4,7 @@ import s1 from '../img/slide (1).png'
 import s2 from '../img/slide (2).png'
 import s3 from '../img/slide (3).png'
 import s4 from '../img/slide (4).png'
-
+import { LazyLoadImage } from "react-lazy-load-image-component";
 
 function ImageSlider() {
     return (
@@ -21,22 +21,22 @@ function ImageSlider() {
                     ))} </div>
             )}
         >
-            <img
+            <LazyLoadImage
                 src={s1}
                 alt="image 1"
                 className="h-full w-full object-cover"
             />
-            <img
+            <LazyLoadImage
                 src={s2}
                 alt="image 2"
                 className="h-full w-full object-cover"
             />
-            <img
+            <LazyLoadImage
                 src={s3}
                 alt="image 3"
                 className="h-full w-full object-cover"
             />
-            <img
+            <LazyLoadImage
                 src={s4}
                 alt="image 4"
                 className="h-full w-full object-cover"
