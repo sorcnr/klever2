@@ -11,7 +11,7 @@ export default withMT({
 
     extend: {
       backgroundImage: {
-        'par1': 'url("src\\img\burcakyarin_a_lifestyle_shot_for_work_uniform_collection_e0334de1-43de-4444-9bbc-ec7306271b09.png")'
+        'par1': 'url("src\\img\burcakyarin_a_lifestyle_shot_for_work_uniform_collection_e0334de1-43de-4444-9bbc-ec7306271b09.jpg")'
       },
       fontFamily:{
         menu: ["Caveat"],

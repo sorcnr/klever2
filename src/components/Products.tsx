@@ -1,14 +1,14 @@
 
-import mas1 from '../img/masonry (1).png'
-import mas2 from '../img/masonry (2).png'
-import mas3 from '../img/masonry (3).png'
-import mas4 from '../img/masonry (4).png'
-import mas5 from '../img/masonry (5).png'
+import mas1 from '../img/masonry (1).jpg'
+import mas2 from '../img/masonry (2).jpg'
+import mas3 from '../img/masonry (3).jpg'
+import mas4 from '../img/masonry (4).jpg'
+import mas5 from '../img/masonry (5).jpg'
 import { LazyLoadImage } from "react-lazy-load-image-component";
 
 function Products() {
     return (
-        <div className='max-w-[1440px] h- m-auto py-16 px-4 grid lg:grid-cols-2 gap-4 bg-web-50' id='products'>
+        <div className='max-w-[1440px] h-auto m-auto py-16 px-4 grid lg:grid-cols-2 gap-4 bg-web-50' id='products'>
             <div className='grid grid-cols-2 grid-rows-6 h-[80vh]'> 
                 <LazyLoadImage className='row-span-3 object-cover h-full w-full p-2' src={mas1} alt="" />
                 <LazyLoadImage className='row-span-2 object-cover h-full w-full p-2' src={mas2} alt="" />

@@ -1,9 +1,9 @@
 
 import { Carousel } from "@material-tailwind/react";
-import s1 from '../img/slide (1).png'
-import s2 from '../img/slide (2).png'
-import s3 from '../img/slide (3).png'
-import s4 from '../img/slide (4).png'
+import s1 from '../img/slide (1).jpg'
+import s2 from '../img/slide (2).jpg'
+import s3 from '../img/slide (3).jpg'
+import s4 from '../img/slide (4).jpg'
 import { LazyLoadImage } from "react-lazy-load-image-component";
 
 function ImageSlider() {
