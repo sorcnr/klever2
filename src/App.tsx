@@ -1,4 +1,4 @@
-import { NavbarComponent, InfoSection, Footer, Products, ImageSlider, SloganImage1, SloganImage2 } from "./components";
+import { NavbarComponent, InfoSection, Footer, Products, ImageSlider, SloganImage1, SloganImage2, SloganImage3 } from "./components";
 import par1 from "./img/burcakyarin_a_group_of_people_working_on_construction_with_unif_2e92bc52-87ac-4bca-a388-311521e5d7c4.jpg";
 //import InfoSection from './components/InfoSection.tsx';
 import {
@@ -39,9 +39,12 @@ function HomePage() {
 
       </div>
       <SloganImage1 />
-      <SloganImage2 />
+      
+      
       <InfoSection />
+      <SloganImage2 />
       <Products />
+      <SloganImage3 />
       <ImageSlider />
     </div>
   )

@@ -5,6 +5,7 @@ import Products from './Products'
 import ImageSlider from './ImageSlider'
 import SloganImage1 from './SloganImage1'
 import SloganImage2 from './SloganImage2'
+import SloganImage3 from './SloganImage3'
 
 
 export {
@@ -15,5 +16,6 @@ export {
     ImageSlider,
     SloganImage1,
     SloganImage2,
+    SloganImage3
     
 }
