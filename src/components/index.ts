@@ -3,11 +3,17 @@ import NavbarComponent from './Navbar';
 import Footer from './Footer'
 import Products from './Products'
 import ImageSlider from './ImageSlider'
+import SloganImage1 from './SloganImage1'
+import SloganImage2 from './SloganImage2'
+
 
 export {
     InfoSection,
     NavbarComponent,
     Footer,
     Products,
-    ImageSlider
+    ImageSlider,
+    SloganImage1,
+    SloganImage2,
+    
 }

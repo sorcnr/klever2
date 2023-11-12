@@ -1,4 +1,4 @@
-import React from 'react'
+import React from 'react';
 import {
     Navbar,
     Collapse,
@@ -7,35 +7,41 @@ import {
 } from "@material-tailwind/react";
 import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/outline";
 
-function NavList() {
+function NavList({ onClose }: { onClose: () => void }) {
     const scrollToSection = (sectionId: string) => {
         const section = document.getElementById(sectionId);
         if (section) {
             section.scrollIntoView({
                 behavior: 'smooth',
+                
             });
+
+            // Delay the collapse until after the scroll animation completes
+            setTimeout(() => {
+                onClose(); // Close the navigation after clicking a link
+            }, 500); // Adjust the timeout duration as needed
         }
     };
 
     return (
         <ul className="my-2 flex flex-col gap-2 lg:mb-0 lg:mt-0 lg:flex-row lg:items-center lg:gap-6 text-web-50 font-menu cursor-pointer">
-            <li className="p-1 font-menu ">
+            <li className="p-1 font-menu">
                 <a  onClick={() => scrollToSection('info')} className="flex items-center hover:text-web-300 transition-colors text-xl">
                     Hakkımızda
                 </a>
             </li>
             <li className="p-1 font-menu">
-                <a  onClick={() => scrollToSection('products')} className="flex items-center hover:text-web-300 transition-colors text-xl">
+                <a onClick={() => scrollToSection('products')} className="flex items-center hover:text-web-300 transition-colors text-xl">
                     Ürünler
                 </a>
             </li>
             <li className="p-1 font-menu">
-                <a  onClick={() => scrollToSection('ref')} className="flex items-center hover:text-web-300 transition-colors text-xl">
+                <a onClick={() => scrollToSection('ref')} className="flex items-center hover:text-web-300 transition-colors text-xl">
                     Referanslar
                 </a>
             </li>
             <li className="p-1 font-menu">
-                <a  onClick={() => scrollToSection('contact')} className="flex items-center hover:text-web-300 transition-colors text-xl">
+                <a onClick={() => scrollToSection('contact')} className="flex items-center hover:text-web-300 transition-colors text-xl">
                     İletişim
                 </a>
             </li>
@@ -44,32 +50,43 @@ function NavList() {
 }
 
 function NavbarComponent() {
-
     const [openNav, setOpenNav] = React.useState(false);
 
     const handleWindowResize = () =>
         window.innerWidth >= 960 && setOpenNav(false);
 
+    const handleNavbarClickOutside = () => {
+        if (openNav) {
+            setOpenNav(false);
+        }
+    };
+
     React.useEffect(() => {
         window.addEventListener("resize", handleWindowResize);
+        window.addEventListener("click", handleNavbarClickOutside);
 
         return () => {
             window.removeEventListener("resize", handleWindowResize);
+            window.removeEventListener("click", handleNavbarClickOutside);
         };
-    }, []);
+    }, [openNav]);
+
     return (
-        <Navbar className="fixed top-0 z-10 mx-auto w-full px-6 py-3 m-0 rounded-none border-none drop-shadow-xl   !bg-web-200 !text-white">
+        <Navbar
+            className="fixed top-0 z-10 mx-auto w-[100vw] px-6 py-3 m-0 rounded-none border-none drop-shadow-xl !bg-web-200"
+            onClick={(e) => e.stopPropagation()}
+        >
             <div className="flex items-center justify-between text-web-50">
                 <Typography
                     as="a"
-                    href="#"
+                    href="/"
                     variant="h6"
                     className="mr-4 cursor-pointer py-1.5 text-4xl font-brand"
                 >
                     BURCHA
                 </Typography>
                 <div className="hidden lg:block">
-                    <NavList />
+                    <NavList onClose={() => setOpenNav(false)} />
                 </div>
                 <IconButton
                     variant="text"
@@ -85,10 +102,10 @@ function NavbarComponent() {
                 </IconButton>
             </div>
             <Collapse open={openNav}>
-                <NavList />
+                <NavList onClose={() => setOpenNav(false)} />
             </Collapse>
         </Navbar>
-    )
+    );
 }
 
-export default NavbarComponent
+export default NavbarComponent;
