@@ -1,4 +1,4 @@
-import React from 'react'
+
 import s1 from '../img/slogan3.jpg'
 function SloganImage3() {
   return (

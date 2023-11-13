@@ -1,5 +1,5 @@
 
-import { Carousel } from "@material-tailwind/react";
+
 import s1 from '../img/slide (1).jpg'
 import s2 from '../img/slide (2).jpg'
 import s3 from '../img/slide (3).jpg'
@@ -8,24 +8,21 @@ import { LazyLoadImage } from "react-lazy-load-image-component";
 import { Navigation, EffectCube } from 'swiper/modules';
 // Import Swiper React components
 import { Swiper, SwiperSlide } from 'swiper/react';
-import { Swiper as SwiperType } from 'swiper';
+
 
 // Import Swiper styles
 import 'swiper/css';
 import 'swiper/css/effect-cube';
 import 'swiper/css/pagination';
 import 'swiper/css/navigation';
-import { useState } from "react";
+
 
 
 function ImageSlider() {
-    const [thumbsSwiper, setThumbsSwiper] = useState<SwiperType | null>(null);
+    
 
-    const handleThumbsSwiper = (swiper: SwiperType) => {
-        if (swiper && swiper !== thumbsSwiper) {
-            setThumbsSwiper(swiper);
-        }
-    };
+    
+    
     return (
         <div>
 

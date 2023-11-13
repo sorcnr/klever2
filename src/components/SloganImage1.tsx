@@ -1,4 +1,4 @@
-import React from 'react'
+
 import s1 from '../img/burcakyarin_Tailors_meticulously_creating_uniforms_in_a_retro-f_34809a56-6cd1-409b-9507-5cc7058865a4.jpg'
 function SloganImage1() {
   return (

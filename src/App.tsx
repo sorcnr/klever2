@@ -6,8 +6,7 @@ import {
   Route,
   Outlet,
   ReactLocation,
-  Link,
-  useMatch,
+  
 } from "react-location";
 
 const routes: Route[] = [
