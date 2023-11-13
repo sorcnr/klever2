@@ -6,6 +6,7 @@ import ImageSlider from './ImageSlider'
 import SloganImage1 from './SloganImage1'
 import SloganImage2 from './SloganImage2'
 import SloganImage3 from './SloganImage3'
+import ContactForm from './ContactForm'
 
 
 export {
@@ -16,6 +17,7 @@ export {
     ImageSlider,
     SloganImage1,
     SloganImage2,
-    SloganImage3
+    SloganImage3,
+    ContactForm
     
 }

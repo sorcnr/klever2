@@ -17,7 +17,7 @@ function Products() {
                 <LazyLoadImage className='row-span-2 object-cover h-full w-full p-2' src={mas5} alt="" />
             </div>
             <div className='flex flex-col w-full justify-center lg:pr-5'>
-                <h2 className='font-menu font-bold text-3xl md:text-5xl text-web-200'>Her Durumda Şık ve Güçlü</h2>
+                <h2 className='font-menu font-bold text-4xl md:text-5xl text-web-200'>Şık ve Güçlü</h2>
                 <p className='font-medium my-6 pl-4 text-web-300'>Tarzınızı Her Durumda Konuşturun.</p>
                 <p className='font-light text-justify pl-4 text-web-300'>Her durumda şıklığı ve gücü bir araya getiren tasarımlarımız, kendine güvenen ve stil sahibi bireyleri hedefler. Gündelik hayatın koşturmacasında, özel anlarda veya iş hayatında; giydiğinizde sadece şık değil, aynı zamanda güçlü hissetmenizi sağlıyoruz. Tarzınızı yansıtan parçalarımız, her durumda size özgüven ve zarafet katarken, güçlü duruşunuzla öne çıkmanıza olanak tanır. Unutulmaz bir izlenim bırakmak için her detayı özenle düşündük ve "Her Durumda Şık ve Güçlü" mottosuyla size özel koleksiyonlar oluşturduk.</p>
             </div>
