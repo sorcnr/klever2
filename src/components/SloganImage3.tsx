@@ -6,7 +6,7 @@ function SloganImage3() {
           {/* Image column */}
           <div className="w-1/2 lg-max:w-full">
               <img src={s1} alt="Image" className="w-full h-auto rounded-none" />
-              <div className="absolute top-0 left-[46vw] h-full w-[75px]  bg-web-200 border-r-web-300 border-r-[10px]  transform -skew-x-12 lg-max:hidden"></div>
+              <div className="absolute top-0 left-[46vw] h-full w-[100px]  bg-web-200 border-r-web-300 border-r-[10px]  transform -skew-x-12 lg-max:hidden"></div>
           </div>
 
           {/* Line with 75-degree angle using ::after */}

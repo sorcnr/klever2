@@ -73,7 +73,7 @@ function NavbarComponent() {
 
     return (
         <Navbar
-            className="fixed top-0 z-10 mx-auto w-[100vw] px-6 py-3 m-0 rounded-none border-none drop-shadow-xl !bg-web-200"
+            className="fixed top-0 z-10 mx-auto !w-full px-6 py-3 m-0 rounded-none border-none drop-shadow-xl !bg-web-200"
             onClick={(e) => e.stopPropagation()}
         >
             <div className="flex items-center justify-between text-web-50">
@@ -81,7 +81,7 @@ function NavbarComponent() {
                     as="a"
                     href="/"
                     variant="h6"
-                    className="mr-4 cursor-pointer py-1.5 text-4xl font-brand"
+                    className="mr-4 cursor-pointer py-1.5 text-4xl font-brand border-none"
                 >
                     BURCHA
                 </Typography>

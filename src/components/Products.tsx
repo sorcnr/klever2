@@ -1,28 +1,76 @@
+import{ useState } from 'react';
+import { LazyLoadImage } from 'react-lazy-load-image-component';
+import Modal from 'react-modal';
 
-import mas1 from '../img/masonry (1).jpg'
-import mas2 from '../img/masonry (2).jpg'
-import mas3 from '../img/masonry (3).jpg'
-import mas4 from '../img/masonry (4).jpg'
-import mas5 from '../img/masonry (5).jpg'
-import { LazyLoadImage } from "react-lazy-load-image-component";
+import mas1 from '../img/masonry (1).jpg';
+import mas2 from '../img/masonry (2).jpg';
+import mas3 from '../img/masonry (3).jpg';
+import mas4 from '../img/masonry (4).jpg';
+import mas5 from '../img/masonry (5).jpg';
+
+Modal.setAppElement('#root'); // Set the root element for accessibility
+
+
 
 function Products() {
+    const [modalIsOpen, setModalIsOpen] = useState(false);
+    const [selectedImage, setSelectedImage] = useState<string | null>(null);
+
+    const openModal = (image: string) => {
+        setSelectedImage(image);
+        setModalIsOpen(true);
+    };
+
+    const closeModal = () => {
+        setSelectedImage(null);
+        setModalIsOpen(false);
+    };
+
+    const images = [mas1, mas2, mas3, mas4, mas5];
+
     return (
         <div className='max-w-[1440px] h-auto m-auto py-16 px-4 grid lg:grid-cols-2 gap-4 bg-web-50' id='products'>
-            <div className='grid grid-cols-2 grid-rows-6 h-[80vh]'> 
-                <LazyLoadImage className='row-span-3 object-cover h-full w-full p-2' src={mas1} alt="" />
-                <LazyLoadImage className='row-span-2 object-cover h-full w-full p-2' src={mas2} alt="" />
-                <LazyLoadImage className='row-span-2 object-cover h-full w-full p-2' src={mas3} alt="" />
-                <LazyLoadImage className='row-span-3 object-cover h-full w-full p-2' src={mas4} alt="" />
-                <LazyLoadImage className='row-span-2 object-cover h-full w-full p-2' src={mas5} alt="" />
+            <div className='grid grid-cols-2 grid-rows-6 h-[80vh]'>
+                {images.map((image, index) => (
+                    <LazyLoadImage
+                        key={index}
+                        className={`object-cover h-full w-full p-2 cursor-pointer ${index % 2 === 1 ? 'row-span-3' : 'row-span-2'}`}
+                        src={image}
+                        alt=''
+                        onClick={() => openModal(image)}
+                    />
+                ))}
             </div>
             <div className='flex flex-col w-full justify-center lg:pr-5'>
                 <h2 className='font-menu font-bold text-4xl md:text-5xl text-web-200'>Şık ve Güçlü</h2>
                 <p className='font-medium my-6 pl-4 text-web-300'>Tarzınızı Her Durumda Konuşturun.</p>
-                <p className='font-light text-justify pl-4 text-web-300'>Her durumda şıklığı ve gücü bir araya getiren tasarımlarımız, kendine güvenen ve stil sahibi bireyleri hedefler. Gündelik hayatın koşturmacasında, özel anlarda veya iş hayatında; giydiğinizde sadece şık değil, aynı zamanda güçlü hissetmenizi sağlıyoruz. Tarzınızı yansıtan parçalarımız, her durumda size özgüven ve zarafet katarken, güçlü duruşunuzla öne çıkmanıza olanak tanır. Unutulmaz bir izlenim bırakmak için her detayı özenle düşündük ve "Her Durumda Şık ve Güçlü" mottosuyla size özel koleksiyonlar oluşturduk.</p>
+                <p className='font-light text-justify pl-4 text-web-300'>
+                    Her durumda şıklığı ve gücü bir araya getiren tasarımlarımız, kendine güvenen ve stil sahibi bireyleri hedefler.
+                    Gündelik hayatın koşturmacasında, özel anlarda veya iş hayatında; giydiğinizde sadece şık değil, aynı zamanda güçlü
+                    hissetmenizi sağlıyoruz. Tarzınızı yansıtan parçalarımız, her durumda size özgüven ve zarafet katarken, güçlü
+                    duruşunuzla öne çıkmanıza olanak tanır. Unutulmaz bir izlenim bırakmak için her detayı özenle düşündük ve "Her
+                    Durumda Şık ve Güçlü" mottosuyla size özel koleksiyonlar oluşturduk.
+                </p>
             </div>
+
+            {/* Modal for fullscreen image */}
+            <Modal
+                isOpen={modalIsOpen}
+                onRequestClose={closeModal}
+                contentLabel='Fullscreen Image Modal'
+                className="bg-web-50  g-modal"
+            >
+                {selectedImage && (
+                    <LazyLoadImage
+                        className='object-contain max-h-full max-w-full cursor-pointer'
+                        src={selectedImage}
+                        alt=''
+                        onClick={closeModal}
+                    />
+                )}
+            </Modal>
         </div>
-    )
+    );
 }
 
-export default Products
+export default Products;

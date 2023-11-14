@@ -4,7 +4,7 @@ function ContactForm() {
   return (
       <section className="bg-web-50 " id="contact">
           <div className="py-8 lg:py-16 px-4 mx-auto max-w-screen-md">
-              <h2 className="mb-4 text-4xl tracking-tight font-extrabold text-center text-web-300 dark:text-white">Bize Ulaşın!</h2>
+              <h2 className="mb-4 text-4xl tracking-tight font-extrabold text-center font-menu text-web-300 dark:text-white">Bize Ulaşın!</h2>
               <p className="mb-8 lg:mb-16 font-thin text-center text-web-300 dark:text-gray-400 ">Sizi dinlemek ve sizin için özel tasarımlar hayata geçirmek için buradayız. İletişim formumuz aracılığıyla bize ulaşın ve isteklerinizi bizimle paylaşın. Her bir talebiniz, özel bir ilgiyle karşılanacak ve sizin için en uygun giyim çözümleriyle buluşturulacaktır. Bizimle iletişime geçin, tarzınıza ve ihtiyaçlarınıza uygun giyim deneyimine adım atın.</p>
               <form action="#" className="space-y-8">
                   <div>

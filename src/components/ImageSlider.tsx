@@ -4,6 +4,8 @@ import s1 from '../img/slide (1).jpg'
 import s2 from '../img/slide (2).jpg'
 import s3 from '../img/slide (3).jpg'
 import s4 from '../img/slide (4).jpg'
+import s5 from '../img/slide (5).jpg'
+import s6 from '../img/slide (6).jpg'
 import { LazyLoadImage } from "react-lazy-load-image-component";
 import { Navigation, EffectCube } from 'swiper/modules';
 // Import Swiper React components
@@ -19,12 +21,12 @@ import 'swiper/css/navigation';
 
 
 function ImageSlider() {
-    
 
-    
-    
+
+
+
     return (
-        <div>
+        <div className='z-3'>
 
             <Swiper
                 loop={true}
@@ -37,10 +39,10 @@ function ImageSlider() {
                     shadowOffset: 20,
                     shadowScale: 0.94,
                 }}
-                pagination={true}
+
                 modules={[Navigation, EffectCube]}
                 autoplay={{
-                    delay: 2500,
+                    delay: 1500,
                     disableOnInteraction: false,
                 }}
                 className="bg-web-50 w-full"
@@ -65,10 +67,20 @@ function ImageSlider() {
                     alt="image 4"
                     className="h-full w-full object-cover"
                 /></SwiperSlide>
+                <SwiperSlide><LazyLoadImage
+                    src={s5}
+                    alt="image 5"
+                    className="h-full w-full object-cover"
+                /></SwiperSlide>
+                <SwiperSlide><LazyLoadImage
+                    src={s6}
+                    alt="image 6"
+                    className="h-full w-full object-cover"
+                /></SwiperSlide>
 
             </Swiper>
 
-           
+
         </div >
     )
 }

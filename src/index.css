@@ -19,6 +19,15 @@
     font-family: 'Foldit', sans-serif;
   }
 }
+@layer components {
+  .g-modal {
+    position: absolute;
+    top: 55%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+  }
+}
 
 /* width */
 ::-webkit-scrollbar {

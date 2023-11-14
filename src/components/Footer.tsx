@@ -3,16 +3,20 @@ import { Typography } from "@material-tailwind/react";
 
 const LINKS = [
     {
-        title: "Product",
-        items: ["Overview", "Features", "Solutions", "Tutorials"],
+        title: "Otel & Restauran",
+        items: ["Ön Büro & Resepsiyon Takımları ", "Garson & Servis Ekibi Takımları ", "Kat Görevlisi takımları "],
     },
     {
-        title: "Company",
-        items: ["About us", "Careers", "Press", "News"],
+        title: "Endüstriyel İş Elbiseleri ",
+        items: ["İş pantolonları ", "teknik ekip kıyafetleri", "iş yelekleri", "t-shirt & sweatshirt", "polar ceket"],
     },
     {
-        title: "Resource",
-        items: ["Blog", "Newsletter", "Events", "Help center"],
+        title: "Okul",
+        items: ["öğrenci üniformaları ", "yılsonu gösteri kıyafetleri ", "kep & cüppe ", "okul personel kıyafetleri"],
+    },
+    {
+        title: "Medikal",
+        items: ["Doktor önlükleri ", "Ameliyat takımları ", "Hasta kıyafetleri "],
     },
 ];
 const currentYear = new Date().getFullYear();
@@ -41,13 +45,13 @@ function Footer() {
                             </p>
                         </div>
                     </div>
-                    <div className="grid grid-cols-3 justify-between gap-4">
+                    <div className="grid grid-cols-4 justify-between gap-2">
                         {LINKS.map(({ title, items }) => (
                             <ul key={title}>
                                 <Typography
                                     variant="small"
 
-                                    className="mb-3 font-medium opacity-40 text-web-50 font-menu"
+                                    className="mb-3 font-medium opacity-40 text-web-50 font-menu capitalize"
                                 >
                                     {title}
                                 </Typography>
@@ -57,7 +61,7 @@ function Footer() {
                                             as="a"
                                             href="#"
 
-                                            className="py-1.5 font-normal transition-colors text-web-50 hover:text-web-200 font-menu"
+                                            className="py-1.5 font-normal transition-colors text-web-50 hover:text-web-200 font-menu capitalize"
                                         >
                                             {link}
                                         </Typography>
