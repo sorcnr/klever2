@@ -1,5 +1,7 @@
-import{ useState } from 'react';
+import  { useState } from 'react';
 import { LazyLoadImage } from 'react-lazy-load-image-component';
+
+
 import Modal from 'react-modal';
 
 import mas1 from '../img/masonry (1).jpg';
@@ -9,7 +11,6 @@ import mas4 from '../img/masonry (4).jpg';
 import mas5 from '../img/masonry (5).jpg';
 
 Modal.setAppElement('#root'); // Set the root element for accessibility
-
 
 
 function Products() {
@@ -29,19 +30,22 @@ function Products() {
     const images = [mas1, mas2, mas3, mas4, mas5];
 
     return (
-        <div className='max-w-[1440px] h-auto m-auto py-16 px-4 grid lg:grid-cols-2 gap-4 bg-web-50' id='products'>
-            <div className='grid grid-cols-2 grid-rows-6 h-[80vh]'>
+        <div className='max-w-[1440px] h-auto m-auto py-16 px-1 lg:px-4 grid lg:grid-cols-2 gap-4 bg-web-50' id='products'>
+            <div className='grid grid-cols-2 gap-1 md:gap-4 '>
                 {images.map((image, index) => (
-                    <LazyLoadImage
-                        key={index}
-                        className={`object-cover h-full w-full p-2 cursor-pointer ${index % 2 === 1 ? 'row-span-3' : 'row-span-2'}`}
-                        src={image}
-                        alt=''
-                        onClick={() => openModal(image)}
-                    />
+                    <div key={index} className={`${index % 2 === 1 ? 'row-span-3' : 'row-span-2'} object-cover`}>
+                        
+                        <LazyLoadImage
+                            className={`object-cover h-full w-auto p-2 cursor-pointer `}
+                            src={image}
+                            alt=''
+                            onClick={() => openModal(image)}
+                            onLoad={() => setModalIsOpen(false)}
+                        />
+                    </div>
                 ))}
             </div>
-            <div className='flex flex-col w-full justify-center lg:pr-5'>
+            <div className='flex flex-col w-full justify-center gap-4 lg:pr-5'>
                 <h2 className='font-menu font-bold text-4xl md:text-5xl text-web-200'>Şık ve Güçlü</h2>
                 <p className='font-medium my-6 pl-4 text-web-300'>Tarzınızı Her Durumda Konuşturun.</p>
                 <p className='font-light text-justify pl-4 text-web-300'>
@@ -54,12 +58,7 @@ function Products() {
             </div>
 
             {/* Modal for fullscreen image */}
-            <Modal
-                isOpen={modalIsOpen}
-                onRequestClose={closeModal}
-                contentLabel='Fullscreen Image Modal'
-                className="bg-web-50  g-modal"
-            >
+            <Modal isOpen={modalIsOpen} onRequestClose={closeModal} contentLabel='Fullscreen Image Modal' className="bg-web-50  g-modal">
                 {selectedImage && (
                     <LazyLoadImage
                         className='object-contain max-h-full max-w-full cursor-pointer'

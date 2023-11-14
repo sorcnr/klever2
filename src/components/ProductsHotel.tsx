@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import {  useState } from 'react';
 import Modal from 'react-modal';
 import { LazyLoadImage } from 'react-lazy-load-image-component';
 
@@ -11,10 +11,10 @@ import mas5 from '../img/otel (5).jpg';
 Modal.setAppElement('#root'); // Set the root element for accessibility
 
 
-
 function ProductsHotel() {
     const [modalIsOpen, setModalIsOpen] = useState(false);
     const [selectedImage, setSelectedImage] = useState<string | null>(null);
+  
 
     const openModal = (image: string) => {
         setSelectedImage(image);
@@ -39,39 +39,40 @@ function ProductsHotel() {
             <div className='grid grid-rows-2 grid-cols-1 w-full'>
                 <div className='grid sm:grid-cols-2 grid-cols-1'>
                     {images.slice(0, 2).map((image, index) => (
-                        <LazyLoadImage
-                            key={index}
-                            className='object-cover h-full w-full p-2 cursor-pointer'
-                            src={image}
-                            alt=''
-                            onClick={() => openModal(image)}
-                        />
+                        <div key={index} className='relative text-center justify-center flex'>
+                            
+                            <LazyLoadImage
+                                className='object-cover h-full w-full p-2 cursor-pointer'
+                                src={image}
+                                alt=''
+                                
+                                onClick={() => openModal(image)}
+                                onLoad={() => {setModalIsOpen(false); }}
+                            />
+                        </div>
                     ))}
                 </div>
                 <div className='grid sm:grid-cols-3 grid-cols-1'>
                     {images.slice(2, 5).map((image, index) => (
-                        <LazyLoadImage
-                            key={index}
-                            className='object-cover h-full w-full p-2 cursor-pointer'
-                            src={image}
-                            alt=''
-                            onClick={() => openModal(image)}
-                        />
+                        <div key={index} className='relative'>
+                            
+                            <LazyLoadImage
+                                className='object-cover h-full w-full p-2 cursor-pointer'
+                                src={image}
+                                alt=''
+                                onClick={() => openModal(image)}
+                                onLoad={() => setModalIsOpen(false)}
+                            />
+                        </div>
                     ))}
                 </div>
             </div>
 
             {/* Modal for fullscreen image */}
-            <Modal
-                isOpen={modalIsOpen}
-                onRequestClose={closeModal}
-                contentLabel='Fullscreen Image Modal'
-                
-                className = "bg-web-50 w-[80vw] g-modal z-10"
-            >
+            <Modal isOpen={modalIsOpen} onRequestClose={closeModal} contentLabel='Fullscreen Image Modal' className="bg-web-50 w-[80vw] g-modal z-10 rounded-xl">
                 {selectedImage && (
                     <LazyLoadImage
-                        className='object-contain max-h-full max-w-full cursor-pointer'
+                        className='object-contain max-h-full max-w-full cursor-pointer z-10 rounded-xl'
                         src={selectedImage}
                         alt=''
                         onClick={closeModal}

@@ -17,11 +17,13 @@
     "react-lazy-load-image-component": "^1.6.0",
     "react-location": "^3.3.4",
     "react-modal": "^3.16.1",
+    "react-spinners": "^0.13.8",
     "swiper": "^11.0.4",
     "swiper-react": "^1.0.0",
     "tailwindcss-animated": "^1.0.1"
   },
   "devDependencies": {
+    "@emotion/react": "^11.11.1",
     "@types/react": "^18.2.15",
     "@types/react-dom": "^18.2.7",
     "@types/react-lazy-load-image-component": "^1.6.3",

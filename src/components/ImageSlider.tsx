@@ -26,7 +26,7 @@ function ImageSlider() {
 
 
     return (
-        <div className='z-3'>
+        <div className='-z-3'>
 
             <Swiper
                 loop={true}

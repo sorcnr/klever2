@@ -15,7 +15,7 @@ import { LazyLoadImage } from 'react-lazy-load-image-component';
 
 function RefSlider() {
     return (
-        <div className='w-max-[1200px] flex flex-col h-[500px] mt-10' id='ref'>
+        <div className='w-max-[1200px] flex flex-col h-[500px] mt-10 -z-3' id='ref'>
             <h2 className='px-5 font-menu text-3xl text-web-300 font-bold'>Referanslar</h2>
         <Swiper
             slidesPerView={3}
