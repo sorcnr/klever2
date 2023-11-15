@@ -29,14 +29,14 @@ function ProductsHotel() {
     const images = [mas1, mas2, mas3, mas4, mas5];
 
     return (
-        <div className='max-w-[1440px] h-auto m-auto py-16 px-4 grid lg:grid-cols-2 gap-4 bg-web-50'>
+        <div className='max-w-[1440px] h-auto m-auto py-16 px-4 flex flex-col-reverse lg:flex-row   gap-4 bg-web-50'>
             {/* ... your existing content */}
-            <div className='flex flex-col w-full justify-center pr-2 lg:pr-5'>
+            <div className='flex flex-col w-full justify-center pr-2 lg:pr-5 lg:w-1/2' >
                 <h2 className='font-menu font-bold text-4xl md:text-5xl text-web-200'>Rahatlığı ve Zarafeti Buluşturan Otel Tekstili</h2>
                 <p className='font-medium my-6 pl-4 text-web-300'>Siz Misafirlerinizle İyi Bir İlk İzlenim Bırakın, Biz Tekstilin Zarafetini Taşıyoruz.</p>
                 <p className='font-light text-justify pl-4 text-web-300'>Otelinizin konforunu ve estetiğini en üst seviyeye çıkarmak için buradayız. Her bir dikişimizde konuklarınıza hoş bir atmosfer sunmak, özel tasarımlarımızın temel amacıdır. Yatak örtüleri, havlu setleri ve diğer tekstil ürünlerimizde yüksek kalite ve şıklık, konuklarınıza unutulmaz bir deneyim yaşatmaya yönelik önceliklerimizdendir. Biz, otel tekstili dünyasında rahatlığı ve zarafeti bir araya getirerek, konuklarınızın kalmaktan keyif alacakları bir ortam oluşturmanıza yardımcı oluyoruz.</p>
             </div>
-            <div className='grid grid-rows-2 grid-cols-1 w-full'>
+            <div className='grid grid-rows-2 grid-cols-1 w-full lg:w-1/2'>
                 <div className='grid sm:grid-cols-2 grid-cols-1'>
                     {images.slice(0, 2).map((image, index) => (
                         <div key={index} className='relative text-center justify-center flex'>

@@ -4,7 +4,7 @@ import { Typography } from "@material-tailwind/react";
 const LINKS = [
     {
         title: "Otel & Restauran",
-        items: ["Ön Büro & Resepsiyon Takımları ", "Garson & Servis Ekibi Takımları ", "Kat Görevlisi takımları "],
+        items: ["Ön Büro & Resepsiyon Takımları ", "Garson & Servis Ekibi Takımları ", "Kat Görevlisi takımları ", "Havlu & Nevresim takımları"],
     },
     {
         title: "Endüstriyel İş Elbiseleri ",
@@ -45,9 +45,10 @@ function Footer() {
                             </p>
                         </div>
                     </div>
-                    <div className="grid grid-cols-4 justify-between gap-2">
+                    <div className="flex flex-row  justify-between gap-2">
                         {LINKS.map(({ title, items }) => (
                             <ul key={title}>
+                                <li key={title}>
                                 <Typography
                                     variant="small"
 
@@ -55,13 +56,14 @@ function Footer() {
                                 >
                                     {title}
                                 </Typography>
+                                </li>
                                 {items.map((link) => (
                                     <li key={link}>
                                         <Typography
-                                            as="a"
+                                            as="p"
                                             href="#"
 
-                                            className="py-1.5 font-normal transition-colors text-web-50 hover:text-web-200 font-menu capitalize"
+                                            className="py-1.5 font-thin font-std text-xs transition-colors text-web-50 hover:text-web-200 capitalize"
                                         >
                                             {link}
                                         </Typography>

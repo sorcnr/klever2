@@ -30,7 +30,7 @@ function Products() {
     const images = [mas1, mas2, mas3, mas4, mas5];
 
     return (
-        <div className='max-w-[1440px] h-auto m-auto py-16 px-1 lg:px-4 grid lg:grid-cols-2 gap-4 bg-web-50' id='products'>
+        <div className='max-w-[1440px] h-[auto] m-auto py-16 px-1 lg:px-4 grid lg:grid-cols-2 gap-4 bg-web-50' id='products'>
             <div className='grid grid-cols-2 gap-1 md:gap-4 '>
                 {images.map((image, index) => (
                     <div key={index} className={`${index % 2 === 1 ? 'row-span-3' : 'row-span-2'} object-cover`}>

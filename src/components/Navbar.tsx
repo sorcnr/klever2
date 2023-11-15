@@ -13,13 +13,14 @@ function NavList({ onClose }: { onClose: () => void }) {
         if (section) {
             section.scrollIntoView({
                 behavior: 'smooth',
+                block: 'start'
                 
             });
 
             // Delay the collapse until after the scroll animation completes
             setTimeout(() => {
                 onClose(); // Close the navigation after clicking a link
-            }, 500); // Adjust the timeout duration as needed
+            }, 1000); // Adjust the timeout duration as needed
         }
     };
 
@@ -73,10 +74,10 @@ function NavbarComponent() {
 
     return (
         <Navbar
-            className="fixed top-0 z-10 mx-auto !w-full px-6 py-3 m-0 rounded-none border-none drop-shadow-xl !bg-web-200"
+            className="fixed !max-w-none top-0 z-10 mx-auto  px-6 py-3 m-0 rounded-none border-none drop-shadow-xl !bg-web-200"
             onClick={(e) => e.stopPropagation()}
         >
-            <div className="flex items-center justify-between text-web-50">
+            <div className="flex items-center justify-between text-web-50 ">
                 <Typography
                     as="a"
                     href="/"

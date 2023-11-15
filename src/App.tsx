@@ -1,5 +1,5 @@
 import { NavbarComponent, InfoSection, Footer, Products, ImageSlider, SloganImage1, SloganImage2, SloganImage3, ContactForm, RefSlider, ProductsHotel } from "./components";
-import par1 from "./img/burcakyarin_a_group_of_people_working_on_construction_with_unif_2e92bc52-87ac-4bca-a388-311521e5d7c4.jpg";
+import par1 from './img/par1.jpg';
 //import InfoSection from './components/InfoSection.tsx';
 import {
   Router,

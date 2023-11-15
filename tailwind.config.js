@@ -15,7 +15,8 @@ export default withMT({
       },
       fontFamily:{
         menu: ["Caveat"],
-        brand: ["Big Shoulders Display"]
+        brand: ["Big Shoulders Display"],
+        std:["Oswald"]
       },
       colors: {
         web: {
