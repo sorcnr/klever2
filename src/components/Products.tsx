@@ -31,12 +31,13 @@ function Products() {
 
     return (
         <div className='max-w-[1440px] h-[auto] m-auto py-16 px-1 lg:px-4 grid lg:grid-cols-2 gap-4 bg-web-50' id='products'>
-            <div className='grid grid-cols-2 gap-1 md:gap-4 '>
+            <div className='columns-2 '>
                 {images.map((image, index) => (
-                    <div key={index} className={`${index % 2 === 1 ? 'row-span-3' : 'row-span-2'} object-cover`}>
+                    <div key={index} className={`${index < 3 ? 'aspect-square' : 'aspect-[2/3]'} h-full object-fill  `}>
                         
                         <LazyLoadImage
-                            className={`object-cover h-full w-auto p-2 cursor-pointer `}
+                            key={index} 
+                            className={`object-cover h-[100%]  w-full p-2 cursor-pointer  `}
                             src={image}
                             alt=''
                             onClick={() => openModal(image)}

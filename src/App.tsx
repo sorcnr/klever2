@@ -28,7 +28,7 @@ function HomePage() {
   return (
     <div>
       
-      <div className="bg-fixed bg-top bg-cover  overflow-x-clip " style={{ backgroundImage: `url(${par1})` }}>
+      <div className="bg-fixed bg-top bg-cover  overflow-x-clip " style={{ backgroundImage: `url(${par1})`, backgroundSize: "cover", WebkitBackgroundSize: "cover" }}>
 
         <div className="w-screen h-[500px] bg-opacity-75 pt-20 flex flex-col justify-end gap-2">
           <div className="bottom-1/2   bg-web-300/40 text-web-50 rounded-l-xl m-2 p-4 right-8 font-semibold text-3xl lg-max:text-2xl text-right font-menu">

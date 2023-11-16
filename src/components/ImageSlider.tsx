@@ -31,14 +31,9 @@ function ImageSlider() {
             <Swiper
                 loop={true}
                 navigation={true}
-                effect={'cube'}
+                
                 grabCursor={true}
-                cubeEffect={{
-                    shadow: true,
-                    slideShadows: true,
-                    shadowOffset: 20,
-                    shadowScale: 0.94,
-                }}
+                
 
                 modules={[Navigation, EffectCube]}
                 autoplay={{
