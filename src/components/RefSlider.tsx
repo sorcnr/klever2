@@ -7,7 +7,7 @@ import 'swiper/css/effect-cube';
 import 'swiper/css/pagination';
 
 
-import s1 from '../img/Biblos-Resort-Alacati.png'
+//import s1 from '../img/Biblos-Resort-Alacati.png'
 import s2 from '../img/buca-bel.jpg'
 import s3 from '../img/gbahce-bel.jpg'
 import s4 from '../img/urla-enginar.png'
@@ -33,11 +33,7 @@ function RefSlider() {
             
             className="w-full h-[30vh] p-5"
         >
-                <SwiperSlide className='bg-web-200'><LazyLoadImage
-                    src={s1}
-                    alt="image 1"
-                    className="h-full w-full object-scale-down"
-                /></SwiperSlide>
+               
                 <SwiperSlide className='bg-white' ><LazyLoadImage
                     src={s2}
                     alt="image 2"
