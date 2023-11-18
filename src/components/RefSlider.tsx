@@ -1,10 +1,12 @@
 
-import { Pagination } from 'swiper/modules'
+import { Pagination, Navigation } from 'swiper/modules'
 import { Swiper, SwiperSlide } from 'swiper/react'
+
 // Import Swiper styles
 import 'swiper/css';
 import 'swiper/css/effect-cube';
 import 'swiper/css/pagination';
+import 'swiper/css/navigation';
 
 
 //import s1 from '../img/Biblos-Resort-Alacati.png'
@@ -36,35 +38,37 @@ import { LazyLoadImage } from 'react-lazy-load-image-component';
 
 
 function RefSlider() {
-    const slides = [s2,s3,s4,s5,s6,s7,s8,s9,s10,s11,s12,s13,s14,s15,s16,s17,s18,s19,s20,s21,s22,s23,s24];
+    const slides = [s2, s3, s4, s5, s6, s7, s8, s9, s10, s11, s12, s13, s14, s15, s16, s17, s18, s19, s20, s21, s22, s23, s24];
     return (
         <div className='w-max-[1200px] flex flex-col h-[500px] mt-10 -z-3' id='ref'>
             <h2 className='px-5 font-menu text-3xl text-web-300 font-bold'>Referanslar</h2>
-        <Swiper
-            slidesPerView={3}
-            spaceBetween={10}
-            pagination={{
-                clickable: true,
-            }}
-            modules={[Pagination]}
+            <Swiper
+                slidesPerView={3}
+                spaceBetween={10}
+                loop  ={true}
+                pagination={{
+                    clickable: true,
+                }}
+                navigation={true}
+                modules={[Pagination, Navigation]}
                 autoplay={{
                     delay: 1500,
                     disableOnInteraction: false,
 
                 }}
-            
-            className="w-full h-[30vh] p-5"
-        >
-            {slides.map((slide,index)=>(
-                <SwiperSlide className='bg-white' ><LazyLoadImage
-                    src={slide}
-                    alt={`${index} ${slide}`}
-                    className="h-full w-full object-scale-down"
-                /></SwiperSlide>
-            ))}
-               
-               
-        </Swiper>
+
+                className="w-full h-[30vh] p-5"
+            >
+                {slides.map((slide, index) => (
+                    <SwiperSlide className='bg-white' ><LazyLoadImage
+                        src={slide}
+                        alt={`${index} ${slide}`}
+                        className="h-full w-full object-scale-down"
+                    /></SwiperSlide>
+                ))}
+
+
+            </Swiper>
             <h2 className='px-5 font-menu text-3xl text-web-300 font-bold'>Başkalarının Deneyimleri, Size İlham Olabilir.</h2>
             <p className='font-thin px-8 text-justify font-web-300 pt-3'>Başkalarının giyim serüvenleri, tarz arayışları ve özel tasarım deneyimleri, size ilham verebilir. Her müşterimizin hikayesi, kendi benzersizliği ve stil yolculuğuyla dolu. Onların deneyimleri, sizin için özel tasarım dünyasına adım atarken, tarzınızı keşfetmeniz ve ifade etmeniz için bir kaynak olabilir. Kendi moda hikayenizi yazmaya başlamak için bu ilham verici referanslarla tanışın.</p>
         </div>
