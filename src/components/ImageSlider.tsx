@@ -7,7 +7,7 @@ import s4 from '../img/slide (4).jpg'
 import s5 from '../img/slide (5).jpg'
 import s6 from '../img/slide (6).jpg'
 import { LazyLoadImage } from "react-lazy-load-image-component";
-import { Navigation, EffectCube } from 'swiper/modules';
+import { Navigation, EffectFade, Autoplay } from 'swiper/modules';
 // Import Swiper React components
 import { Swiper, SwiperSlide } from 'swiper/react';
 
@@ -17,6 +17,8 @@ import 'swiper/css';
 import 'swiper/css/effect-cube';
 import 'swiper/css/pagination';
 import 'swiper/css/navigation';
+import 'swiper/css/effect-fade';
+import 'swiper/css/autoplay';
 
 
 
@@ -31,15 +33,19 @@ function ImageSlider() {
             <Swiper
                 loop={true}
                 navigation={true}
-                
-                grabCursor={true}
-                
 
-                modules={[Navigation, EffectCube]}
+                grabCursor={true}
+
+                effect='fade'
+                fadeEffect={{
+                    crossFade: true
+                }}
+                modules={[Navigation, EffectFade, Autoplay]}
                 autoplay={{
-                    delay: 1500,
+                    delay: 2500,
                     disableOnInteraction: false,
                 }}
+
                 className="bg-web-50 w-full"
             >
                 <SwiperSlide><LazyLoadImage
