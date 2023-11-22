@@ -39,6 +39,7 @@ function ImageSlider() {
                 effect='fade'
                 fadeEffect={{
                     crossFade: true
+                    
                 }}
                 modules={[Navigation, EffectFade, Autoplay]}
                 autoplay={{
