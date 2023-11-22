@@ -1,13 +1,13 @@
 
-import { Pagination, Navigation } from 'swiper/modules'
-import { Swiper, SwiperSlide } from 'swiper/react'
+import { Pagination, Navigation, Autoplay } from 'swiper/modules'
+import { Swiper, SwiperSlide,  } from 'swiper/react'
 
 // Import Swiper styles
 import 'swiper/css';
 import 'swiper/css/effect-cube';
 import 'swiper/css/pagination';
 import 'swiper/css/navigation';
-
+import 'swiper/css/autoplay';
 
 //import s1 from '../img/Biblos-Resort-Alacati.png'
 import s2 from '../img/buca-bel.jpg'
@@ -51,9 +51,9 @@ function RefSlider() {
                     clickable: true,
                 }}
                 navigation={true}
-                modules={[Pagination, Navigation]}
+                modules={[Pagination, Navigation, Autoplay]}
                 autoplay={{
-                    delay: 1500,
+                    delay: 500,
                     disableOnInteraction: false,
 
                 }}
