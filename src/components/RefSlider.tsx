@@ -39,11 +39,12 @@ import { LazyLoadImage } from 'react-lazy-load-image-component';
 
 function RefSlider() {
     const slides = [s2, s3, s4, s5, s6, s7, s8, s9, s10, s11, s12, s13, s14, s15, s16, s17, s18, s19, s20, s21, s22, s23, s24];
+    const slidesPerView = window.innerWidth > 960 ? 5 : 3;
     return (
         <div className='w-max-[1200px] flex flex-col h-[500px] mt-10 -z-3' id='ref'>
             <h2 className='px-5 font-menu text-3xl text-web-300 font-bold'>Referanslar</h2>
             <Swiper
-                slidesPerView={3}
+                slidesPerView={slidesPerView}
                 spaceBetween={10}
                 loop  ={true}
                 pagination={{

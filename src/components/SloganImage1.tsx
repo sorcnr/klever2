@@ -1,8 +1,8 @@
 
-import s1 from '../img/burcakyarin_Tailors_meticulously_creating_uniforms_in_a_retro-f_34809a56-6cd1-409b-9507-5cc7058865a4.jpg'
+import s1 from '../img/burcakyarin_a_group_of_tailors_working_on_a_project_in_a_minima_6f37e8ab-4683-4682-853a-e7a5346968cd.jpg'
 function SloganImage1() {
   return (
-      <div className="relative lg-max:flex-col flex items-center justify-center">
+      <div className="relative  flex lg-max:flex-col-reverse items-center justify-center">
           {/* Image column */}
           <div className="w-1/2 lg-max:w-full">
               <img src={s1} alt="Image" className="w-full h-auto rounded-none" />
