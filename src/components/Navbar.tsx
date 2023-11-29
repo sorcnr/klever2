@@ -53,27 +53,27 @@ function NavList({ onClose }: { onClose: () => void }) {
                     {t("Nav.contact")}
                 </a>
             </li>
-            <li className='font-std font-thin text-center'>
+            <li className='font-std font-thin text-center flex gap-2 justify-center items-center'>
                 <a onClick={() => { onClose(); i18n.changeLanguage("en"); }}
-                    className={`${i18n.resolvedLanguage === 'en' ? 'text-web-300 font-bold' : 'text-web-50'} `}
+                    className={`${i18n.resolvedLanguage === 'en' ? 'text-web-300 font-bold' : 'text-web-200'} bg-web-50 rounded-full border-[1px] border-web-100 p-1`}
                 >
                     {langs.en.nativeName}
                 </a>
-                {" "} | {" "}
+               
                 <a onClick={() => { onClose(); i18n.changeLanguage("tr"); }}
-                    className={`${i18n.resolvedLanguage === 'tr' ? 'text-web-300 font-bold' : 'text-web-50'} `}
+                    className={`${i18n.resolvedLanguage === 'tr' ? 'text-web-300 font-bold' : 'text-web-200'} bg-web-50 rounded-full border-[1px] border-web-100 p-1`}
                     >
                     {langs.tr.nativeName}
                 </a>
-                {" "} | {" "}
+                
                 <a onClick={() => { onClose(); i18n.changeLanguage("es"); }}
-                    className={`${i18n.resolvedLanguage === 'es' ? 'text-web-300 font-bold' : 'text-web-50'} `}
+                    className={`${i18n.resolvedLanguage === 'es' ? 'text-web-300 font-bold' : 'text-web-200'} bg-web-50 rounded-full border-[1px] border-web-100 p-1 `}
                 >
                     {langs.es.nativeName}
                 </a>
-                {" "} | {" "}
+                
                 <a onClick={() => { onClose(); i18n.changeLanguage("de"); }}
-                    className={`${i18n.resolvedLanguage === 'de' ? 'text-web-300 font-bold' : 'text-web-50'} `}
+                    className={`${i18n.resolvedLanguage === 'de' ? 'text-web-300 font-bold' : 'text-web-200'} bg-web-50 rounded-full border-[1px] border-web-100 p-1 `}
                 >
                     {langs.de.nativeName}
                 </a>
