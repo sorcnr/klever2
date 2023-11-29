@@ -1,11 +1,13 @@
 
+import { useTranslation } from 'react-i18next';
 import s1 from '../img/slogan1.jpg'
 function SloganImage2() {
+  const { t } = useTranslation();
   return (
       <div className="relative lg-max:flex-col-reverse flex items-center justify-center">
           <div className="w-1/2 p-4 relative lg-max:w-full flex gap-4 flex-col  lg-max:p-4 lg-max:text-center text-web-300">
-              <p className="text-3xl font-semibold font-menu">Her Dikişte, Deneyimle Dokunan Özel Tasarımlar.</p>
-              <p className='font-thin text-sm text-justify lg:w-[40vw]'>Atölyemizdeki her dikiş, ustalığın ve özenin izini taşır. Terzilerimiz, kumaşla buluşurken sadece iğne ve iplik değil, aynı zamanda bir deneyimin içine dalışı temsil eder. Her parça, el işçiliğinin ve tasarımın birleşimiyle özgünlük kazanır. Kumaşın yumuşak dokusu ve dikişlerin inceliği, sizi giydiğiniz her an özel kılacak detaylardır. "Her Dikişte, Deneyimle Dokunan Özel Tasarımlar" anlayışımız, giyimde sanatın ve zanaatin bir araya geldiği bir yolculuğa davet eder.</p>
+        <p className="text-3xl font-semibold font-menu">{t("slogan.s2.message")}</p>
+        <p className='font-thin text-sm text-justify lg:w-[40vw]'>{t("slogan.s2.alt")}</p>
 
           </div>
           <div className="w-1/2 lg-max:w-full">

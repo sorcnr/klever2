@@ -47,6 +47,7 @@ function HomePage() {
        */}
       <ImageSlider />
       <SloganImage1 />
+      
 
 
       <InfoSection />
@@ -55,7 +56,10 @@ function HomePage() {
       <SloganImage3 />
       <ProductsHotel />
       <RefSlider />
-      {/****  */}
+      {/**
+       * <RefImageGal />
+       */}
+      
 
       <ContactForm />
     </div>

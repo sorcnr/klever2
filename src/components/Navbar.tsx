@@ -6,6 +6,7 @@ import {
     IconButton,
 } from "@material-tailwind/react";
 import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/outline";
+import { useTranslation } from 'react-i18next';
 
 function NavList({ onClose }: { onClose: () => void }) {
     const scrollToSection = (sectionId: string) => {
@@ -14,7 +15,7 @@ function NavList({ onClose }: { onClose: () => void }) {
             section.scrollIntoView({
                 behavior: 'smooth',
                 block: 'start'
-                
+
             });
 
             // Delay the collapse until after the scroll animation completes
@@ -23,27 +24,58 @@ function NavList({ onClose }: { onClose: () => void }) {
             }, 1000); // Adjust the timeout duration as needed
         }
     };
-
+    const langs = {
+        en: { nativeName: "EN" },
+        tr: { nativeName: "TR" },
+        es: { nativeName: "ES" },
+        de: { nativeName: "DE" },
+    }
+    const { t, i18n } = useTranslation();
     return (
         <ul className="my-2 flex flex-col gap-2 lg:mb-0 lg:mt-0 lg:flex-row lg:items-center lg:gap-6 text-web-50 font-menu cursor-pointer">
             <li className="p-1 font-menu">
-                <a  onClick={() => scrollToSection('info')} className="flex items-center hover:text-web-300 transition-colors text-xl">
-                    Hakkımızda
+                <a onClick={() => scrollToSection('info')} className="flex items-center hover:text-web-300 transition-colors text-xl">
+                    {t("Nav.info")}
                 </a>
             </li>
             <li className="p-1 font-menu">
                 <a onClick={() => scrollToSection('products')} className="flex items-center hover:text-web-300 transition-colors text-xl">
-                    Ürünler
+                    {t("Nav.products")}
                 </a>
             </li>
             <li className="p-1 font-menu">
                 <a onClick={() => scrollToSection('ref')} className="flex items-center hover:text-web-300 transition-colors text-xl">
-                    Referanslar
+                    {t("Nav.ref")}
                 </a>
             </li>
             <li className="p-1 font-menu">
                 <a onClick={() => scrollToSection('contact')} className="flex items-center hover:text-web-300 transition-colors text-xl">
-                    İletişim
+                    {t("Nav.contact")}
+                </a>
+            </li>
+            <li className='font-std font-thin text-center'>
+                <a onClick={() => { onClose(); i18n.changeLanguage("en"); }}
+                    className={`${i18n.resolvedLanguage === 'en' ? 'text-web-300 font-bold' : 'text-web-50'} `}
+                >
+                    {langs.en.nativeName}
+                </a>
+                {" "} | {" "}
+                <a onClick={() => { onClose(); i18n.changeLanguage("tr"); }}
+                    className={`${i18n.resolvedLanguage === 'tr' ? 'text-web-300 font-bold' : 'text-web-50'} `}
+                    >
+                    {langs.tr.nativeName}
+                </a>
+                {" "} | {" "}
+                <a onClick={() => { onClose(); i18n.changeLanguage("es"); }}
+                    className={`${i18n.resolvedLanguage === 'es' ? 'text-web-300 font-bold' : 'text-web-50'} `}
+                >
+                    {langs.es.nativeName}
+                </a>
+                {" "} | {" "}
+                <a onClick={() => { onClose(); i18n.changeLanguage("de"); }}
+                    className={`${i18n.resolvedLanguage === 'de' ? 'text-web-300 font-bold' : 'text-web-50'} `}
+                >
+                    {langs.de.nativeName}
                 </a>
             </li>
         </ul>

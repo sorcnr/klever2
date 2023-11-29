@@ -9,6 +9,8 @@ import SloganImage3 from './SloganImage3'
 import ContactForm from './ContactForm'
 import RefSlider from './RefSlider'
 import ProductsHotel from './ProductsHotel'
+import RefImageGal from './RefImageGal'
+import Intro from './Intro'
 
 
 export {
@@ -22,6 +24,8 @@ export {
     SloganImage2,
     SloganImage3,
     ContactForm,
-    RefSlider
+    RefSlider,
+    RefImageGal,
+    Intro
     
 }

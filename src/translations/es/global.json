@@ -1,0 +1,98 @@
+{
+    "Nav": {
+        "info": "Acerca de nosotros",
+        "products": "Productos",
+        "ref": "Referencias",
+        "contact": "Contacto"
+    },
+    "Info": {
+        "head": "Acerca de nosotros",
+        "h2": "Somos un equipo que brinda servicios en el campo de la indumentaria para el personal, uniformes escolares y trajes desde hace más de una década. Nuestra experiencia nos ha ayudado a consolidar nuestra posición en la industria mediante la creación de diseños únicos y especiales. Creemos en la producción no solo de prendas de vestir, sino también en la idea de que cada pieza tiene su propia historia única.",
+        "p1": "En lugar de la producción tradicional de ropa, nuestro taller ofrece diseños no convencionales y servicios de sastrería a medida. Nuestros expertos sastres se especializan en la creación de prendas a medida adaptadas a las medidas individuales. Elaboramos meticulosamente cada detalle para ofrecer productos que satisfacen y superan las expectativas de nuestros clientes.",
+        "p2": "Nuestro éxito va más allá del atractivo visual. Al enfatizar la importancia de la calidad del producto y al seleccionar telas y diseños que satisfacen las necesidades de los usuarios, aseguramos que nuestros productos destaquen no solo en apariencia, sino también en funcionalidad.",
+        "p3": "Con nuestros diseños personalizados para marcas e individuos, creamos colecciones de ropa que tienen un significado especial para cada persona o empresa. Creemos que nuestros productos están diseñados para mejorar la comodidad, la confianza y el rendimiento de quienes los usan.",
+        "p4": "No somos solo fabricantes de ropa; somos un equipo que da vida a diseños de ropa, impactando positivamente en la vida y el trabajo de las personas. Centrándonos en la singularidad y calidad en cada detalle, fortalecemos nuestra posición en la industria y seguimos brindando el mejor servicio a nuestros clientes."
+    },
+    "products": {
+        "summer": {
+            "head": "Elegante y Poderoso",
+            "h2": "Expresa tu estilo en cada situación.",
+            "alt": "Nuestros diseños que combinan elegancia y poder en cada situación están dirigidos a personas seguras y con estilo. Ya sea en el ajetreo de la vida cotidiana, momentos especiales o en el lugar de trabajo, nos aseguramos de que al usar nuestras prendas, no solo te veas con estilo, sino que también te sientas poderoso. Nuestras piezas que reflejan tu estilo agregan autoconfianza y elegancia a cada situación, permitiéndote destacar con una fuerte presencia. Hemos pensado en cada detalle para dejar una impresión inolvidable y hemos creado colecciones exclusivas solo para ti con el lema 'Elegante y Poderoso en Cada Situación'."
+        },
+        "hotel": {
+            "head": "Uniendo Comodidad y Elegancia en Textiles de Hotel",
+            "h2": "Causa una Buena Primera Impresión con Tus Invitados; Llevamos la Elegancia a los Textiles.",
+            "alt": "Estamos aquí para elevar la comodidad y estética de tu hotel al más alto nivel. Brindar una atmósfera agradable a tus invitados es el propósito principal de nuestros diseños especiales con cada puntada. La alta calidad y elegancia en nuestras colchas, juegos de toallas y otros productos textiles priorizan ofrecer a tus invitados una experiencia inolvidable. Al unir comodidad y elegancia en el mundo de los textiles de hotel, te ayudamos a crear un entorno donde tus invitados disfrutarán quedándose."
+        }
+    },
+    "slogan": {
+        "s1": {
+            "message": "Arte en Costura, Historia en Tela; Cada Pieza Lleva un Significado.",
+            "alt": "Con nuestras piezas que llevan trazos de arte en cada costura, vamos más allá de la tela. Las historias encontradas en la textura de cada tela cobran vida con los detalles que elaboramos cuidadosamente. En nuestra perspectiva, la ropa no es solo un estilo, sino también una obra de arte tejida con emociones e historias. Cada pieza es una obra de arte y cada tela cuenta una historia. Esta esencia es lo que transforma la moda en algo más que ropa; se convierte en un estilo de vida y una forma de expresión."
+        },
+        "s2": {
+            "message": "Diseños Especiales Tocados por la Experiencia en Cada Costura.",
+            "alt": "Cada costura en nuestro taller lleva los rastros de habilidad y meticulosidad. Nuestros sastres representan no solo agujas e hilos, sino también una inmersión en una experiencia cuando se encuentran con la tela. Cada pieza adquiere singularidad a través de la combinación de artesanía y diseño. La suave textura de la tela y la delicadeza de las costuras son detalles que harán que cada momento que las uses sea especial. Nuestra comprensión de 'Diseños Especiales Tocados por la Experiencia en Cada Costura' te invita a un viaje donde el arte y la artesanía convergen en la ropa."
+        },
+        "s3": {
+            "message": "La Maestría en el Diseño es la Firma de Nuestro Taller.",
+            "alt": "Puedes rastrear la maestría en el diseño en el corazón de nuestro taller. Cada sastre destaca con habilidad y artesanía, transformando la tela de un mero material. Esta maestría es un toque especial que deja una firma en cada pieza. Cada paso en nuestro proceso de diseño refleja nuestra experiencia en la creación de obras de arte. Te invitamos no solo a la ropa, sino también a sentir las sutilezas, detalles y arte del diseño. El principio 'La Maestría en el Diseño es la Firma de Nuestro Taller' enfatiza que dar un paso al nivel de maestría con nosotros en el mundo de la ropa es un privilegio."
+        }
+    },
+    "footer": {
+        "links": [
+            {
+                "title": "Hotel y Restaurante",
+                "items": [
+                    "Equipos de Recepción y Recepción",
+                    "Uniformes de Meseros y Servicio",
+                    "Uniformes de Personal de Limpieza",
+                    "Juegos de Toallas y Ropa de Cama"
+                ]
+            },
+            {
+                "title": "Ropa de Trabajo Industrial",
+                "items": [
+                    "Pantalones de Trabajo",
+                    "Ropa Técnica para Equipos",
+                    "Chalecos de Trabajo",
+                    "Camisetas y Sudaderas",
+                    "Chaquetas Polares"
+                ]
+            },
+            {
+                "title": "Escuela",
+                "items": [
+                    "Uniformes de Estudiantes",
+                    "Trajes de Actuación de Fin de Año",
+                    "Gorras y Togas",
+                    "Uniformes del Personal Escolar"
+                ]
+            },
+            {
+                "title": "Médico",
+                "items": [
+                    "Batas de Médico",
+                    "Conjuntos Quirúrgicos",
+                    "Ropa de Paciente"
+                ]
+            }
+        ],
+        "copy": "BURCHA Textile Inc. Todos los derechos reservados."
+    },
+    "ref": {
+        "head": "Referencias",
+        "message": "Las Experiencias de Otros Pueden Inspirarte.",
+        "alt": "Los viajes de ropa, búsquedas de estilo y experiencias de diseño personalizado de otros pueden inspirarte. La historia única y la búsqueda de estilo de cada cliente están llenas de sus experiencias. Sus vivencias pueden ser una fuente de inspiración para ti al adentrarte en el mundo del diseño personalizado, descubrir tu estilo y comenzar a escribir tu propia historia de moda. Conoce estas referencias inspiradoras para comenzar a crear tu propia historia de moda."
+    },
+    "contact": {
+        "head": "¡Contáctanos!",
+        "alt": "Estamos aquí para escucharte y dar vida a diseños especiales para ti. Ponte en contacto con nosotros a través de nuestro formulario de contacto y comparte tus solicitudes. Cada una de tus solicitudes será atendida con especial atención y emparejada con las soluciones de ropa más adecuadas para ti. Contáctanos, da un paso hacia una experiencia de ropa adaptada a tu estilo y necesidades.",
+        "mail": "Correo Electrónico",
+        "mailAlt": "nombre@burcha.co",
+        "subject": "Asunto",
+        "subjectAlt": "¿Cómo podemos ayudarte?",
+        "message": "Mensaje",
+        "messageAlt": "Deja un mensaje..."
+    }
+}

@@ -35,14 +35,16 @@ import s23 from '../img/logo/tnr-hotel.jpeg'
 import s24 from '../img/logo/tugce.jpeg'
 
 import { LazyLoadImage } from 'react-lazy-load-image-component';
+import { useTranslation } from 'react-i18next';
 
 
 function RefSlider() {
     const slides = [s2, s3, s4, s5, s6, s7, s8, s9, s10, s11, s12, s13, s14, s15, s16, s17, s18, s19, s20, s21, s22, s23, s24];
     const slidesPerView = window.innerWidth > 960 ? 5 : 3;
+    const { t } = useTranslation();
     return (
         <div className='w-max-[1200px] flex flex-col h-[500px] mt-10 -z-3' id='ref'>
-            <h2 className='px-5 font-menu text-3xl text-web-300 font-bold'>Referanslar</h2>
+            <h2 className='px-5 font-menu text-3xl text-web-300 font-bold'>{t("ref.head")}</h2>
             <Swiper
                 slidesPerView={slidesPerView}
                 spaceBetween={10}
@@ -61,7 +63,7 @@ function RefSlider() {
                 className="w-full h-[30vh] p-5"
             >
                 {slides.map((slide, index) => (
-                    <SwiperSlide className='bg-white' ><LazyLoadImage
+                    <SwiperSlide key={index} className='bg-white' ><LazyLoadImage
                         src={slide}
                         alt={`${index} ${slide}`}
                         className="h-full w-full object-scale-down"
@@ -70,8 +72,8 @@ function RefSlider() {
 
 
             </Swiper>
-            <h2 className='px-5 font-menu text-3xl text-web-300 font-bold'>Başkalarının Deneyimleri, Size İlham Olabilir.</h2>
-            <p className='font-thin px-8 text-justify font-web-300 pt-3'>Başkalarının giyim serüvenleri, tarz arayışları ve özel tasarım deneyimleri, size ilham verebilir. Her müşterimizin hikayesi, kendi benzersizliği ve stil yolculuğuyla dolu. Onların deneyimleri, sizin için özel tasarım dünyasına adım atarken, tarzınızı keşfetmeniz ve ifade etmeniz için bir kaynak olabilir. Kendi moda hikayenizi yazmaya başlamak için bu ilham verici referanslarla tanışın.</p>
+            <h2 className='px-5 font-menu text-3xl text-web-300 font-bold'>{t("ref.message")}</h2>
+            <p className='font-thin px-8 text-justify font-web-300 pt-3'>{t("ref.alt")}</p>
         </div>
     )
 }

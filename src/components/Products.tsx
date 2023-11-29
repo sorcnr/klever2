@@ -9,6 +9,7 @@ import mas2 from '../img/masonry (2).jpg';
 import mas3 from '../img/masonry (3).jpg';
 import mas4 from '../img/masonry (4).jpg';
 import mas5 from '../img/masonry (5).jpg';
+import { useTranslation } from 'react-i18next';
 
 Modal.setAppElement('#root'); // Set the root element for accessibility
 
@@ -16,7 +17,7 @@ Modal.setAppElement('#root'); // Set the root element for accessibility
 function Products() {
     const [modalIsOpen, setModalIsOpen] = useState(false);
     const [selectedImage, setSelectedImage] = useState<string | null>(null);
-
+    const { t } = useTranslation();
     const openModal = (image: string) => {
         setSelectedImage(image);
         setModalIsOpen(true);
@@ -47,14 +48,9 @@ function Products() {
                 ))}
             </div>
             <div className='flex flex-col w-full justify-center gap-4 lg:pr-5'>
-                <h2 className='font-menu font-bold text-4xl md:text-5xl text-web-200'>Şık ve Güçlü</h2>
-                <p className='font-medium my-6 pl-4 text-web-300'>Tarzınızı Her Durumda Konuşturun.</p>
-                <p className='font-light text-justify pl-4 text-web-300'>
-                    Her durumda şıklığı ve gücü bir araya getiren tasarımlarımız, kendine güvenen ve stil sahibi bireyleri hedefler.
-                    Gündelik hayatın koşturmacasında, özel anlarda veya iş hayatında; giydiğinizde sadece şık değil, aynı zamanda güçlü
-                    hissetmenizi sağlıyoruz. Tarzınızı yansıtan parçalarımız, her durumda size özgüven ve zarafet katarken, güçlü
-                    duruşunuzla öne çıkmanıza olanak tanır. Unutulmaz bir izlenim bırakmak için her detayı özenle düşündük ve "Her
-                    Durumda Şık ve Güçlü" mottosuyla size özel koleksiyonlar oluşturduk.
+                <h2 className='font-menu font-bold text-4xl md:text-5xl text-web-200'>{t("products.summer.head")}</h2>
+                <p className='font-medium my-6 pl-4 text-web-300'>{t("products.summer.h2")}</p>
+                <p className='font-light text-justify pl-4 text-web-300'>{t("products.summer.alt")}
                 </p>
             </div>
 

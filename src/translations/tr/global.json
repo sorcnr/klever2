@@ -1,0 +1,98 @@
+{
+    "Nav": {
+        "info": "Hakkımızda",
+        "products": "Ürünler",
+        "ref": "Referanslar",
+        "contact": "İletişim"
+    },
+    "Info": {
+        "head": "Hakkımızda",
+        "h2": "Personel giyim, okul üniformaları & kostümleri alanında on yılı aşkın süredir hizmet veren bir ekibiz. Tecrübemiz, özgün ve özel tasarımlar oluşturarak sektördeki yerimizi sağlamlaştırmamıza yardımcı oldu. Farklılık yaratarak, sadece giysi üretmiyor, aynı zamanda her bir parçanın özel bir hikayesi olduğuna inanıyoruz.",
+        "p1": "Atölyemiz, geleneksel kıyafet üretimi yerine, alışılmışın dışında tasarımlar ve özel terzilik hizmetleri sunuyor. Uzman terzilerimiz, ölçüye göre kişiye özel kıyafetler üretmede uzmanlaşmıştır. Her detayı özenle işleyerek, müşterilerimizin isteklerini karşılayacak ve beklentilerini aşacak ürünler sunuyoruz.",
+        "p2": "Başarımız, sadece görsellikle sınırlı değil. Ürün kalitesine verdiğimiz önem ve çalışanların ihtiyaçlarına uygun kumaşlar ve modeller seçmemiz, ortaya çıkan ürünlerin sadece dış görünüşleriyle değil aynı zamanda işlevsellikleriyle de öne çıkmasını sağlıyor.",
+        "p3": "Markalara ve bireylere özel tasarımlarımızla, her bir kişi veya firma için özel anlam taşıyan giysi koleksiyonları oluşturuyoruz. Sunduğumuz ürünlerin, çalışanların rahatlığını, güvenini ve performansını artırmaya yönelik olduğuna inanıyoruz.",
+        "p4": "Bizler, sadece kıyafet üreticisi değil, aynı zamanda insanların hayatlarını ve işlerini olumlu yönde etkileyecek giysi tasarımlarını hayata geçiren bir ekibiz. Her detayda özgünlüğe ve kaliteye odaklanarak, sektördeki yerimizi güçlendiriyor ve müşterilerimize en iyi hizmeti sunmaya devam ediyoruz."
+    },
+    "products": {
+        "summer":{
+            "head": "Şık ve Güçlü",
+            "h2": "Tarzınızı Her Durumda Konuşturun.",
+            "alt": "Her durumda şıklığı ve gücü bir araya getiren tasarımlarımız, kendine güvenen ve stil sahibi bireyleri hedefler. Gündelik hayatın koşturmacasında, özel anlarda veya iş hayatında; giydiğinizde sadece şık değil, aynı zamanda güçlü hissetmenizi sağlıyoruz. Tarzınızı yansıtan parçalarımız, her durumda size özgüven ve zarafet katarken, güçlü duruşunuzla öne çıkmanıza olanak tanır. Unutulmaz bir izlenim bırakmak için her detayı özenle düşündük ve \"Her Durumda Şık ve Güçlü\" mottosuyla size özel koleksiyonlar oluşturduk."
+        },
+        "hotel":{
+            "head": "Rahatlığı ve Zarafeti Buluşturan Otel Tekstili",
+            "h2":"Siz Misafirlerinizle İyi Bir İlk İzlenim Bırakın, Biz Tekstilin Zarafetini Taşıyoruz.",
+            "alt":"Otelinizin konforunu ve estetiğini en üst seviyeye çıkarmak için buradayız. Her bir dikişimizde konuklarınıza hoş bir atmosfer sunmak, özel tasarımlarımızın temel amacıdır. Yatak örtüleri, havlu setleri ve diğer tekstil ürünlerimizde yüksek kalite ve şıklık, konuklarınıza unutulmaz bir deneyim yaşatmaya yönelik önceliklerimizdendir. Biz, otel tekstili dünyasında rahatlığı ve zarafeti bir araya getirerek, konuklarınızın kalmaktan keyif alacakları bir ortam oluşturmanıza yardımcı oluyoruz."
+        }
+    },
+    "slogan": {
+        "s1":{
+            "message" : "Dikişte sanat, kumaşta hikaye; her parça anlam taşır.",
+            "alt" : "Her dikişte, sanatın izlerini taşıyan parçalarımızla kumaşın ötesine geçiyoruz. Her bir kumaşın dokusunda anlam bulan hikayeler, bizim özenle işlediğimiz detaylarla hayat buluyor. Bizce, giyim sadece bir stil değil, aynı zamanda duygu ve öykülerle dokunan bir sanat eseridir. Her parça, bir sanat eseri; her kumaş, bir hikaye anlatır. Bu, modayı sadece giyimden öte, bir yaşam tarzı ve ifade biçimi haline getirmemizin özüdür."
+        },
+        "s2": {
+            "message": "Her Dikişte, Deneyimle Dokunan Özel Tasarımlar.",
+            "alt": "Atölyemizdeki her dikiş, ustalığın ve özenin izini taşır. Terzilerimiz, kumaşla buluşurken sadece iğne ve iplik değil, aynı zamanda bir deneyimin içine dalışı temsil eder. Her parça, el işçiliğinin ve tasarımın birleşimiyle özgünlük kazanır. Kumaşın yumuşak dokusu ve dikişlerin inceliği, sizi giydiğiniz her an özel kılacak detaylardır. \"Her Dikişte, Deneyimle Dokunan Özel Tasarımlar\" anlayışımız, giyimde sanatın ve zanaatin bir araya geldiği bir yolculuğa davet eder."
+        },
+        "s3": {
+            "message": "Tasarımda Ustalık, Atölyemizin İmzasıdır.",
+            "alt": "Atölyemizin kalbinde yatan, tasarımda ustalığın izini sürebilirsiniz. Her bir terzi, el becerisi ve zanaatkarlığıyla öne çıkar, kumaşı sadece bir malzeme olmaktan çıkarır. İşte bu ustalık, her parçaya imza atan özel bir dokunuştur. Tasarım sürecimizdeki her adım, bir sanat eseri oluşturma yolundaki ustalığımızı yansıtır. Biz, sadece kıyafet değil, aynı zamanda tasarımın inceliklerini, detaylarını ve sanatını hissetmeniz için bir davetiye sunuyoruz. \"Tasarımda Ustalık, Atölyemizin İmzasıdır\" ilkesi, bizimle giyim dünyasında bir ustalık seviyesine adım atmanın bir ayrıcalık olduğunu belirtir."
+        }
+    },
+    "footer": {
+        "links": [
+                {
+        "title": "Otel & Restauran",
+        "items": [
+                        "Ön Büro & Resepsiyon Takımları ",
+                        "Garson & Servis Ekibi Takımları ",
+                        "Kat Görevlisi takımları ",
+                        "Havlu & Nevresim takımları"
+                    ]
+                },
+                {
+        "title": "Endüstriyel İş Elbiseleri ",
+        "items": [
+                        "İş pantolonları ",
+                        "teknik ekip kıyafetleri",
+                        "iş yelekleri",
+                        "t-shirt & sweatshirt",
+                        "polar ceket"
+                    ]
+                },
+                {
+        "title": "Okul",
+        "items": [
+                        "öğrenci üniformaları ",
+                        "yılsonu gösteri kıyafetleri ",
+                        "kep & cüppe ",
+                        "okul personel kıyafetleri"
+                    ]
+                },
+                {
+        "title": "Medikal",
+        "items": [
+                        "Doktor önlükleri ",
+                        "Ameliyat takımları ",
+                        "Hasta kıyafetleri "
+                    ]
+                }
+        ],
+        "copy": "BURCHA Tekstil A.Ş. Her hakkı saklıdır."
+    },
+    "ref": {
+        "head": "Referanslar",
+        "message": "Başkalarının Deneyimleri, Size İlham Olabilir.",
+        "alt": "Başkalarının giyim serüvenleri, tarz arayışları ve özel tasarım deneyimleri, size ilham verebilir. Her müşterimizin hikayesi, kendi benzersizliği ve stil yolculuğuyla dolu. Onların deneyimleri, sizin için özel tasarım dünyasına adım atarken, tarzınızı keşfetmeniz ve ifade etmeniz için bir kaynak olabilir. Kendi moda hikayenizi yazmaya başlamak için bu ilham verici referanslarla tanışın."
+    },
+    "contact":{
+        "head": "Bize Ulaşın!",
+        "alt": "Sizi dinlemek ve sizin için özel tasarımlar hayata geçirmek için buradayız. İletişim formumuz aracılığıyla bize ulaşın ve isteklerinizi bizimle paylaşın. Her bir talebiniz, özel bir ilgiyle karşılanacak ve sizin için en uygun giyim çözümleriyle buluşturulacaktır. Bizimle iletişime geçin, tarzınıza ve ihtiyaçlarınıza uygun giyim deneyimine adım atın.",
+        "mail": "E-mail Adresi",
+        "mailAlt":"isim@burcha.co",
+        "subject": "Konu",
+        "subjectAlt": "Nasıl yardımcı olabiliriz ?",
+        "message": "Mesaj",
+        "messageAlt": "Mesaj bırakın..."
+    }
+}

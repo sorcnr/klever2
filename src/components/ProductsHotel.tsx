@@ -7,6 +7,7 @@ import mas2 from '../img/otel (2).jpg';
 import mas3 from '../img/otel (3).jpg';
 import mas4 from '../img/otel (4).jpg';
 import mas5 from '../img/otel (5).jpg';
+import { useTranslation } from 'react-i18next';
 
 Modal.setAppElement('#root'); // Set the root element for accessibility
 
@@ -14,7 +15,7 @@ Modal.setAppElement('#root'); // Set the root element for accessibility
 function ProductsHotel() {
     const [modalIsOpen, setModalIsOpen] = useState(false);
     const [selectedImage, setSelectedImage] = useState<string | null>(null);
-  
+    const { t } = useTranslation();
 
     const openModal = (image: string) => {
         setSelectedImage(image);
@@ -32,9 +33,9 @@ function ProductsHotel() {
         <div className='max-w-[1440px] h-auto m-auto py-16 px-4 flex flex-col-reverse lg:flex-row   gap-4 bg-web-50'>
             {/* ... your existing content */}
             <div className='flex flex-col w-full justify-center pr-2 lg:pr-5 lg:w-1/2' >
-                <h2 className='font-menu font-bold text-4xl md:text-5xl text-web-200'>Rahatlığı ve Zarafeti Buluşturan Otel Tekstili</h2>
-                <p className='font-medium my-6 pl-4 text-web-300'>Siz Misafirlerinizle İyi Bir İlk İzlenim Bırakın, Biz Tekstilin Zarafetini Taşıyoruz.</p>
-                <p className='font-light text-justify pl-4 text-web-300'>Otelinizin konforunu ve estetiğini en üst seviyeye çıkarmak için buradayız. Her bir dikişimizde konuklarınıza hoş bir atmosfer sunmak, özel tasarımlarımızın temel amacıdır. Yatak örtüleri, havlu setleri ve diğer tekstil ürünlerimizde yüksek kalite ve şıklık, konuklarınıza unutulmaz bir deneyim yaşatmaya yönelik önceliklerimizdendir. Biz, otel tekstili dünyasında rahatlığı ve zarafeti bir araya getirerek, konuklarınızın kalmaktan keyif alacakları bir ortam oluşturmanıza yardımcı oluyoruz.</p>
+                <h2 className='font-menu font-bold text-4xl md:text-5xl text-web-200'>{t("products.hotel.head")}</h2>
+                <p className='font-medium my-6 pl-4 text-web-300'>{t("products.hotel.h2")}</p>
+                <p className='font-light text-justify pl-4 text-web-300'>{t("products.hotel.alt")}</p>
             </div>
             <div className='grid grid-rows-2 grid-cols-1 w-full lg:w-1/2'>
                 <div className='grid sm:grid-cols-2 grid-cols-1'>

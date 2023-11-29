@@ -1,0 +1,98 @@
+{
+    "Nav": {
+        "info": "About Us",
+        "products": "Products",
+        "ref": "References",
+        "contact": "Contact"
+    },
+    "Info": {
+        "head": "About Us",
+        "h2": "We are a team providing services in the field of staff clothing, school uniforms, and costumes for over a decade. Our experience has helped solidify our position in the industry by creating unique and special designs. We believe in not only producing garments but also in the idea that each piece has its own unique story.",
+        "p1": "Rather than traditional clothing production, our workshop offers unconventional designs and custom tailoring services. Our expert tailors specialize in creating custom-made garments tailored to individual measurements. We meticulously craft every detail to provide products that meet and exceed our customers' expectations.",
+        "p2": "Our success extends beyond visual appeal. Emphasizing the importance of product quality and selecting fabrics and designs that cater to the needs of the wearers ensures that our products stand out not only in appearance but also in functionality.",
+        "p3": "With our custom designs for brands and individuals, we create clothing collections that hold special meaning for each person or company. We believe that our products are designed to enhance the comfort, confidence, and performance of the wearers.",
+        "p4": "We are not just clothing manufacturers; we are a team that brings clothing designs to life, positively impacting people's lives and work. Focusing on uniqueness and quality in every detail, we strengthen our position in the industry and continue to provide the best service to our customers."
+    },
+    "products": {
+        "summer": {
+            "head": "Elegant and Powerful",
+            "h2": "Express Your Style in Every Situation.",
+            "alt": "Our designs that combine elegance and power in every situation target individuals who are confident and stylish. Whether in the hustle and bustle of everyday life, special moments, or in the workplace, we ensure that when you wear our garments, you not only look stylish but also feel powerful. Our pieces reflecting your style add self-confidence and elegance to every situation, allowing you to stand out with a strong presence. We carefully thought out every detail to leave an unforgettable impression and created exclusive collections just for you with the motto 'Elegant and Powerful in Every Situation.'"
+        },
+        "hotel": {
+            "head": "Bringing Comfort and Elegance Together in Hotel Textiles",
+            "h2": "Make a Good First Impression with Your Guests; We Carry the Elegance of Textiles.",
+            "alt": "We are here to elevate the comfort and aesthetics of your hotel to the highest level. Providing a pleasant atmosphere for your guests is the primary purpose of our special designs with every stitch. High quality and elegance in our bedspreads, towel sets, and other textile products prioritize offering your guests an unforgettable experience. By bringing together comfort and elegance in the world of hotel textiles, we help you create an environment where your guests will enjoy staying."
+        }
+    },
+    "slogan": {
+        "s1": {
+            "message": "Art in Stitching, Story in Fabric; Every Piece Carries Meaning.",
+            "alt": "With our pieces that carry traces of art in every stitch, we go beyond the fabric. The stories found in the texture of each fabric come to life with the details we carefully craft. In our view, clothing is not just a style but also an artwork woven with emotions and stories. Each piece is an artwork, and each fabric tells a story. This essence is what transforms fashion into more than just clothing; it becomes a lifestyle and a form of expression."
+        },
+        "s2": {
+            "message": "Special Designs Touched by Experience in Every Stitch.",
+            "alt": "Every stitch in our workshop bears the traces of skill and meticulousness. Our tailors represent not only needles and threads but also a dive into an experience when they meet the fabric. Each piece gains uniqueness through the combination of craftsmanship and design. The soft texture of the fabric and the delicacy of the stitches are details that will make every moment you wear them special. Our understanding of 'Special Designs Touched by Experience in Every Stitch' invites you to a journey where art and craftsmanship converge in clothing."
+        },
+        "s3": {
+            "message": "Mastery in Design is the Signature of Our Workshop.",
+            "alt": "You can trace the mastery in design at the heart of our workshop. Each tailor stands out with skill and craftsmanship, transforming the fabric from a mere material. This mastery is a special touch that leaves a signature on each piece. Every step in our design process reflects our expertise in creating works of art. We invite you not only to clothing but also to feel the subtleties, details, and art of design. The principle 'Mastery in Design is the Signature of Our Workshop' emphasizes that taking a step into the mastery level with us in the world of clothing is a privilege."
+        }
+    },
+    "footer": {
+        "links": [
+            {
+                "title": "Hotel & Restaurant",
+                "items": [
+                    "Front Office & Reception Teams",
+                    "Waiter & Service Team Uniforms",
+                    "Housekeeping Team Uniforms",
+                    "Towel & Bedding Sets"
+                ]
+            },
+            {
+                "title": "Industrial Workwear",
+                "items": [
+                    "Work Pants",
+                    "Technical Team Clothing",
+                    "Work Vests",
+                    "T-shirts & Sweatshirts",
+                    "Polar Jackets"
+                ]
+            },
+            {
+                "title": "School",
+                "items": [
+                    "Student Uniforms",
+                    "End-of-Year Performance Costumes",
+                    "Caps & Gowns",
+                    "School Staff Uniforms"
+                ]
+            },
+            {
+                "title": "Medical",
+                "items": [
+                    "Doctor's Coats",
+                    "Surgical Sets",
+                    "Patient Clothing"
+                ]
+            }
+        ],
+        "copy": "BURCHA Textile Inc. All rights reserved."
+    },
+    "ref": {
+        "head": "References",
+        "message": "Others' Experiences Can Inspire You.",
+        "alt": "The clothing journeys, style quests, and custom design experiences of others can inspire you. Each customer's story is filled with their uniqueness and style journey. Their experiences can be a source of inspiration for you as you step into the world of custom design, discover your style, and start writing your own fashion story. Get to know these inspiring references to begin creating your own fashion story."
+    },
+    "contact": {
+        "head": "Contact Us!",
+        "alt": "We are here to listen to you and bring special designs to life for you. Reach out to us through our contact form and share your requests. Each of your requests will be met with special attention and matched with the most suitable clothing solutions for you. Contact us, take a step into a clothing experience tailored to your style and needs.",
+        "mail": "Email Address",
+        "mailAlt": "name@burcha.co",
+        "subject": "Subject",
+        "subjectAlt": "How can we assist you?",
+        "message": "Message",
+        "messageAlt": "Leave a message..."
+    }
+}

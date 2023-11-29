@@ -1,26 +1,20 @@
 
 import { Typography } from "@material-tailwind/react";
+import { useTranslation } from "react-i18next";
 
-const LINKS = [
-    {
-        title: "Otel & Restauran",
-        items: ["Ön Büro & Resepsiyon Takımları ", "Garson & Servis Ekibi Takımları ", "Kat Görevlisi takımları ", "Havlu & Nevresim takımları"],
-    },
-    {
-        title: "Endüstriyel İş Elbiseleri ",
-        items: ["İş pantolonları ", "teknik ekip kıyafetleri", "iş yelekleri", "t-shirt & sweatshirt", "polar ceket"],
-    },
-    {
-        title: "Okul",
-        items: ["öğrenci üniformaları ", "yılsonu gösteri kıyafetleri ", "kep & cüppe ", "okul personel kıyafetleri"],
-    },
-    {
-        title: "Medikal",
-        items: ["Doktor önlükleri ", "Ameliyat takımları ", "Hasta kıyafetleri "],
-    },
-];
+interface LinkItem {
+    title: string;
+    items: string[];
+}
 const currentYear = new Date().getFullYear();
 function Footer() {
+    const { t } = useTranslation();
+    
+    const linksObject:unknown= t("footer.links"); // Use 'unknown' for type assertion
+
+    // Type assertion to declare it as an array of LinkItem
+    const LINKS: LinkItem[] = linksObject as LinkItem[];
+    
     return (
         <footer className="relative w-full bg-web-300 pt-6">
             <div className="mx-auto w-full max-w-7xl px-8">
@@ -90,7 +84,7 @@ function Footer() {
                         variant="small"
                         className="mb-4 text-center font-normal text-web-200 md:mb-0 font-brand"
                     >
-                        &copy; {currentYear} <a href="https://material-tailwind.com/">BURCHA Tekstil A.Ş.</a> Her hakkı saklıdır.
+                        &copy; {currentYear} {t("footer.copy")}
                     </Typography>
                     <div className="flex gap-4 text-web-200 sm:justify-center">
                         <Typography as="a" href="#info" className="opacity-80 transition-opacity hover:opacity-100">

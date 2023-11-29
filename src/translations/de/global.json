@@ -1,0 +1,98 @@
+{
+    "Nav": {
+        "info": "Über uns",
+        "products": "Produkte",
+        "ref": "Referenzen",
+        "contact": "Kontakt"
+    },
+    "Info": {
+        "head": "Über uns",
+        "h2": "Wir sind ein Team, das seit über einem Jahrzehnt Dienstleistungen im Bereich Mitarbeiterkleidung, Schuluniformen und Kostüme anbietet. Unsere Erfahrung hat dazu beigetragen, unsere Position in der Branche durch einzigartige und besondere Designs zu festigen. Wir glauben nicht nur an die Herstellung von Kleidungsstücken, sondern auch an die Idee, dass jedes Stück seine eigene einzigartige Geschichte hat.",
+        "p1": "Anstelle der traditionellen Kleidungsproduktion bietet unsere Werkstatt unkonventionelle Designs und maßgeschneiderte Schneiderei-Dienstleistungen. Unsere erfahrenen Schneider haben sich darauf spezialisiert, maßgeschneiderte Kleidungsstücke nach individuellen Maßen zu erstellen. Wir fertigen jedes Detail sorgfältig aus, um Produkte zu liefern, die die Erwartungen unserer Kunden erfüllen und übertreffen.",
+        "p2": "Unser Erfolg reicht über die visuelle Attraktivität hinaus. Die Betonung der Produktqualität und die Auswahl von Stoffen und Designs, die auf die Bedürfnisse der Träger zugeschnitten sind, gewährleisten, dass unsere Produkte nicht nur optisch, sondern auch funktional herausstechen.",
+        "p3": "Mit unseren individuellen Designs für Marken und Einzelpersonen schaffen wir Kleidungskollektionen, die für jede Person oder Firma eine besondere Bedeutung haben. Wir glauben, dass unsere Produkte dazu dienen, den Komfort, das Selbstbewusstsein und die Leistung der Träger zu verbessern.",
+        "p4": "Wir sind nicht nur Kleidungshersteller; wir sind ein Team, das Kleidesigns zum Leben erweckt und positiv auf das Leben und die Arbeit der Menschen wirkt. Durch Fokussierung auf Einzigartigkeit und Qualität in jedem Detail stärken wir unsere Position in der Branche und setzen weiterhin den besten Service für unsere Kunden fort."
+    },
+    "products": {
+        "summer": {
+            "head": "Elegant und Kraftvoll",
+            "h2": "Drücken Sie Ihren Stil in jeder Situation aus.",
+            "alt": "Unsere Designs, die Eleganz und Kraft in jeder Situation kombinieren, richten sich an selbstbewusste und stilvolle Einzelpersonen. Ob im Trubel des Alltags, besonderen Momenten oder am Arbeitsplatz – wir stellen sicher, dass Sie, wenn Sie unsere Kleidungsstücke tragen, nicht nur stilvoll aussehen, sondern sich auch kraftvoll fühlen. Unsere Stücke, die Ihren Stil widerspiegeln, fügen jeder Situation Selbstvertrauen und Eleganz hinzu und ermöglichen es Ihnen, mit einer starken Präsenz herauszustechen. Jedes Detail haben wir sorgfältig durchdacht, um einen unvergesslichen Eindruck zu hinterlassen, und exklusive Kollektionen nur für Sie mit dem Motto 'Elegant und Kraftvoll in jeder Situation' geschaffen."
+        },
+        "hotel": {
+            "head": "Komfort und Eleganz in Hoteltextilien vereinen",
+            "h2": "Machen Sie einen guten ersten Eindruck bei Ihren Gästen; Wir tragen die Eleganz der Textilien.",
+            "alt": "Wir sind hier, um den Komfort und die Ästhetik Ihres Hotels auf höchstem Niveau zu heben. Das Schaffen einer angenehmen Atmosphäre für Ihre Gäste ist der Hauptzweck unserer speziellen Designs mit jeder Naht. Qualität und Eleganz in unseren Tagesdecken, Handtuchsets und anderen Textilprodukten haben Vorrang, um Ihren Gästen ein unvergessliches Erlebnis zu bieten. Indem wir Komfort und Eleganz in der Welt der Hoteltextilien vereinen, helfen wir Ihnen, eine Umgebung zu schaffen, in der sich Ihre Gäste gerne aufhalten."
+        }
+    },
+    "slogan": {
+        "s1": {
+            "message": "Kunst im Sticken, Geschichte im Stoff; Jedes Stück trägt Bedeutung.",
+            "alt": "Mit unseren Stücken, die Spuren von Kunst in jeder Naht tragen, gehen wir über den Stoff hinaus. Die Geschichten, die in der Textur jedes Stoffs zu finden sind, werden mit den von uns sorgfältig ausgearbeiteten Details lebendig. In unserer Sichtweise ist Kleidung nicht nur ein Stil, sondern auch ein Kunstwerk, das mit Emotionen und Geschichten gewebt ist. Jedes Stück ist ein Kunstwerk, und jeder Stoff erzählt eine Geschichte. Diese Essenz verwandelt Mode nicht nur in Kleidung; sie wird zu einem Lebensstil und einer Ausdrucksform."
+        },
+        "s2": {
+            "message": "Besondere Designs, berührt von Erfahrung in jeder Naht.",
+            "alt": "Jede Naht in unserer Werkstatt trägt die Spuren von Können und Sorgfalt. Unsere Schneider repräsentieren nicht nur Nadeln und Fäden, sondern auch einen Tauchgang in eine Erfahrung, wenn sie auf den Stoff treffen. Jedes Stück gewinnt Einzigartigkeit durch die Kombination von Handwerkskunst und Design. Die weiche Textur des Stoffs und die Zartheit der Stiche sind Details, die jeden Moment, den Sie sie tragen, besonders machen. Unsere Auffassung von 'Besondere Designs, berührt von Erfahrung in jeder Naht' lädt Sie zu einer Reise ein, bei der Kunst und Handwerkskunst in der Kleidung zusammenkommen."
+        },
+        "s3": {
+            "message": "Meisterschaft im Design ist die Signatur unserer Werkstatt.",
+            "alt": "Sie können die Meisterschaft im Design im Herzen unserer Werkstatt nachverfolgen. Jeder Schneider zeichnet sich durch Können und Handwerkskunst aus und verwandelt den Stoff von einem bloßen Material. Diese Meisterschaft ist eine besondere Note, die auf jedem Stück eine Signatur hinterlässt. Jeder Schritt in unserem Designprozess spiegelt unsere Expertise in der Schaffung von Kunstwerken wider. Wir laden Sie ein, nicht nur zur Kleidung, sondern auch die Feinheiten, Details und Kunst des Designs zu spüren. Das Prinzip 'Meisterschaft im Design ist die Signatur unserer Werkstatt' betont, dass mit uns der Schritt in die Meisterklasse in der Welt der Kleidung ein Privileg ist."
+        }
+    },
+    "footer": {
+        "links": [
+            {
+                "title": "Hotel & Restaurant",
+                "items": [
+                    "Front Office & Empfangsteams",
+                    "Kellner- & Service-Team-Uniformen",
+                    "Hauswirtschaftsteamuniformen",
+                    "Handtuch- & Bettwäschesets"
+                ]
+            },
+            {
+                "title": "Industrielle Arbeitskleidung",
+                "items": [
+                    "Arbeits- und Berufshosen",
+                    "Technische Teamkleidung",
+                    "Arbeitswesten",
+                    "T-Shirts & Sweatshirts",
+                    "Polarjacken"
+                ]
+            },
+            {
+                "title": "Schule",
+                "items": [
+                    "Schuluniformen für Schüler",
+                    "Aufführungskostüme zum Ende des Jahres",
+                    "Mützen & Roben",
+                    "Uniformen des Schulpersonals"
+                ]
+            },
+            {
+                "title": "Medizin",
+                "items": [
+                    "Arztmäntel",
+                    "Chirurgische Sets",
+                    "Patientenkleidung"
+                ]
+            }
+        ],
+        "copy": "BURCHA Textile Inc. Alle Rechte vorbehalten."
+    },
+    "ref": {
+        "head": "Referenzen",
+        "message": "Die Erfahrungen anderer können Sie inspirieren.",
+        "alt": "Die Kleidungsreisen, Stilquests und Erfahrungen mit individuellem Design anderer können Sie inspirieren. Die Geschichte jedes Kunden ist voller Einzigartigkeit und Stilreisen. Ihre Erfahrungen können eine Quelle der Inspiration für Sie sein, wenn Sie in die Welt des individuellen Designs eintreten, Ihren Stil entdecken und Ihre eigene Modestory beginnen. Lernen Sie diese inspirierenden Referenzen kennen, um Ihre eigene Modestory zu beginnen."
+    },
+    "contact": {
+        "head": "Kontaktiere uns!",
+        "alt": "Wir sind hier, um Ihnen zuzuhören und spezielle Designs für Sie zum Leben zu erwecken. Nehmen Sie Kontakt mit uns auf durch unser Kontaktformular und teilen Sie uns Ihre Anfragen mit. Jede Ihrer Anfragen wird mit besonderer Aufmerksamkeit behandelt und mit den am besten geeigneten Kleidungslösungen für Sie abgestimmt. Kontaktieren Sie uns, treten Sie in ein Kleidungserlebnis ein, das auf Ihren Stil und Ihre Bedürfnisse zugeschnitten ist.",
+        "mail": "E-Mail-Adresse",
+        "mailAlt": "name@burcha.co",
+        "subject": "Betreff",
+        "subjectAlt": "Wie können wir Ihnen helfen?",
+        "message": "Nachricht",
+        "messageAlt": "Hinterlassen Sie eine Nachricht..."
+    }
+}
