@@ -49,16 +49,16 @@ function ImageSlider() {
                     disableOnInteraction: false,
                 }}
 
-                className="bg-web-50 w-full"
+                className="bg-web-50 w-full max-w-6xl lg:mt-5 lg:rounded-3xl"
             >
-                <motion.h1 className='relative capitalize bottom-[8vh] lg:text-5xl lg:bottom-[15vh] font-menu text-2xl text-web-50  z-10 bg-web-300/30'
+                <motion.h1 className='relative ml-1 capitalize bottom-[8vh] lg:text-5xl lg:bottom-[15vh] font-menu text-2xl text-web-50  z-10 bg-web-300/30'
                     initial={{
                         x: "-100vw",
-                        opacity: "0"
+                        opacity: 0
                     }}
                     animate={{
                         x: "0",
-                        opacity: "1"
+                        opacity: 1
                     }}
                     transition={{ 
                         type: "spring",

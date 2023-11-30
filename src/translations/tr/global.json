@@ -93,7 +93,10 @@
         "subject": "Konu",
         "subjectAlt": "Nasıl yardımcı olabiliriz ?",
         "message": "Mesaj",
-        "messageAlt": "Mesaj bırakın..."
+        "messageAlt": "Mesaj bırakın...",
+        "modalMessage": "En kısa sürede sizinle iletişime geçeceğiz.",
+        "modalTitle": "Mesajınızı aldık.",
+        "send" : "Gönder"
     },
     "hero": "Personel Giyim, Üniforma ve Kostüm"
 }

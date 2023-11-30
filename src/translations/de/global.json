@@ -93,6 +93,9 @@
         "subject": "Betreff",
         "subjectAlt": "Wie können wir Ihnen helfen?",
         "message": "Nachricht",
-        "messageAlt": "Hinterlassen Sie eine Nachricht..."
+        "messageAlt": "Hinterlassen Sie eine Nachricht...",
+        "modalMessage": "Wir informieren Sie so schnell wie möglich",
+        "modalTitle": "Die Nachricht ist angekommen!",
+        "send": "Senden"
     }
 }

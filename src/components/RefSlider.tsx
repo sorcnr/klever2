@@ -49,10 +49,8 @@ function RefSlider() {
                 slidesPerView={slidesPerView}
                 spaceBetween={10}
                 loop  ={true}
-                pagination={{
-                    clickable: true,
-                }}
-                navigation={true}
+                
+                navigation={false}
                 modules={[Pagination, Navigation, Autoplay]}
                 autoplay={{
                     delay: 500,

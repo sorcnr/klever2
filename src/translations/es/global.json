@@ -93,6 +93,9 @@
         "subject": "Asunto",
         "subjectAlt": "¿Cómo podemos ayudarte?",
         "message": "Mensaje",
-        "messageAlt": "Deja un mensaje..."
+        "messageAlt": "Deja un mensaje...",
+        "modalMessage": "Te informaremos tan pronto como sea posible",
+        "modalTitle": "¡El mensaje ha llegado!",
+        "send": "Enviar"
     }
 }
