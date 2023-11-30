@@ -7,7 +7,7 @@ function SloganImage2() {
       <div className="relative lg-max:flex-col-reverse flex items-center justify-center">
           <div className="w-1/2 p-4 relative lg-max:w-full flex gap-4 flex-col  lg-max:p-4 lg-max:text-center text-web-300">
         <p className="text-3xl font-semibold font-menu">{t("slogan.s2.message")}</p>
-        <p className='font-thin text-sm text-justify lg:w-[40vw]'>{t("slogan.s2.alt")}</p>
+        <p className='font-thin  text-justify lg:w-[40vw]'>{t("slogan.s2.alt")}</p>
 
           </div>
           <div className="w-1/2 lg-max:w-full">

@@ -1,0 +1,28 @@
+// prisma/schema.prisma
+
+// Define the data model for the Article
+model Article {
+  id          Int      @id @default(autoincrement())
+  title       String
+  content     String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  published   Boolean  @default(false)
+  authorName  String
+  tags        Tag[]    @relation("ArticleToTag")
+}
+
+// Define the data model for the Tag
+model Tag {
+  id       Int      @id @default(autoincrement())
+  name     String   @unique
+  articles Article[] @relation("ArticleToTag")
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("VITE_POSTGRES_PRISMA_URL")
+}
+generator client {
+  provider = "prisma-client-js"
+}

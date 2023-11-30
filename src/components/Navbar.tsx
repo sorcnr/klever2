@@ -9,13 +9,44 @@ import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/outline";
 import { useTranslation } from 'react-i18next';
 
 function NavList({ onClose }: { onClose: () => void }) {
-    const scrollToSection = (sectionId: string) => {
+    function scrollToSection(sectionId: string) {
         const section = document.getElementById(sectionId);
+
+        // Check if the current path is not the root
+        if (window.location.pathname !== '/') {
+            // Replace the current URL with the root URL
+            window.location.replace(`/`);
+
+            // Scroll to the section once the URL is replaced
+            const handleUrlReplace = () => {
+                if (window.location.pathname === '/') {
+                    if (section) {
+                        section.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+
+                        // Delay the collapse until after the scroll animation completes
+                        setTimeout(() => {
+                            onClose(); // Close the navigation after clicking a link
+                        }, 1000); // Adjust the timeout duration as needed
+                    }
+
+                    // Remove the event listener after scrolling
+                    window.removeEventListener('popstate', handleUrlReplace);
+                }
+            };
+
+            // Listen for the popstate event to detect when the URL is replaced
+            window.addEventListener('popstate', handleUrlReplace);
+            return;
+        }
+
+        // Scroll to the section if it exists
         if (section) {
             section.scrollIntoView({
                 behavior: 'smooth',
                 block: 'start'
-
             });
 
             // Delay the collapse until after the scroll animation completes
@@ -23,7 +54,8 @@ function NavList({ onClose }: { onClose: () => void }) {
                 onClose(); // Close the navigation after clicking a link
             }, 1000); // Adjust the timeout duration as needed
         }
-    };
+    }
+
     const langs = {
         en: { nativeName: "EN" },
         tr: { nativeName: "TR" },

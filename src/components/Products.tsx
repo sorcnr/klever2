@@ -50,7 +50,7 @@ function Products() {
             <div className='flex flex-col w-full justify-center gap-4 lg:pr-5'>
                 <h2 className='font-menu font-bold text-4xl md:text-5xl text-web-200'>{t("products.summer.head")}</h2>
                 <p className='font-medium my-6 pl-4 text-web-300'>{t("products.summer.h2")}</p>
-                <p className='font-light text-justify pl-4 text-web-300'>{t("products.summer.alt")}
+                <p className='font-light text-justify px-4 text-web-300'>{t("products.summer.alt")}
                 </p>
             </div>
 

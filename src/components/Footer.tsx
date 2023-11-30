@@ -50,7 +50,7 @@ function Footer() {
                             </p>
                         </div>
                     </div>
-                    <div className="flex flex-row  justify-between gap-2">
+                    <div className="flex flex-row  justify-between gap-1">
                         {LINKS.map(({ title, items }) => (
                             <ul key={title}>
                                 <li key={title}>
@@ -68,7 +68,7 @@ function Footer() {
                                             as="p"
                                             href="#"
 
-                                            className="py-1.5 font-thin font-std text-xs transition-colors text-web-50 hover:text-web-200 capitalize"
+                                            className="py-1.5 font-thin font-std text-[10px] md:text-xs transition-colors text-web-50 hover:text-web-200 capitalize"
                                         >
                                             {link}
                                         </Typography>

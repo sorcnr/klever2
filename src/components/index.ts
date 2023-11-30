@@ -11,6 +11,7 @@ import RefSlider from './RefSlider'
 import ProductsHotel from './ProductsHotel'
 import RefImageGal from './RefImageGal'
 import Intro from './Intro'
+import NotFound from './NotFound'
 
 
 export {
@@ -26,6 +27,7 @@ export {
     ContactForm,
     RefSlider,
     RefImageGal,
-    Intro
+    Intro,
+    NotFound
     
 }

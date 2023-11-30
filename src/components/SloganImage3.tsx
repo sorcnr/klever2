@@ -14,7 +14,7 @@ function SloganImage3() {
           {/* Line with 75-degree angle using ::after */}
           <div className="w-1/2 p-4 relative lg-max:w-full flex gap-4 flex-col lg:pl-[10vw] lg-max:p-4 lg-max:text-center text-web-300">
               <p className="text-3xl font-semibold font-menu">{t("slogan.s3.message")}</p>
-              <p className='font-thin text-sm text-justify'>{t("slogan.s3.alt")}</p>
+              <p className='font-thin  text-justify'>{t("slogan.s3.alt")}</p>
 
           </div>
       </div>
