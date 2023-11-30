@@ -49,9 +49,9 @@ function ImageSlider() {
                     disableOnInteraction: false,
                 }}
 
-                className="bg-web-50 w-full max-w-6xl lg:mt-5 lg:rounded-3xl"
+                className="bg-web-50 w-full max-w-6xl lg:mt-5 lg:rounded-3xl lg:drop-shadow-lg h-[80%] lg:mb-2"
             >
-                <motion.h1 className='relative ml-1 capitalize bottom-[8vh] lg:text-5xl lg:bottom-[15vh] font-menu text-2xl text-web-50  z-10 bg-web-300/30'
+                <motion.h1 className='absolute  ml-1 px-2  capitalize bottom-[2vh] lg:text-5xl lg:bottom-[10vh] font-menu text-xl px-1 text-web-50  z-10 bg-web-300/40'
                     initial={{
                         x: "-100vw",
                         opacity: 0
