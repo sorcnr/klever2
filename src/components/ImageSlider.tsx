@@ -51,7 +51,7 @@ function ImageSlider() {
 
                 className="bg-web-50 w-full"
             >
-                <motion.h1 className='relative capitalize bottom-[10vh] lg:text-5xl font-menu text-4xl text-web-50  z-10 bg-web-300/30'
+                <motion.h1 className='relative capitalize bottom-[8vh] lg:text-5xl lg:bottom-[15vh] font-menu text-2xl text-web-50  z-10 bg-web-300/30'
                     initial={{
                         x: "-100vw",
                         opacity: "0"
