@@ -32,7 +32,7 @@
     "react-google-recaptcha": "^3.1.0",
     "react-i18next": "^13.5.0",
     "react-lazy-load-image-component": "^1.6.0",
-    "react-location": "^3.3.4",
+  
     "react-modal": "^3.16.1",
     "react-router-dom": "^6.20.0",
     "react-spinners": "^0.13.8",
@@ -42,6 +42,7 @@
     "tailwindcss-animated": "^1.0.1"
   },
   "devDependencies": {
+   
     "@emotion/react": "^11.11.1",
     "@types/cors": "^2.8.17",
     "@types/express": "^4.17.21",

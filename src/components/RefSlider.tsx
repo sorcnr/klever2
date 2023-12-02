@@ -17,21 +17,21 @@ import s5 from '../img/logo/jojo-beach.png'
 import s6 from '../img/logo/bisan.png'
 import s7 from '../img/logo/TRANCHE .jpg'
 import s8 from '../img/logo/bahcesehir.png'
-import s9 from '../img/logo/balcova.jpeg'
+import s9 from '../img/logo/balcova.png'
 import s10 from '../img/logo/bornovakolejilogo.jpg'
 import s11 from '../img/logo/cercis-murat.jpeg'
 import s12 from '../img/logo/egesistem.gif'
 import s13 from '../img/logo/emre-kara.png'
-import s14 from '../img/logo/fethiye.jpeg'
+import s14 from '../img/logo/fethiye.png'
 import s15 from '../img/logo/foca.png'
 import s16 from '../img/logo/kusadasi-yat.jpeg'
 import s17 from '../img/logo/kusadasi.png'
-import s18 from '../img/logo/lucky.jpeg'
+import s18 from '../img/logo/lucky.png'
 import s19 from '../img/logo/mado.png'
 import s20 from '../img/logo/piza-rucola.png'
 import s21 from '../img/logo/port-yelken.jpeg'
 import s22 from '../img/logo/seferihisar.png'
-import s23 from '../img/logo/tnr-hotel.jpeg'
+import s23 from '../img/logo/tnr-hotel.png'
 import s24 from '../img/logo/tugce.jpeg'
 
 import { LazyLoadImage } from 'react-lazy-load-image-component';
@@ -43,18 +43,19 @@ function RefSlider() {
     const slidesPerView = window.innerWidth > 960 ? 5 : 3;
     const { t } = useTranslation();
     return (
-        <div className='w-max-[1200px] flex flex-col h-[500px] mt-10 -z-3' id='ref'>
+        <div className='w-max-[1200px] flex flex-col h-auto mt-10 -z-3' id='ref'>
             <h2 className='px-5 font-menu text-3xl text-web-300 font-bold'>{t("ref.head")}</h2>
             <Swiper
                 slidesPerView={slidesPerView}
-                spaceBetween={10}
+                spaceBetween={0}
                 loop  ={true}
                 
-                navigation={false}
+                navigation={true}
                 modules={[Pagination, Navigation, Autoplay]}
                 autoplay={{
-                    delay: 500,
+                    delay: 1500,
                     disableOnInteraction: false,
+
 
                 }}
 
@@ -64,12 +65,21 @@ function RefSlider() {
                     <SwiperSlide key={index} className='bg-white' ><LazyLoadImage
                         src={slide}
                         alt={`${index} ${slide}`}
-                        className="h-full w-full object-scale-down"
+                        className="h-full w-full object-scale-down "
                     /></SwiperSlide>
                 ))}
 
 
             </Swiper>
+         { /**   <div className='flex flex-row flex-wrap justify-center items-center gap-1 bg-white w-[700px]} py-4 px-4 '>
+            {slides.map((slide, index) => (
+                <LazyLoadImage
+                    src={slide}
+                    alt={`${index} ${slide}`}
+                    className=" lg:w-[9vh] w-[15vh] opacity-50 sepia object-scale-down grayscale hover:grayscale-0 hover:opacity-100 hover:sepia-0 transition-all hover:scale-[2] hover:z-10"
+                />
+            ))}
+            </div> */}
             <h2 className='px-5 font-menu text-3xl text-web-300 font-bold'>{t("ref.message")}</h2>
             <p className='font-thin px-8 text-justify font-web-300 pt-3'>{t("ref.alt")}</p>
         </div>

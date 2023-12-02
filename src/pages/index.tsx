@@ -1,7 +1,18 @@
-import { ImageSlider, SloganImage1, InfoSection, SloganImage2, Products, SloganImage3, ProductsHotel, RefSlider, ContactForm } from "../components"
+import { lazy, Suspense } from 'react';
+
+const ImageSlider = lazy(() => import('../components/ImageSlider'));
+const SloganImage1 = lazy(() => import('../components/SloganImage1'));
+const InfoSection = lazy(() => import('../components/InfoSection'));
+const SloganImage2 = lazy(() => import('../components/SloganImage2'));
+const Products = lazy(() => import('../components/Products'));
+const SloganImage3 = lazy(() => import('../components/SloganImage3'));
+const ProductsHotel = lazy(() => import('../components/ProductsHotel'));
+const RefSlider = lazy(() => import('../components/RefSlider'));
+const ContactForm = lazy(() => import('../components/ContactForm'));
 
 function HomePage() {
   return (
+      <Suspense fallback={<div>Loading...</div>}>
       <div>
 
           <ImageSlider />
@@ -20,6 +31,7 @@ function HomePage() {
 
           <ContactForm />
       </div>
+      </Suspense>
   )
 }
 
