@@ -5,6 +5,7 @@ import global_tr from "./translations/tr/global.json";
 import global_en from "./translations/en/global.json";
 import global_es from "./translations/es/global.json";
 import global_de from "./translations/de/global.json";
+import global_ru from "./translations/ru/global.json";
 
 i18n
     // detect user language
@@ -26,6 +27,7 @@ i18n
             tr: {translation: global_tr},
             es: { translation: global_es },
             de: { translation: global_de },
+            ru: { translation: global_ru },
         }
     });
 

@@ -61,6 +61,7 @@ function NavList({ onClose }: { onClose: () => void }) {
         tr: { nativeName: "TR" },
         es: { nativeName: "ES" },
         de: { nativeName: "DE" },
+        ru: { nativeName: "RU" },
     }
     const { t, i18n } = useTranslation();
     return (
@@ -108,6 +109,11 @@ function NavList({ onClose }: { onClose: () => void }) {
                     className={`${i18n.resolvedLanguage === 'de' ? 'text-web-300 font-bold' : 'text-web-200'} bg-web-50 rounded-full border-[1px] border-web-100 p-1 `}
                 >
                     {langs.de.nativeName}
+                </a>
+                <a onClick={() => { onClose(); i18n.changeLanguage("ru"); }}
+                    className={`${i18n.resolvedLanguage === 'ru' ? 'text-web-300 font-bold' : 'text-web-200'} bg-web-50 rounded-full border-[1px] border-web-100 p-1 `}
+                >
+                    {langs.ru.nativeName}
                 </a>
             </li>
         </ul>
