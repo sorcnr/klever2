@@ -152,9 +152,9 @@ function NavbarComponent() {
                     as="a"
                     href="/"
                     variant="h6"
-                    className="mr-4 cursor-pointer py-1.5 text-4xl font-brand border-none"
+                    className="mr-4 cursor-pointer py-1.5 text-4xl font-brand font-thin tracking-widest border-none"
                 >
-                    BURCHA
+                    KLEVER
                 </Typography>
                 <div className="hidden lg:block">
                     <NavList onClose={() => setOpenNav(false)} />

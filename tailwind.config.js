@@ -15,15 +15,19 @@ export default withMT({
       },
       fontFamily:{
         menu: ["Caveat"],
-        brand: ["Big Shoulders Display"],
+        brand: ["Poppins"],
         std:["Oswald"]
+      },
+      letterSpacing: {
+        wider: '0.075em', // Custom spacing
+        widest: '0.3em',  // Even larger spacing
       },
       colors: {
         web: {
-          50: "#FFF2D8",
-          100: "#EAD7BB",
-          200: "#BCA37F",
-          300: "#113946",
+          50: "#FAF7F0",
+          100: "#D8D2C2",
+          200: "#B17457",
+          300: "#4A4947",
         },
       },
     },

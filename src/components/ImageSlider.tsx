@@ -1,6 +1,6 @@
 
 
-import s1 from '../img/slide (1).jpg'
+import s1 from '../img/main-klever.jpg'
 import s2 from '../img/slide (2).jpg'
 import s3 from '../img/slide (3).jpg'
 import s4 from '../img/slide (4).jpg'

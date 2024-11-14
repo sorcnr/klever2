@@ -1,6 +1,7 @@
 import { lazy, Suspense } from 'react';
 
-const ImageSlider = lazy(() => import('../components/ImageSlider'));
+//const ImageSlider = lazy(() => import('../components/ImageSlider'));
+const HeroSection = lazy(() => import('../components/HeroSection'));
 const SloganImage1 = lazy(() => import('../components/SloganImage1'));
 const InfoSection = lazy(() => import('../components/InfoSection'));
 const SloganImage2 = lazy(() => import('../components/SloganImage2'));
@@ -15,7 +16,7 @@ function HomePage() {
       <Suspense fallback={<div>Loading...</div>}>
       <div>
 
-          <ImageSlider />
+          <HeroSection />
           <SloganImage1 />
 
 
@@ -27,9 +28,11 @@ function HomePage() {
           <ProductsHotel />
           <RefSlider />
 
+        
+         <ContactForm /> 
+      
 
-
-          <ContactForm />
+          
       </div>
       </Suspense>
   )
