@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import bg from '../img/main-klever.jpg';
+import klever from '../img/klever-logo.png';
 
 function HeroSection() {
     const [offset, setOffset] = useState(0);
@@ -19,7 +20,8 @@ function HeroSection() {
                 backgroundPositionY: offset * 0.5, // Adjust for parallax speed
             }}
         >
-            asd
+            <img src={klever} alt="Image" className=" right-[25vw] h-[400px] absolute top-1/2  -translate-y-1/2" />
+            
         </div>
         <div className='w-full h-[30vh] bg-web-100 md:hidden'>
             asdasd
