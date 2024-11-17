@@ -78,7 +78,7 @@
                     ]
                 }
         ],
-        "copy": "BURCHA Tekstil A.Ş. Her hakkı saklıdır."
+        "copy": "Klever Textile LTD Her hakkı saklıdır."
     },
     "ref": {
         "head": "Referanslar",
@@ -89,7 +89,7 @@
         "head": "Bize Ulaşın!",
         "alt": "Sizi dinlemek ve sizin için özel tasarımlar hayata geçirmek için buradayız. İletişim formumuz aracılığıyla bize ulaşın ve isteklerinizi bizimle paylaşın. Her bir talebiniz, özel bir ilgiyle karşılanacak ve sizin için en uygun giyim çözümleriyle buluşturulacaktır. Bizimle iletişime geçin, tarzınıza ve ihtiyaçlarınıza uygun giyim deneyimine adım atın.",
         "mail": "E-mail Adresi",
-        "mailAlt":"isim@burcha.co",
+        "mailAlt":"isim@mail.com",
         "subject": "Konu",
         "subjectAlt": "Nasıl yardımcı olabiliriz ?",
         "message": "Mesaj",
