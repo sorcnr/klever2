@@ -7,7 +7,7 @@ const InfoSection = lazy(() => import('../components/InfoSection'));
 const SloganImage2 = lazy(() => import('../components/SloganImage2'));
 const Products = lazy(() => import('../components/Products'));
 const SloganImage3 = lazy(() => import('../components/SloganImage3'));
-const ProductsHotel = lazy(() => import('../components/ProductsHotel'));
+//const ProductsHotel = lazy(() => import('../components/ProductsHotel'));
 const RefSlider = lazy(() => import('../components/RefSlider'));
 const ContactForm = lazy(() => import('../components/ContactForm'));
 
@@ -25,7 +25,7 @@ function HomePage() {
           <SloganImage2 />
           <Products />
           <SloganImage3 />
-          <ProductsHotel />
+          
           <RefSlider />
 
         
