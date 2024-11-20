@@ -4,9 +4,11 @@
 @import url('https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@100;200;300;400;500;600;700;800;900&family=Foldit:wght@100;200;300;400;500;600;700;800;900&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
 
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
 
 @layer base {
   html {
@@ -17,10 +19,10 @@
   body {
     scroll-behavior: smooth;
   }
-  .brand {
-    font-family: 'Foldit', sans-serif;
-  }
+
+  
 }
+
 @layer components {
   .g-modal {
     position: absolute;
@@ -29,5 +31,54 @@
     transform: translate(-50%, -50%);
 
   }
-   
+
+}
+
+.hero-section {
+  animation: hero-section linear forwards 1s;
+  animation-timeline: view();
+  animation-range: exit 0% cover 100%;
+  transform-origin: top;
+
+}
+
+@keyframes hero-section {
+  0% {
+    scale: 1;
+  }
+
+  100% {
+    scale: 3;
+    opacity: 0;
+  }
+}
+
+.header {
+  position: relative;
+  overflow: hidden;
+  height: 25vh;
+}
+
+.header h1 {
+  color: black;
+  position: absolute;
+  bottom: 2rem;
+  right: 1rem;
+  z-index: 2;
+}
+
+.header>.background {
+  width: 100%;
+  height: 130%;
+  background-size: cover;
+  background-image: url('./img/main-klever.jpg');
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  scale: 1.2;
+  animation: hero-section linear forwards 1s;
+  animation-timeline: view();
+  animation-range: exit 0% cover 100%;
+  transform-origin: top;
 }
