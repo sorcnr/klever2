@@ -56,7 +56,11 @@
 .header {
   position: relative;
   overflow: hidden;
-  height: 25vh;
+  height: 40vh;
+  animation: hero-section linear forwards 200ms;
+  animation-timeline: view();
+  animation-range: exit 0% cover 100%;
+  transform-origin: top;
 }
 
 .header h1 {
@@ -77,8 +81,5 @@
   left: 0;
   z-index: 1;
   scale: 1.2;
-  animation: hero-section linear forwards 1s;
-  animation-timeline: view();
-  animation-range: exit 0% cover 100%;
-  transform-origin: top;
+  
 }

@@ -1,6 +1,9 @@
 import { Typography } from "@material-tailwind/react"
 import { useTranslation } from 'react-i18next'
 import klever from '../img/klever-logo.png';
+import burcu from '../img/burcu-avatar.jpg';
+import burcak from '../img/burcak-avatar.jpg';
+import { LazyLoadImage } from 'react-lazy-load-image-component';
 
 function InfoSection() {
     const {t} = useTranslation();
@@ -23,7 +26,17 @@ function InfoSection() {
                 </Typography>
                 
             </div>
-
+            <Typography variant="h1" className="text-web-200 text-left text-4xl font-menu mt-4 pt-4">Biz</Typography>
+            <div className="flex flex-col lg:flex-row justify-center items-center gap-10 mt-10">
+            <div>
+                <LazyLoadImage src={burcak} alt="Image" className="rounded-full h-52 w-52 mx-auto mt-10 border-web-200 border-4" />
+                <Typography variant="h6" className="text-web-200 text-center mt-4 font-menu">Founder & CEO</Typography>
+            </div>
+            <div>
+                <LazyLoadImage src={burcu} alt="Image" className="rounded-full h-52 w-52 mx-auto mt-10 border-web-200 border-4" />
+                <Typography variant="h6" className="text-web-200 text-center mt-4 font-menu">Co-Founder</Typography>
+            </div>
+            </div>
           
 
         </div>
