@@ -19,12 +19,13 @@ function HeroSection() {
                     Lorem ipsum dolor sit amet, consectetur adipiscing elit.
                 </p>
                 <img src={klever} alt="Image" className=" right-[25vw] h-[400px] absolute top-1/2  -translate-y-1/2" />
-
+                
             </div>
             <div className="header md:hidden">
                 <h1>Parallax using ViewTimeline</h1>
                 <div className="background"></div>
             </div>
+            
         </>
     )
 }

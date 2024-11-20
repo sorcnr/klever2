@@ -1,6 +1,6 @@
 
 import { useTranslation } from 'react-i18next';
-import s1 from '../img/slogan3.jpg'
+import s1 from '../img/work-3.jpg'
 function SloganImage3() {
     const { t } = useTranslation();
   return (

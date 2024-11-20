@@ -8,7 +8,7 @@ import SloganImage2 from './SloganImage2'
 import SloganImage3 from './SloganImage3'
 import ContactForm from './ContactForm'
 import RefSlider from './RefSlider'
-import ProductsHotel from './ProductsHotel'
+
 import RefImageGal from './RefImageGal'
 import Intro from './Intro'
 import NotFound from './NotFound'
@@ -19,7 +19,7 @@ export {
     NavbarComponent,
     Footer,
     Products,
-    ProductsHotel,
+    
     ImageSlider,
     SloganImage1,
     SloganImage2,

@@ -13,7 +13,7 @@ const ContactForm = lazy(() => import('../components/ContactForm'));
 
 function HomePage() {
   return (
-      <Suspense fallback={<div>Loading...</div>}>
+      <Suspense fallback={<div className="w-10 h-10 border-4 border-dashed border-web-200 rounded-full animate-spin"></div>}>
       <div>
 
           <HeroSection />

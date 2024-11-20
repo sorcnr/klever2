@@ -1,6 +1,6 @@
 
 import { useTranslation } from 'react-i18next';
-import s1 from '../img/burcakyarin_a_group_of_tailors_working_on_a_project_in_a_minima_6f37e8ab-4683-4682-853a-e7a5346968cd.jpg'
+import s1 from '../img/work-2.jpg'
 function SloganImage1() {
     const { t } = useTranslation();
   return (

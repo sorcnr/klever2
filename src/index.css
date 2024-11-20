@@ -18,6 +18,7 @@
 
   body {
     scroll-behavior: smooth;
+    overflow-x: hidden;
   }
 
   
@@ -37,7 +38,7 @@
 .hero-section {
   animation: hero-section linear forwards 1s;
   animation-timeline: view();
-  animation-range: exit 0% cover 100%;
+  animation-range: exit 0% cover 90%;
   transform-origin: top;
 
 }
@@ -59,7 +60,7 @@
   height: 40vh;
   animation: hero-section linear forwards 200ms;
   animation-timeline: view();
-  animation-range: exit 0% cover 100%;
+  animation-range: exit 0% cover 85%;
   transform-origin: top;
 }
 
