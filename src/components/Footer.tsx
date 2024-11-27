@@ -28,10 +28,10 @@ function Footer() {
                                 Klever Textile LTD
                             </p>
                             <p className='font-light text-sm'>
-                            71-75, Shelton Street, Covent Garden, London, WC2H 9JQ England & Wales
+                             Headquarters: 71-75, Shelton Street, Covent Garden, London, WC2H 9JQ England & Wales
                             </p>
                             <p className='font-light text-sm'>
-                                Meriç Mah. 5745/1 Sok. NO:16/1 Bornova / İzmir / Türkiye
+                                Atelier: Meriç Mah. 5745/1 Sok. NO:16/1 Bornova / İzmir / Türkiye
                             </p>
                             <p className='flex flex-row gap-4 justify-start items-center font-thin text-sm'>
                                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-4 h-4 ">

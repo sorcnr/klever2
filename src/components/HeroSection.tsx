@@ -22,7 +22,7 @@ function HeroSection() {
                 
             </div>
             <div className="header md:hidden">
-                <h1>Parallax using ViewTimeline</h1>
+                
                 <div className="background"></div>
             </div>
             
