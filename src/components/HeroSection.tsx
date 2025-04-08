@@ -15,9 +15,9 @@ function HeroSection() {
                     // Adjust for parallax speed
                 }}
             >
-                <p className=" left-[65vw] w-[30vw] absolute top-2/3 font-bold bg-gray-50 bg-opacity-50 rounded-xl font-menu text-4xl text-web-300">
+                {/* <p className=" left-[65vw] w-[30vw] absolute top-2/3 font-bold bg-gray-50 bg-opacity-50 rounded-xl font-menu text-4xl text-web-300">
                     Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-                </p>
+                </p> */}
                 <img src={klever} alt="Image" className=" right-[25vw] h-[400px] absolute top-1/2  -translate-y-1/2" />
                 
             </div>
