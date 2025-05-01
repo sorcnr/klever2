@@ -82,7 +82,7 @@ function RefSlider() {
 
             </Swiper>}
             
-            <div className='flex flex-row flex-wrap justify-center items-center gap-1 bg-white w-[700px]} py-4 px-4 '>
+            <div className='flex flex-row flex-wrap justify-center items-center gap-4 bg-white w-[700px]} py-4 px-4 '>
             {slides.map((slide, index) => (
                 <LazyLoadImage
                     src={slide}
