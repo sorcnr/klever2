@@ -1,6 +1,7 @@
 
 import { Pagination, Navigation, Autoplay } from 'swiper/modules'
 import { Swiper, SwiperSlide,  } from 'swiper/react'
+import { useMediaQuery } from 'react-responsive';
 
 // Import Swiper styles
 import 'swiper/css';
@@ -39,19 +40,22 @@ import s27 from '../img/logo/alacati-kafasi.jpg'
 import s28 from '../img/logo/lucky.jpg'
 import s29 from '../img/logo/casa-mimas.jpg'
 import s30 from '../img/logo/swiss-logo.jpeg'
+import s31 from '../img/logo/qlusive.png'
+import s32 from '../img/logo/qua.png'
 
 import { LazyLoadImage } from 'react-lazy-load-image-component';
 import { useTranslation } from 'react-i18next';
 
 
 function RefSlider() {
-    const slides = [s30,s25,s26,s27,s28,s29,s2, s3, s4, s5, s6, s7, s8, s9, s10, s11, s12, s13, s14, s15, s16, s17, s18, s19, s20, s21, s22, s23, s24, ];
+    const slides = [s31,s32,s30,s25,s26,s27,s28,s29,s2, s3, s4, s5, s6, s7, s8, s9, s10, s11, s12, s13, s14, s15, s16, s17, s18, s19, s20, s21, s22, s23, s24, ];
     const slidesPerView = window.innerWidth > 960 ? 5 : 3;
     const { t } = useTranslation();
+    const isMobile = useMediaQuery({ minWidth: 768 });
     return (
         <div className='w-max-[1200px] flex flex-col h-auto mt-10 -z-3' id='ref'>
             <h2 className='px-5 font-menu text-3xl text-web-300 font-bold'>{t("ref.head")}</h2>
-            <Swiper
+            {isMobile && <Swiper
                 slidesPerView={slidesPerView}
                 spaceBetween={0}
                 loop  ={true}
@@ -65,7 +69,7 @@ function RefSlider() {
 
                 }}
 
-                className="w-full h-[30vh] p-5"
+                className="w-full  h-[30vh] p-5 "
             >
                 {slides.map((slide, index) => (
                     <SwiperSlide key={index} className='bg-white' ><LazyLoadImage
@@ -76,16 +80,17 @@ function RefSlider() {
                 ))}
 
 
-            </Swiper>
-         { /**   <div className='flex flex-row flex-wrap justify-center items-center gap-1 bg-white w-[700px]} py-4 px-4 '>
+            </Swiper>}
+            
+            <div className='flex flex-row flex-wrap justify-center items-center gap-1 bg-white w-[700px]} py-4 px-4 '>
             {slides.map((slide, index) => (
                 <LazyLoadImage
                     src={slide}
                     alt={`${index} ${slide}`}
-                    className=" lg:w-[9vh] w-[15vh] opacity-50 sepia object-scale-down grayscale hover:grayscale-0 hover:opacity-100 hover:sepia-0 transition-all hover:scale-[2] hover:z-10"
+                    className=" lg:w-[9vh] w-[15vh] opacity-50 object-scale-down grayscale sepia-0 hover:grayscale-0 hover:opacity-100 hover:sepia-0 transition-all hover:scale-[1.2] hover:z-10"
                 />
             ))}
-            </div> */}
+            </div> 
             <h2 className='px-5 font-menu text-3xl text-web-300 font-bold'>{t("ref.message")}</h2>
             <p className='font-thin px-8 text-justify font-web-300 pt-3'>{t("ref.alt")}</p>
         </div>
