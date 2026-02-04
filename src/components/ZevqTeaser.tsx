@@ -30,6 +30,10 @@ function ZevqTeaser() {
                     <Typography variant="paragraph" className="text-web-300 text-lg md:text-xl font-light font-family leading-relaxed">
                         {t("Zevq.body")}
                     </Typography>
+
+                    <a href="https://zevq.co.uk" target="_blank" rel="noopener noreferrer" className="py-3 px-8 text-sm font-medium text-center text-white rounded-lg bg-web-300 hover:bg-web-200 transition-colors duration-300 shadow-md">
+                        {t("Zevq.button")}
+                    </a>
                 </div>
 
             </div>
