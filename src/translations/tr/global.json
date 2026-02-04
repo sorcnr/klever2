@@ -14,21 +14,21 @@
         "p4": "Bizler, sadece kıyafet üreticisi değil, aynı zamanda insanların hayatlarını ve işlerini olumlu yönde etkileyecek giysi tasarımlarını hayata geçiren bir ekibiz. Her detayda özgünlüğe ve kaliteye odaklanarak, sektördeki yerimizi güçlendiriyor ve müşterilerimize en iyi hizmeti sunmaya devam ediyoruz."
     },
     "products": {
-        "summer":{
+        "summer": {
             "head": "Şık ve Güçlü",
             "h2": "Tarzınızı Her Durumda Konuşturun.",
             "alt": "Her durumda şıklığı ve gücü bir araya getiren tasarımlarımız, kendine güvenen ve stil sahibi bireyleri hedefler. Gündelik hayatın koşturmacasında, özel anlarda veya iş hayatında; giydiğinizde sadece şık değil, aynı zamanda güçlü hissetmenizi sağlıyoruz. Tarzınızı yansıtan parçalarımız, her durumda size özgüven ve zarafet katarken, güçlü duruşunuzla öne çıkmanıza olanak tanır. Unutulmaz bir izlenim bırakmak için her detayı özenle düşündük ve \"Her Durumda Şık ve Güçlü\" mottosuyla size özel koleksiyonlar oluşturduk."
         },
-        "hotel":{
+        "hotel": {
             "head": "Rahatlığı ve Zarafeti Buluşturan Otel Tekstili",
-            "h2":"Siz Misafirlerinizle İyi Bir İlk İzlenim Bırakın, Biz Tekstilin Zarafetini Taşıyoruz.",
-            "alt":"Otelinizin konforunu ve estetiğini en üst seviyeye çıkarmak için buradayız. Her bir dikişimizde konuklarınıza hoş bir atmosfer sunmak, özel tasarımlarımızın temel amacıdır. Yatak örtüleri, havlu setleri ve diğer tekstil ürünlerimizde yüksek kalite ve şıklık, konuklarınıza unutulmaz bir deneyim yaşatmaya yönelik önceliklerimizdendir. Biz, otel tekstili dünyasında rahatlığı ve zarafeti bir araya getirerek, konuklarınızın kalmaktan keyif alacakları bir ortam oluşturmanıza yardımcı oluyoruz."
+            "h2": "Siz Misafirlerinizle İyi Bir İlk İzlenim Bırakın, Biz Tekstilin Zarafetini Taşıyoruz.",
+            "alt": "Otelinizin konforunu ve estetiğini en üst seviyeye çıkarmak için buradayız. Her bir dikişimizde konuklarınıza hoş bir atmosfer sunmak, özel tasarımlarımızın temel amacıdır. Yatak örtüleri, havlu setleri ve diğer tekstil ürünlerimizde yüksek kalite ve şıklık, konuklarınıza unutulmaz bir deneyim yaşatmaya yönelik önceliklerimizdendir. Biz, otel tekstili dünyasında rahatlığı ve zarafeti bir araya getirerek, konuklarınızın kalmaktan keyif alacakları bir ortam oluşturmanıza yardımcı oluyoruz."
         }
     },
     "slogan": {
-        "s1":{
-            "message" : "Dikişte sanat, kumaşta hikaye; her parça anlam taşır.",
-            "alt" : "Her dikişte, sanatın izlerini taşıyan parçalarımızla kumaşın ötesine geçiyoruz. Her bir kumaşın dokusunda anlam bulan hikayeler, bizim özenle işlediğimiz detaylarla hayat buluyor. Bizce, giyim sadece bir stil değil, aynı zamanda duygu ve öykülerle dokunan bir sanat eseridir. Her parça, bir sanat eseri; her kumaş, bir hikaye anlatır. Bu, modayı sadece giyimden öte, bir yaşam tarzı ve ifade biçimi haline getirmemizin özüdür."
+        "s1": {
+            "message": "Dikişte sanat, kumaşta hikaye; her parça anlam taşır.",
+            "alt": "Her dikişte, sanatın izlerini taşıyan parçalarımızla kumaşın ötesine geçiyoruz. Her bir kumaşın dokusunda anlam bulan hikayeler, bizim özenle işlediğimiz detaylarla hayat buluyor. Bizce, giyim sadece bir stil değil, aynı zamanda duygu ve öykülerle dokunan bir sanat eseridir. Her parça, bir sanat eseri; her kumaş, bir hikaye anlatır. Bu, modayı sadece giyimden öte, bir yaşam tarzı ve ifade biçimi haline getirmemizin özüdür."
         },
         "s2": {
             "message": "Her Dikişte, Deneyimle Dokunan Özel Tasarımlar.",
@@ -41,42 +41,42 @@
     },
     "footer": {
         "links": [
-                {
-        "title": "Otel & Restauran",
-        "items": [
-                        "Ön Büro & Resepsiyon Takımları ",
-                        "Garson & Servis Ekibi Takımları ",
-                        "Kat Görevlisi takımları ",
-                        "Havlu & Nevresim takımları"
-                    ]
-                },
-                {
-        "title": "Endüstriyel İş Elbiseleri ",
-        "items": [
-                        "İş pantolonları ",
-                        "teknik ekip kıyafetleri",
-                        "iş yelekleri",
-                        "t-shirt & sweatshirt",
-                        "polar ceket"
-                    ]
-                },
-                {
-        "title": "Okul",
-        "items": [
-                        "öğrenci üniformaları ",
-                        "yılsonu gösteri kıyafetleri ",
-                        "kep & cüppe ",
-                        "okul personel kıyafetleri"
-                    ]
-                },
-                {
-        "title": "Medikal",
-        "items": [
-                        "Doktor önlükleri ",
-                        "Ameliyat takımları ",
-                        "Hasta kıyafetleri "
-                    ]
-                }
+            {
+                "title": "Otel & Restauran",
+                "items": [
+                    "Ön Büro & Resepsiyon Takımları ",
+                    "Garson & Servis Ekibi Takımları ",
+                    "Kat Görevlisi takımları ",
+                    "Havlu & Nevresim takımları"
+                ]
+            },
+            {
+                "title": "Endüstriyel İş Elbiseleri ",
+                "items": [
+                    "İş pantolonları ",
+                    "teknik ekip kıyafetleri",
+                    "iş yelekleri",
+                    "t-shirt & sweatshirt",
+                    "polar ceket"
+                ]
+            },
+            {
+                "title": "Okul",
+                "items": [
+                    "öğrenci üniformaları ",
+                    "yılsonu gösteri kıyafetleri ",
+                    "kep & cüppe ",
+                    "okul personel kıyafetleri"
+                ]
+            },
+            {
+                "title": "Medikal",
+                "items": [
+                    "Doktor önlükleri ",
+                    "Ameliyat takımları ",
+                    "Hasta kıyafetleri "
+                ]
+            }
         ],
         "copy": "Klever Textile LTD Her hakkı saklıdır."
     },
@@ -85,18 +85,22 @@
         "message": "Başkalarının Deneyimleri, Size İlham Olabilir.",
         "alt": "Başkalarının giyim serüvenleri, tarz arayışları ve özel tasarım deneyimleri, size ilham verebilir. Her müşterimizin hikayesi, kendi benzersizliği ve stil yolculuğuyla dolu. Onların deneyimleri, sizin için özel tasarım dünyasına adım atarken, tarzınızı keşfetmeniz ve ifade etmeniz için bir kaynak olabilir. Kendi moda hikayenizi yazmaya başlamak için bu ilham verici referanslarla tanışın."
     },
-    "contact":{
+    "contact": {
         "head": "Bize Ulaşın!",
         "alt": "Sizi dinlemek ve sizin için özel tasarımlar hayata geçirmek için buradayız. İletişim formumuz aracılığıyla bize ulaşın ve isteklerinizi bizimle paylaşın. Her bir talebiniz, özel bir ilgiyle karşılanacak ve sizin için en uygun giyim çözümleriyle buluşturulacaktır. Bizimle iletişime geçin, tarzınıza ve ihtiyaçlarınıza uygun giyim deneyimine adım atın.",
         "mail": "E-mail Adresi",
-        "mailAlt":"isim@mail.com",
+        "mailAlt": "isim@mail.com",
         "subject": "Konu",
         "subjectAlt": "Nasıl yardımcı olabiliriz ?",
         "message": "Mesaj",
         "messageAlt": "Mesaj bırakın...",
         "modalMessage": "En kısa sürede sizinle iletişime geçeceğiz.",
         "modalTitle": "Mesajınızı aldık.",
-        "send" : "Gönder"
+        "send": "Gönder"
     },
-    "hero": "Personel Giyim, Üniforma ve Kostüm"
+    "hero": "Personel Giyim, Üniforma ve Kostüm",
+    "Zevq": {
+        "head": "Klever Creative: ZEVQ",
+        "body": "Klever Textile'in üretimdeki titizliğini, sanatsal bir vizyonla birleştiriyoruz. ZEVQ, festival modasında lüksü ve el işçiliğini yeniden tanımlayan bir 'wearable art' projesidir. El yapımı korselerden, ikonik suni kürk tasarımlarına kadar her parça, Klever atölyelerinin teknik uzmanlığı ve tasarım ekibimizin özgün dokunuşlarıyla hayat buluyor."
+    }
 }
