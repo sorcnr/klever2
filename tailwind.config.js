@@ -14,8 +14,9 @@ export default withMT({
         'par1': 'url("src\\img\burcakyarin_a_lifestyle_shot_for_work_uniform_collection_e0334de1-43de-4444-9bbc-ec7306271b09.jpg")'
       },
       fontFamily:{
-        menu: ["Caveat"],
-        brand: ["Poppins"],
+        menu: ["Oswald", "sans-serif"],
+        brand: ["Poppins", "sans-serif"],
+        body: ["Inter", "sans-serif"],
         std:["Oswald"]
       },
       letterSpacing: {
@@ -24,10 +25,10 @@ export default withMT({
       },
       colors: {
         web: {
-          50: "#FAF7F0",
-          100: "#D8D2C2",
-          200: "#B17457",
-          300: "#4A4947",
+          50: "#f8f9fa",
+          100: "#e5e7eb",
+          200: "#0f766e",
+          300: "#1f2937",
         },
       },
     },

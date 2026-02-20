@@ -10,7 +10,7 @@ function InfoSection() {
     const { t } = useTranslation();
 
     return (
-        <div className="bg-web-50 flex flex-col justify-center items-center pt-4 pb-7" id="info">
+         <div className="bg-web-50 flex flex-col justify-center items-center pt-4 pb-7 shadow-sm rounded-lg" id="info">
             <img src={klever} alt="Image" className="opacity-10 absolute not-selectable" style={{
                 pointerEvents: "none",
                 userSelect: "none"

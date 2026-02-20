@@ -31,7 +31,7 @@ function Products() {
     const images = [mas1, mas2, mas3, mas4, mas5];
 
     return (
-        <div className='max-w-[1440px] h-[auto] m-auto py-16 px-1 lg:px-4 grid lg:grid-cols-2 gap-4 bg-web-50' id='products'>
+         <div className='max-w-[1440px] h-[auto] m-auto py-16 px-1 lg:px-4 grid lg:grid-cols-2 gap-4 bg-web-50 shadow-sm rounded-lg' id='products'>
             <div className='flex items-center  justify-center sm:flex-row flex-col flex-wrap'>
                 {images.map((image, index) => (
                     <div key={index} className={`${index %2 === 1 ? 'sm:w-[20vw]' : 'sm:w-[calc(20vw_*_0.66)]'} sm:h-[20vw]  object-fill  `}>

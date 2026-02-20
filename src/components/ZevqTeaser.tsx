@@ -6,7 +6,7 @@ function ZevqTeaser() {
     const { t } = useTranslation();
 
     return (
-        <div className="bg-web-50 flex flex-col justify-center items-center py-16" id="zevq">
+         <div className="bg-web-50 flex flex-col justify-center items-center py-16 shadow-sm rounded-lg" id="zevq">
             <div className="lg:w-10/12 w-11/12 flex flex-col items-center gap-8">
 
                 {/* Image Section */}
