@@ -9,12 +9,12 @@ interface LinkItem {
 const currentYear = new Date().getFullYear();
 function Footer() {
     const { t } = useTranslation();
-    
-    const linksObject:unknown= t("footer.links"); // Use 'unknown' for type assertion
+
+    const linksObject: unknown = t("footer.links"); // Use 'unknown' for type assertion
 
     // Type assertion to declare it as an array of LinkItem
     const LINKS: LinkItem[] = linksObject as LinkItem[];
-    
+
     return (
         <footer className="relative w-full bg-web-300 pt-6">
             <div className="mx-auto w-full max-w-7xl px-8">
@@ -28,7 +28,7 @@ function Footer() {
                                 Klever Textile LTD
                             </p>
                             <p className='font-light text-sm'>
-                             Headquarters: 71-75, Shelton Street, Covent Garden, London, WC2H 9JQ England & Wales
+                                Headquarters: 71-75, Shelton Street, Covent Garden, London, WC2H 9JQ England & Wales
                             </p>
                             <p className='font-light text-sm'>
                                 Atelier: Meriç Mah. 5745/1 Sok. NO:16/1 Bornova / İzmir / Türkiye
@@ -57,13 +57,13 @@ function Footer() {
                         {LINKS.map(({ title, items }) => (
                             <ul key={title}>
                                 <li key={title}>
-                                <Typography
-                                    variant="small"
+                                    <Typography
+                                        variant="small"
 
-                                    className="mb-3 font-medium opacity-40 text-web-50 font-menu capitalize"
-                                >
-                                    {title}
-                                </Typography>
+                                        className="mb-3 font-medium opacity-40 text-web-50 font-menu capitalize"
+                                    >
+                                        {title}
+                                    </Typography>
                                 </li>
                                 {items.map((link) => (
                                     <li key={link}>
@@ -90,16 +90,8 @@ function Footer() {
                         &copy; {currentYear} {t("footer.copy")}
                     </Typography>
                     <div className="flex gap-4 text-web-200 sm:justify-center">
-                        <Typography as="a" href="#info" className="opacity-80 transition-opacity hover:opacity-100">
-                            <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                                <path
-                                    fill-rule="evenodd"
-                                    d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"
-                                    clip-rule="evenodd"
-                                />
-                            </svg>
-                        </Typography>
-                        <Typography as="a" href="#" className="opacity-80 transition-opacity hover:opacity-100">
+
+                        <Typography as="a" href="https://www.instagram.com/klevertextileartstudio/" className="opacity-80 transition-opacity hover:opacity-100">
                             <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                                 <path
                                     fill-rule="evenodd"
@@ -108,7 +100,7 @@ function Footer() {
                                 />
                             </svg>
                         </Typography>
-                        
+
                     </div>
                 </div>
             </div>
