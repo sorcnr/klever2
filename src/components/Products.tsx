@@ -1,14 +1,14 @@
-import  { useState } from 'react';
+import { useState } from 'react';
 import { LazyLoadImage } from 'react-lazy-load-image-component';
 
 
 import Modal from 'react-modal';
 
-import mas1 from '../img/masonry (1).jpg';
-import mas2 from '../img/masonry (2).jpg';
-import mas3 from '../img/masonry (3).jpg';
-import mas4 from '../img/masonry (4).jpg';
-import mas5 from '../img/masonry (5).jpg';
+import mas1 from '../img/masonry/masonry1.png';
+import mas2 from '../img/masonry/masonry2.png';
+import mas3 from '../img/masonry/masonry3.png';
+import mas4 from '../img/masonry/masonry4.png';
+import mas5 from '../img/masonry/masonry5.png';
 import { useTranslation } from 'react-i18next';
 
 Modal.setAppElement('#root'); // Set the root element for accessibility
@@ -31,13 +31,13 @@ function Products() {
     const images = [mas1, mas2, mas3, mas4, mas5];
 
     return (
-         <div className='max-w-[1440px] h-[auto] m-auto py-16 px-1 lg:px-4 grid lg:grid-cols-2 gap-4 bg-web-50 shadow-sm rounded-lg' id='products'>
+        <div className='max-w-[1440px] h-[auto] m-auto py-16 px-1 lg:px-4 grid lg:grid-cols-2 gap-4 bg-web-50 shadow-sm rounded-lg' id='products'>
             <div className='flex items-center  justify-center sm:flex-row flex-col flex-wrap'>
                 {images.map((image, index) => (
-                    <div key={index} className={`${index %2 === 1 ? 'sm:w-[20vw]' : 'sm:w-[calc(20vw_*_0.66)]'} sm:h-[20vw]  object-fill  `}>
-                        
+                    <div key={index} className={`${index % 2 === 1 ? 'sm:w-[20vw]' : 'sm:w-[calc(20vw_*_0.66)]'} sm:h-[20vw]  object-fill  `}>
+
                         <LazyLoadImage
-                            key={index} 
+                            key={index}
                             className={`object-cover h-[100%]  w-full p-2 cursor-pointer  `}
                             src={image}
                             alt=''
