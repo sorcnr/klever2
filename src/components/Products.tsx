@@ -8,7 +8,7 @@ import mas1 from '../img/masonry/masonry1.png';
 import mas2 from '../img/masonry/masonry2.png';
 import mas3 from '../img/masonry/masonry3.png';
 import mas4 from '../img/masonry/masonry4.png';
-import mas5 from '../img/masonry/masonry5.png';
+import mas5 from '../img/masonry/masonry5.jpg';
 import { useTranslation } from 'react-i18next';
 
 Modal.setAppElement('#root'); // Set the root element for accessibility
