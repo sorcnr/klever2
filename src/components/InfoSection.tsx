@@ -1,7 +1,7 @@
 import { Typography } from "@material-tailwind/react"
 import { useTranslation } from 'react-i18next'
 import klever from '../img/klever-logo.png';
-
+import burcu from '../img/burcu-avatar.jpg';
 import burcak from '../img/burcak-avatar.jpg';
 import cagil from '../img/cagil-avatar.jpg'
 import { LazyLoadImage } from 'react-lazy-load-image-component';
@@ -10,7 +10,7 @@ function InfoSection() {
     const { t } = useTranslation();
 
     return (
-         <div className="bg-web-50 flex flex-col justify-center items-center pt-4 pb-7 shadow-sm rounded-lg" id="info">
+        <div className="bg-web-50 flex flex-col justify-center items-center pt-4 pb-7 shadow-sm rounded-lg" id="info">
             <img src={klever} alt="Image" className="opacity-10 absolute not-selectable" style={{
                 pointerEvents: "none",
                 userSelect: "none"
@@ -40,6 +40,12 @@ function InfoSection() {
                     <Typography variant="h4" className="text-web-200 text-center mt-4 font-menu">Çağıl Çınar</Typography>
                     <Typography variant="h6" className="text-web-200 text-center mt-4 font-menu">CTO</Typography>
                 </div>
+                <div>
+                    <LazyLoadImage src={burcu} alt="Image" className="rounded-full h-52 w-52 mx-auto mt-10 border-web-200 border-4 grayscale" />
+                    <Typography variant="h4" className="text-web-200 text-center mt-4 font-menu">Burcu Yarın</Typography>
+                    <Typography variant="h6" className="text-web-200 text-center mt-4 font-menu">CMO</Typography>
+                </div>
+
             </div>
 
 
