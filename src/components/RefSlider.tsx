@@ -19,12 +19,12 @@ import s6 from '../img/logo/bisan.png'
 import s7 from '../img/logo/TRANCHE .jpg'
 import s8 from '../img/logo/bmw.png'
 //import s9 from '../img/logo/balcova.png'
-import s10 from '../img/logo/bornovakolejilogo.jpg'
-import s11 from '../img/logo/cercis-murat.jpeg'
+import s10 from '../img/logo/deca.jpeg'
+//import s11 from '../img/logo/cercis-murat.jpeg'
 import s12 from '../img/logo/egesistem.gif'
-import s13 from '../img/logo/emre-kara.png'
+//import s13 from '../img/logo/emre-kara.png'
 //import s14 from '../img/logo/fethiye.png'
-import s15 from '../img/logo/foca.png'
+//import s15 from '../img/logo/foca.png'
 import s16 from '../img/logo/kusadasi-yat.jpeg'
 //import s17 from '../img/logo/kusadasi.png'
 import s18 from '../img/logo/lucky.png'
@@ -33,7 +33,7 @@ import s20 from '../img/logo/piza-rucola.png'
 import s21 from '../img/logo/port-yelken.jpeg'
 //import s22 from '../img/logo/seferihisar.png'
 import s23 from '../img/logo/tnr-hotel.png'
-import s24 from '../img/logo/tugce.jpeg'
+//import s24 from '../img/logo/tugce.jpeg'
 import s25 from '../img/logo/Unique.jpg'
 import s26 from '../img/logo/330.jpg'
 import s27 from '../img/logo/alacati-kafasi.jpg'
@@ -48,7 +48,7 @@ import { useTranslation } from 'react-i18next';
 
 
 function RefSlider() {
-    const slides = [s31, s32, s30, s25, s26, s27, s28, s29, s2, s3, s4, s5, s6, s7, s8, s10, s11, s12, s13, s15, s16, s18, s19, s20, s21, s23, s24,];
+    const slides = [s31, s32, s30, s25, s26, s27, s28, s29, s2, s3, s4, s5, s6, s7, s8, s10, s12, s16, s18, s19, s20, s21, s23,];
     const slidesPerView = window.innerWidth > 960 ? 5 : 3;
     const { t } = useTranslation();
     const isMobile = useMediaQuery({ minWidth: 768 });
