@@ -1,71 +1,66 @@
-import { useState } from 'react';
-import { LazyLoadImage } from 'react-lazy-load-image-component';
-
-
-import Modal from 'react-modal';
-
+import { useTranslation } from "react-i18next";
 import mas1 from '../img/masonry/masonry1.png';
 import mas2 from '../img/masonry/masonry2.png';
 import mas3 from '../img/masonry/masonry3.png';
 import mas4 from '../img/masonry/masonry4.png';
-import mas5 from '../img/masonry/masonry5.jpg';
-import { useTranslation } from 'react-i18next';
-
-Modal.setAppElement('#root'); // Set the root element for accessibility
-
 
 function Products() {
-    const [modalIsOpen, setModalIsOpen] = useState(false);
-    const [selectedImage, setSelectedImage] = useState<string | null>(null);
     const { t } = useTranslation();
-    const openModal = (image: string) => {
-        setSelectedImage(image);
-        setModalIsOpen(true);
-    };
 
-    const closeModal = () => {
-        setSelectedImage(null);
-        setModalIsOpen(false);
-    };
-
-    const images = [mas1, mas2, mas3, mas4, mas5];
+    const collections = [
+        { id: '1', name: t("products.home.1"), category: t("sectors_home.items.otel.title"), img: mas1 },
+        { id: '2', name: t("products.home.2"), category: t("sectors_home.items.dining.title"), img: mas2 },
+        { id: '3', name: t("products.home.3"), category: t("sectors_home.items.spa.title"), img: mas3 },
+        { id: '4', name: t("products.home.4"), category: t("sectors_home.items.corp.title"), img: mas4 },
+    ];
 
     return (
-        <div className='max-w-[1440px] h-[auto] m-auto py-16 px-1 lg:px-4 grid lg:grid-cols-2 gap-4 bg-web-50 shadow-sm rounded-lg' id='products'>
-            <div className='flex items-center  justify-center sm:flex-row flex-col flex-wrap'>
-                {images.map((image, index) => (
-                    <div key={index} className={`${index % 2 === 1 ? 'sm:w-[20vw]' : 'sm:w-[calc(20vw_*_0.66)]'} sm:h-[20vw]  object-fill  `}>
-
-                        <LazyLoadImage
-                            key={index}
-                            className={`object-cover h-[100%]  w-full p-2 cursor-pointer  `}
-                            src={image}
-                            alt=''
-                            onClick={() => openModal(image)}
-                            onLoad={() => setModalIsOpen(false)}
-                        />
+        <section className="bg-klever-cream section-padding" id="products">
+            <div className="container-max">
+                {/* Header */}
+                <div className="flex justify-between items-end mb-12">
+                    <div>
+                        <span className="eyebrow block mb-2 !text-klever-text-muted">{t("products.eyebrow")}</span>
+                        <h2 className="text-2xl lg:text-3xl font-serif text-klever-primary">
+                            {t("products.title")}
+                        </h2>
                     </div>
-                ))}
-            </div>
-            <div className='flex flex-col w-full justify-center gap-4 lg:pr-5'>
-                <h2 className='font-menu font-bold text-4xl md:text-5xl text-web-200'>{t("products.summer.head")}</h2>
-                <p className='font-medium my-6 pl-4 text-web-300'>{t("products.summer.h2")}</p>
-                <p className='font-light text-justify px-4 text-web-300'>{t("products.summer.alt")}
-                </p>
-            </div>
+                    <button className="text-[11px] text-klever-primary tracking-widest uppercase hover:underline underline-offset-4 transition-all pb-1 font-medium">
+                        {t("products.more")}
+                    </button>
+                </div>
 
-            {/* Modal for fullscreen image */}
-            <Modal isOpen={modalIsOpen} onRequestClose={closeModal} contentLabel='Fullscreen Image Modal' className="bg-web-50  g-modal">
-                {selectedImage && (
-                    <LazyLoadImage
-                        className='object-contain max-h-full max-w-full cursor-pointer'
-                        src={selectedImage}
-                        alt=''
-                        onClick={closeModal}
-                    />
-                )}
-            </Modal>
-        </div>
+                {/* Grid */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 lg:gap-4">
+                    {collections.map((item) => (
+                        <div 
+                            key={item.id} 
+                            className="group cursor-pointer border-[0.5px] border-black/5 bg-white transition-all duration-300 hover:border-klever-gold-primary/40"
+                        >
+                            {/* Image Area */}
+                            <div className="aspect-[2/3] overflow-hidden bg-klever-product relative">
+                                <img 
+                                    src={item.img} 
+                                    alt={item.name} 
+                                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                                />
+                                <div className="absolute inset-0 bg-klever-primary/0 group-hover:bg-klever-primary/20 transition-colors duration-300"></div>
+                            </div>
+
+                            {/* Info Area */}
+                            <div className="p-4 bg-white">
+                                <span className="text-[9px] uppercase tracking-widest text-klever-gold-primary block mb-1">
+                                    {item.category}
+                                </span>
+                                <h3 className="text-sm font-medium text-klever-primary group-hover:text-klever-gold-primary transition-colors italic font-serif">
+                                    {item.name}
+                                </h3>
+                            </div>
+                        </div>
+                    ))}
+                </div>
+            </div>
+        </section>
     );
 }
 

@@ -14,6 +14,9 @@
         "p4": "Bizler, sadece kıyafet üreticisi değil, aynı zamanda insanların hayatlarını ve işlerini olumlu yönde etkileyecek giysi tasarımlarını hayata geçiren bir ekibiz. Her detayda özgünlüğe ve kaliteye odaklanarak, sektördeki yerimizi güçlendiriyor ve müşterilerimize en iyi hizmeti sunmaya devam ediyoruz."
     },
     "products": {
+        "eyebrow": "Koleksiyonlar",
+        "title": "Öne Çıkan Tasarımlar",
+        "more": "Tümünü Gör →",
         "summer": {
             "head": "Şık ve Güçlü",
             "h2": "Tarzınızı Her Durumda Konuşturun.",
@@ -23,6 +26,12 @@
             "head": "Rahatlığı ve Zarafeti Buluşturan Otel Tekstili",
             "h2": "Siz Misafirlerinizle İyi Bir İlk İzlenim Bırakın, Biz Tekstilin Zarafetini Taşıyoruz.",
             "alt": "Otelinizin konforunu ve estetiğini en üst seviyeye çıkarmak için buradayız. Her bir dikişimizde konuklarınıza hoş bir atmosfer sunmak, özel tasarımlarımızın temel amacıdır. Yatak örtüleri, havlu setleri ve diğer tekstil ürünlerimizde yüksek kalite ve şıklık, konuklarınıza unutulmaz bir deneyim yaşatmaya yönelik önceliklerimizdendir. Biz, otel tekstili dünyasında rahatlığı ve zarafeti bir araya getirerek, konuklarınızın kalmaktan keyif alacakları bir ortam oluşturmanıza yardımcı oluyoruz."
+        },
+        "home": {
+            "1": "Seçkin Konaklama",
+            "2": "Mutfak Sanatı",
+            "3": "Huzur ve Denge",
+            "4": "Kurumsal Prestij"
         }
     },
     "slogan": {
@@ -98,10 +107,91 @@
         "modalTitle": "Mesajınızı aldık.",
         "send": "Gönder"
     },
-    "hero": "Personel Giyim, Üniforma ve Kostüm",
+    "hero": {
+        "eyebrow": "Hospitality · Premium Üniforma",
+        "head": "Kurumsal kimliğinizi",
+        "head_italic": "kumaşa taşıyoruz.",
+        "subtext": "Beş yıldızlı oteller ve premium işletmeler için terzi titizliğinde, tasarım odaklı üniforma koleksiyonları."
+    },
     "Zevq": {
         "head": "Klever Creative: ZEVQ",
         "body": "Klever Textile'in üretimdeki titizliğini, sanatsal bir vizyonla birleştiriyoruz. ZEVQ, festival modasında lüksü ve el işçiliğini yeniden tanımlayan bir 'wearable art' projesidir. El yapımı korselerden, ikonik suni kürk tasarımlarına kadar her parça, Klever atölyelerinin teknik uzmanlığı ve tasarım ekibimizin özgün dokunuşlarıyla hayat buluyor.",
         "button": "Web Sitesini Ziyaret Et"
+    },
+    "stats": {
+        "projects": "Tamamlanan Proje",
+        "experience": "Yıllık Deneyim",
+        "export": "Ülkeye İhracat",
+        "hotels": "Otel Zinciri"
+    },
+    "sectors_home": {
+        "eyebrow": "Uzmanlık Alanlarımız",
+        "title": "Sektörlere Özel Çözümler",
+        "more": "Tümünü Gör →",
+        "items": {
+            "otel": { "title": "Otel & Resort", "desc": "Lüks konaklama işletmeleri için prestijli üniforma koleksiyonları." },
+            "dining": { "title": "Fine Dining", "desc": "Restoran ve servis ekipleri için estetik ve fonksiyonel tasarımlar." },
+            "spa": { "title": "Spa & Wellness", "desc": "Konfor ve hijyeni ön planda tutan, rahatlatıcı tekstil çözümleri." },
+            "aviation": { "title": "Havacılık", "desc": "Kabin ve yer ekipleri için yüksek standartlı teknik kıyafetler." },
+            "corp": { "title": "Kurumsal", "desc": "Ofis ve yönetim kadroları için modern ve kurumsal görünümler." },
+            "health": { "title": "Sağlık", "desc": "Medikal ekipler için teknik kumaşlı, dayanıklı üniformalar." }
+        }
+    },
+    "about": {
+        "eyebrow": "Hakkımızda",
+        "title": "Hikayemiz",
+        "lead": "Personel giyim, okul üniformaları & kostümleri alanında on yılı aşkın süredir hizmet veren bir ekibiz. Tecrübemiz, özgün ve özel tasarımlar oluşturarak sektördeki yerimizi sağlamlaştırmamıza yardımcı oldu.",
+        "p1": "Atölyemiz, geleneksel kıyafet üretimi yerine, alışılmışın dışında tasarımlar ve özel terzilik hizmetleri sunuyor. Uzman terzilerimiz, ölçüye göre kişiye özel kıyafetler üretmede uzmanlaşmıştır.",
+        "p2": "Markalara ve bireylere özel tasarımlarımızla, her bir kişi veya firma için özel anlam taşıyan giysi koleksiyonları oluşturuyoruz.",
+        "team_title": "Ekibimiz",
+        "team": {
+            "burcak": { "name": "Burçak Yarın", "role": "Founder & CEO" },
+            "cagil": { "name": "Çağıl Çınar", "role": "CTO" },
+            "burcu": { "name": "Burcu Yarın", "role": "CMO" }
+        }
+    },
+    "cta_home": {
+        "eyebrow": "Sınırsız Hizmet",
+        "title_main": "Projeniz için",
+        "title_highlight": "teklif",
+        "title_end": "alın.",
+        "sub": "48 saat içinde size özel fiyat ve koleksiyon önerisi ile iletişime geçiyoruz.",
+        "btn": "Hemen Başlayın"
+    },
+    "form_wizard": {
+        "steps": {
+            "sector": "Sektör",
+            "product": "Ürün",
+            "details": "Detaylar",
+            "contact": "İletişim"
+        },
+        "questions": {
+            "sector": "Hangi sektör için teklif istiyorsunuz?",
+            "product": "Ürün tipi seçiniz",
+            "details": "Proje Detayları",
+            "contact": "İletişim Bilgileri"
+        },
+        "options": {
+            "mix": "Tam Koleksiyon (Mix)",
+            "uniform": "Sadece Üniforma",
+            "textile": "Tekstil & Aksesuar",
+            "custom": "Özel Proje"
+        },
+        "placeholders": {
+            "quantity": "Tahmini Adet",
+            "note": "Özel tasarım gereksinimleriniz...",
+            "name": "Ad Soyad",
+            "email": "E-posta"
+        },
+        "btns": {
+            "back": "← Geri",
+            "next": "Sonraki Adım",
+            "submit": "Talebi Gönder"
+        },
+        "success": {
+            "title": "Talebiniz Alındı.",
+            "sub": "48 saat içinde size özel koleksiyon önerisi ile dönüş yapacağız.",
+            "btn": "Yeni Form"
+        }
     }
 }

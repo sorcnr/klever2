@@ -14,6 +14,9 @@
         "p4": "We are not just clothing manufacturers; we are a team that brings clothing designs to life, positively impacting people's lives and work. Focusing on uniqueness and quality in every detail, we strengthen our position in the industry and continue to provide the best service to our customers."
     },
     "products": {
+        "eyebrow": "Collections",
+        "title": "Featured Designs",
+        "more": "View All →",
         "summer": {
             "head": "Elegant and Powerful",
             "h2": "Express Your Style in Every Situation.",
@@ -23,6 +26,12 @@
             "head": "Bringing Comfort and Elegance Together in Hotel Textiles",
             "h2": "Make a Good First Impression with Your Guests; We Carry the Elegance of Textiles.",
             "alt": "We are here to elevate the comfort and aesthetics of your hotel to the highest level. Providing a pleasant atmosphere for your guests is the primary purpose of our special designs with every stitch. High quality and elegance in our bedspreads, towel sets, and other textile products prioritize offering your guests an unforgettable experience. By bringing together comfort and elegance in the world of hotel textiles, we help you create an environment where your guests will enjoy staying."
+        },
+        "home": {
+            "1": "Hospitality Excellence",
+            "2": "Culinary Artistry",
+            "3": "Zen & Balance",
+            "4": "Business Prestige"
         }
     },
     "slogan": {
@@ -98,10 +107,91 @@
         "modalTitle": "Message has arrived!",
         "send": "Send"
     },
-    "hero": "staff clothing, school uniforms, and costumes",
+    "hero": {
+        "eyebrow": "Hospitality · Premium Uniforms",
+        "head": "We bring your corporate identity",
+        "head_italic": "to life on fabric.",
+        "subtext": "Tailor-made, design-oriented uniform collections with artisan precision for five-star hotels and premium businesses."
+    },
     "Zevq": {
         "head": "Klever Creative: ZEVQ",
         "body": "We combine Klever Textile's meticulous production with an artistic vision. ZEVQ is a 'wearable art' project that redefines luxury and craftsmanship in festival fashion. From handmade corsets to iconic faux fur designs, every piece comes to life with the technical expertise of Klever workshops and the unique touches of our design team.",
         "button": "Visit Website"
+    },
+    "stats": {
+        "projects": "Completed Projects",
+        "experience": "Years Experience",
+        "export": "Export to Countries",
+        "hotels": "Hotel Chains"
+    },
+    "sectors_home": {
+        "eyebrow": "Our Expertise",
+        "title": "Sector-Specific Solutions",
+        "more": "View All →",
+        "items": {
+            "otel": { "title": "Hotel & Resort", "desc": "Prestigious uniform collections for luxury hospitality businesses." },
+            "dining": { "title": "Fine Dining", "desc": "Aesthetic and functional designs for restaurant and service teams." },
+            "spa": { "title": "Spa & Wellness", "desc": "Relaxing textile solutions prioritizing comfort and hygiene." },
+            "aviation": { "title": "Aviation", "desc": "High-standard technical clothing for cabin and ground crews." },
+            "corp": { "title": "Corporate", "desc": "Modern and corporate looks for office and management staff." },
+            "health": { "title": "Medical", "desc": "Technical fabric uniforms for medical teams, durable and safe." }
+        }
+    },
+    "about": {
+        "eyebrow": "About Us",
+        "title": "Our Story",
+        "lead": "We are a team providing services in the field of staff clothing, school uniforms, and costumes for over a decade. Our experience has helped solidify our position in the industry by creating unique and special designs.",
+        "p1": "Rather than traditional clothing production, our workshop offers unconventional designs and custom tailoring services. Our expert tailors specialize in creating custom-made garments tailored to individual measurements.",
+        "p2": "With our custom designs for brands and individuals, we create clothing collections that hold special meaning for each person or company.",
+        "team_title": "Our Team",
+        "team": {
+            "burcak": { "name": "Burçak Yarın", "role": "Founder & CEO" },
+            "cagil": { "name": "Çağıl Çınar", "role": "CTO" },
+            "burcu": { "name": "Burcu Yarın", "role": "CMO" }
+        }
+    },
+    "cta_home": {
+        "eyebrow": "Sınırsız Hizmet",
+        "title_main": "Get a",
+        "title_highlight": "quote",
+        "title_end": "for your project.",
+        "sub": "We get in touch with a customized price and collection proposal within 48 hours.",
+        "btn": "Get Started Now"
+    },
+    "form_wizard": {
+        "steps": {
+            "sector": "Sector",
+            "product": "Product",
+            "details": "Details",
+            "contact": "Contact"
+        },
+        "questions": {
+            "sector": "Which sector is the quote for?",
+            "product": "Select product type",
+            "details": "Project Details",
+            "contact": "Contact Information"
+        },
+        "options": {
+            "mix": "Full Collection (Mix)",
+            "uniform": "Uniform Only",
+            "textile": "Textile & Accessories",
+            "custom": "Custom Project"
+        },
+        "placeholders": {
+            "quantity": "Estimated Quantity",
+            "note": "Your custom design requirements...",
+            "name": "Full Name",
+            "email": "Email Address"
+        },
+        "btns": {
+            "back": "← Back",
+            "next": "Next Step",
+            "submit": "Submit Request"
+        },
+        "success": {
+            "title": "Request Received.",
+            "sub": "We will get back to you with a personalized collection proposal within 48 hours.",
+            "btn": "New Form"
+        }
     }
 }

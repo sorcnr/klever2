@@ -1,100 +1,84 @@
-
-import { Pagination, Navigation, Autoplay } from 'swiper/modules'
-import { Swiper, SwiperSlide, } from 'swiper/react'
-import { useMediaQuery } from 'react-responsive';
-
-// Import Swiper styles
-import 'swiper/css';
-import 'swiper/css/effect-cube';
-import 'swiper/css/pagination';
-import 'swiper/css/navigation';
-import 'swiper/css/autoplay';
-
-//import s1 from '../img/Biblos-Resort-Alacati.png'
-import s2 from '../img/logo/9bucuk.png'
-import s3 from '../img/logo/dogus.jpeg'
-import s4 from '../img/urla-enginar.png'
-import s5 from '../img/logo/jojo-beach.png'
-import s6 from '../img/logo/bisan.png'
-import s7 from '../img/logo/TRANCHE .jpg'
-import s8 from '../img/logo/bmw.png'
-//import s9 from '../img/logo/balcova.png'
-import s10 from '../img/logo/deca.jpeg'
-//import s11 from '../img/logo/cercis-murat.jpeg'
-import s12 from '../img/logo/egesistem.gif'
-//import s13 from '../img/logo/emre-kara.png'
-//import s14 from '../img/logo/fethiye.png'
-//import s15 from '../img/logo/foca.png'
-import s16 from '../img/logo/kusadasi-yat.jpeg'
-//import s17 from '../img/logo/kusadasi.png'
-import s18 from '../img/logo/lucky.png'
-import s19 from '../img/logo/mado.png'
-import s20 from '../img/logo/piza-rucola.png'
-import s21 from '../img/logo/port-yelken.jpeg'
-//import s22 from '../img/logo/seferihisar.png'
-import s23 from '../img/logo/tnr-hotel.png'
-//import s24 from '../img/logo/tugce.jpeg'
-import s25 from '../img/logo/Unique.jpg'
-import s26 from '../img/logo/330.jpg'
-import s27 from '../img/logo/alacati-kafasi.jpg'
-import s28 from '../img/logo/lucky.jpg'
-import s29 from '../img/logo/casa-mimas.jpg'
-import s30 from '../img/logo/swiss-logo.jpeg'
-import s31 from '../img/logo/qlusive.png'
-import s32 from '../img/logo/qua.png'
-
-import { LazyLoadImage } from 'react-lazy-load-image-component';
 import { useTranslation } from 'react-i18next';
 
+// ── Logo imports ──
+import s2 from '../img/logo/9bucuk.png';
+import s3 from '../img/logo/dogus.jpeg';
+import s4 from '../img/urla-enginar.png';
+import s5 from '../img/logo/jojo-beach.png';
+import s6 from '../img/logo/bisan.png';
+import s7 from '../img/logo/TRANCHE .jpg';
+import s8 from '../img/logo/bmw.png';
+import s10 from '../img/logo/deca.jpeg';
+import s12 from '../img/logo/egesistem.gif';
+import s16 from '../img/logo/kusadasi-yat.jpeg';
+import s18 from '../img/logo/lucky.png';
+import s19 from '../img/logo/mado.png';
+import s20 from '../img/logo/piza-rucola.png';
+import s21 from '../img/logo/port-yelken.jpeg';
+import s23 from '../img/logo/tnr-hotel.png';
+import s25 from '../img/logo/Unique.jpg';
+import s30 from '../img/logo/swiss-logo.jpeg';
+import s31 from '../img/logo/qlusive.png';
+import s32 from '../img/logo/qua.png';
+import s33 from '../img/logo/330.jpg';
+import s34 from '../img/logo/alacati-kafasi.jpg';
+import s35 from '../img/logo/casa-mimas.jpg';
+import s36 from '../img/logo/cercis-murat.jpeg';
+import s37 from '../img/logo/opel.png';
+import s38 from '../img/logo/BWA .png';
+import s39 from '../img/logo/bahcesehir.png';
+import s40 from '../img/logo/biblos.png';
+import s41 from '../img/logo/emre-kara.png';
+import s42 from '../img/logo/foca.png';
+import s43 from '../img/logo/kusadasi.png';
+import s44 from '../img/logo/lucky.jpg';
+import s45 from '../img/logo/bornovakolejilogo.jpg';
+import s46 from '../img/logo/fethiye.jpeg';
+import s47 from '../img/logo/tugce.jpeg';
+import s48 from '../img/logo/balcova.jpeg';
 
 function RefSlider() {
-    const slides = [s31, s32, s30, s25, s26, s27, s28, s29, s2, s3, s4, s5, s6, s7, s8, s10, s12, s16, s18, s19, s20, s21, s23,];
-    const slidesPerView = window.innerWidth > 960 ? 5 : 3;
     const { t } = useTranslation();
-    const isMobile = useMediaQuery({ minWidth: 768 });
+
+    // All reference logos
+    const allLogos = [
+        s31, s32, s30, s25, s33, s34, s18, s35,
+        s2, s3, s10, s5, s7, s6, s8, s37,
+        s36, s38, s39, s40, s41, s42, s43, s44,
+        s12, s16, s19, s20, s21, s23, s4,
+        s45, s46, s47, s48,
+    ];
+
     return (
-        <div className='w-max-[1200px] flex flex-col h-auto mt-10 -z-3' id='ref'>
-            <h2 className='px-5 font-menu text-3xl text-web-300 font-bold'>{t("ref.head")}</h2>
-            {isMobile && <Swiper
-                slidesPerView={slidesPerView}
-                spaceBetween={0}
-                loop={true}
+        <section className="bg-klever-primary section-padding border-t border-white/5" id="ref">
+            <div className="container-max px-5 md:px-8 lg:px-20">
+                {/* Section Header */}
+                <div className="flex items-center gap-6 mb-16">
+                    <div className="h-[1px] flex-1 bg-white/10"></div>
+                    <h2 className="text-[11px] uppercase tracking-[0.2em] text-klever-text-muted font-medium">
+                        {t("ref.head")}
+                    </h2>
+                    <div className="h-[1px] flex-1 bg-white/10"></div>
+                </div>
 
-                navigation={true}
-                modules={[Pagination, Navigation, Autoplay]}
-                autoplay={{
-                    delay: 1500,
-                    disableOnInteraction: false,
-
-
-                }}
-
-                className="w-full  h-[30vh] p-5 "
-            >
-                {slides.map((slide, index) => (
-                    <SwiperSlide key={index} className='bg-white' ><LazyLoadImage
-                        src={slide}
-                        alt={`${index} ${slide}`}
-                        className="h-full w-full object-scale-down "
-                    /></SwiperSlide>
-                ))}
-
-
-            </Swiper>}
-
-            <div className='flex flex-row flex-wrap justify-center items-center gap-4 bg-white w-[700px]} py-4 px-4 '>
-                {slides.map((slide, index) => (
-                    <LazyLoadImage
-                        src={slide}
-                        alt={`${index} ${slide}`}
-                        className=" lg:w-[9vh] w-[15vh] opacity-50 object-scale-down grayscale sepia-0 hover:grayscale-0 hover:opacity-100 hover:sepia-0 transition-all hover:scale-[1.2] hover:z-10"
-                    />
-                ))}
+                {/* Logo Grid */}
+                <div className="grid grid-cols-4 sm:grid-cols-5 md:grid-cols-6 lg:grid-cols-8 gap-[1px] bg-white/[0.03]">
+                    {allLogos.map((logo, index) => (
+                        <div
+                            key={index}
+                            className="group bg-klever-primary hover:bg-white/[0.04] transition-all duration-500 flex items-center justify-center p-5 lg:p-6 aspect-square"
+                        >
+                            <img
+                                src={logo}
+                                alt="Reference"
+                                className="max-h-10 lg:max-h-12 w-auto object-contain grayscale opacity-40 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-500 contrast-125"
+                            />
+                        </div>
+                    ))}
+                </div>
             </div>
-            <h2 className='px-5 font-menu text-3xl text-web-300 font-bold'>{t("ref.message")}</h2>
-            <p className='font-thin px-8 text-justify font-web-300 pt-3'>{t("ref.alt")}</p>
-        </div>
-    )
+        </section>
+    );
 }
 
-export default RefSlider
+export default RefSlider;

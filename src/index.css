@@ -1,85 +1,112 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
-
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --color-bg-void: #111110;
+  --color-bg-primary: #1C1C1A;
+  --color-bg-surface: #2A2A26;
+  --color-bg-elevated: #3A3A34;
+  --color-bg-cream: #F5F2ED;
+  --color-bg-cream-deep: #EDE9E2;
+  --color-bg-product: #D5CFC6;
+
+  --color-text-primary: #F0EDE8;
+  --color-text-secondary: #B8B4AE;
+  --color-text-muted: #666660;
+  --color-text-disabled: #3A3A34;
+  --color-text-dark: #1C1C1A;
+
+  --color-gold-light: #F0D898;
+  --color-gold-primary: #C4A96A;
+  --color-gold-dark: #8B7355;
+  --color-gold-bronze: #5C4A32;
+
+  --color-success: #1D9E75;
+  --color-error: #E24B4A;
+  --color-warning: #EF9F27;
+  --color-info: #378ADD;
+}
 
 @layer base {
   html {
     font-family: "Inter", system-ui, sans-serif;
     scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   body {
-    scroll-behavior: smooth;
+    background-color: var(--color-bg-primary);
+    color: var(--color-text-primary);
     overflow-x: hidden;
-    background-color: #f8f9fa;
   }
 
-  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 400;
+  }
+
+  button, input, textarea, select {
+    border-radius: 0 !important;
+  }
 }
 
 @layer components {
-  .g-modal {
-    position: absolute;
-    top: 55%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-
+  .btn-primary {
+    @apply bg-klever-gold-primary text-klever-text-dark px-8 py-3 uppercase tracking-button text-[11px] font-medium transition-colors duration-150;
+    border-radius: 0;
+  }
+  .btn-primary:hover {
+    @apply bg-klever-gold-light;
+  }
+  .btn-primary:active {
+    @apply bg-klever-gold-dark;
   }
 
-}
-
-.hero-section {
-  animation: hero-section linear forwards 1s;
-  animation-timeline: view();
-  animation-range: exit 0% cover 90%;
-  transform-origin: top;
-
-}
-
-@keyframes hero-section {
-  0% {
-    scale: 1;
+  .btn-secondary {
+    @apply bg-transparent text-klever-gold-primary border-[0.5px] border-klever-gold-primary px-8 py-[11px] uppercase tracking-button text-[11px] font-medium transition-all duration-150;
+    border-radius: 0;
+  }
+  .btn-secondary:hover {
+    @apply bg-klever-gold-primary/10 border-klever-gold-primary;
   }
 
-  100% {
-    scale: 3;
-    opacity: 0;
+  .btn-ghost {
+    @apply bg-transparent text-klever-text-secondary underline underline-offset-4 transition-colors duration-150;
+  }
+  .btn-ghost:hover {
+    @apply text-klever-text-primary;
+  }
+
+  .eyebrow {
+    @apply uppercase tracking-eyebrow text-[10px] text-klever-gold-primary;
+  }
+
+  .section-padding {
+    @apply px-5 md:px-8 lg:px-20 py-16 lg:py-24;
+  }
+
+  .container-max {
+    @apply max-w-[1280px] mx-auto w-full;
   }
 }
 
-.header {
-  position: relative;
-  overflow: hidden;
-  height: 40vh;
-  animation: hero-section linear forwards 200ms;
-  animation-timeline: view();
-  animation-range: exit 0% cover 85%;
-  transform-origin: top;
+/* Custom scrollbar for premium look */
+::-webkit-scrollbar {
+  width: 8px;
 }
 
-.header h1 {
-  color: black;
-  position: absolute;
-  bottom: 2rem;
-  right: 1rem;
-  z-index: 2;
+::-webkit-scrollbar-track {
+  background: var(--color-bg-void);
 }
 
-.header>.background {
-  width: 100%;
-  height: 130%;
-  background-size: cover;
-  background-image: url('./img/main-klever.jpg');
-  position: absolute;
-  top: 0;
-  left: 0;
-  z-index: 1;
-  scale: 1.2;
-  
+::-webkit-scrollbar-thumb {
+  background: var(--color-bg-elevated);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-muted);
 }

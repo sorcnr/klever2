@@ -1,33 +1,25 @@
-import InfoSection from './InfoSection';
 import NavbarComponent from './Navbar';
-import Footer from './Footer'
-import Products from './Products'
-import ImageSlider from './ImageSlider'
-import SloganImage1 from './SloganImage1'
-import SloganImage2 from './SloganImage2'
-import SloganImage3 from './SloganImage3'
-import ContactForm from './ContactForm'
-import RefSlider from './RefSlider'
-
-import RefImageGal from './RefImageGal'
-import Intro from './Intro'
-import NotFound from './NotFound'
-
+import Footer from './Footer';
+import Products from './Products';
+import HeroSection from './HeroSection';
+import StatBand from './StatBand';
+import SectorsSection from './SectorsSection';
+import CTASection from './CTASection';
+import ContactForm from './ContactForm';
+import RefSlider from './RefSlider';
+import AboutSection from './AboutSection';
+import NotFound from './NotFound';
 
 export {
-    InfoSection,
     NavbarComponent,
     Footer,
     Products,
-    
-    ImageSlider,
-    SloganImage1,
-    SloganImage2,
-    SloganImage3,
+    HeroSection,
+    StatBand,
+    SectorsSection,
+    CTASection,
     ContactForm,
     RefSlider,
-    RefImageGal,
-    Intro,
+    AboutSection,
     NotFound
-    
 }
