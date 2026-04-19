@@ -1,8 +1,8 @@
 import { useTranslation } from "react-i18next";
-import mas1 from '../img/masonry/masonry1.png';
-import mas2 from '../img/masonry/masonry2.png';
-import mas3 from '../img/masonry/masonry3.png';
-import mas4 from '../img/masonry/masonry4.png';
+import mas1 from '../img/masonry/masonry1.webp';
+import mas2 from '../img/masonry/masonry2.webp';
+import mas3 from '../img/masonry/masonry3.webp';
+import mas4 from '../img/masonry/masonry4.webp';
 
 function Products() {
     const { t } = useTranslation();
