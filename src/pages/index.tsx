@@ -2,6 +2,7 @@ import { lazy, Suspense } from 'react';
 
 const HeroSection = lazy(() => import('../components/HeroSection'));
 const StatBand = lazy(() => import('../components/StatBand'));
+const InspirationSection = lazy(() => import('../components/InspirationSection'));
 const AboutSection = lazy(() => import('../components/AboutSection'));
 const SectorsSection = lazy(() => import('../components/SectorsSection'));
 const Products = lazy(() => import('../components/Products'));
@@ -18,6 +19,9 @@ function HomePage() {
 
         {/* 2. STAT BANDI */}
         <StatBand />
+
+        {/* INSPIRATION SCROLL */}
+        <InspirationSection />
 
         {/* 3. HAKKIMIZDA */}
         <AboutSection />

@@ -36,13 +36,14 @@ import s45 from '../img/logo/bornovakolejilogo.jpg';
 import s46 from '../img/logo/fethiye.jpeg';
 import s47 from '../img/logo/tugce.jpeg';
 import s48 from '../img/logo/balcova.jpeg';
+import sKempinski from '../img/logo/kempinski.png';
 
 function RefSlider() {
     const { t } = useTranslation();
 
     // All reference logos
     const allLogos = [
-        s31, s32, s30, s25, s33, s34, s18, s35,
+        sKempinski, s31, s32, s30, s25, s33, s34, s18, s35,
         s2, s3, s10, s5, s7, s6, s8, s37,
         s36, s38, s39, s40, s41, s42, s43, s44,
         s12, s16, s19, s20, s21, s23, s4,

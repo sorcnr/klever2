@@ -190,8 +190,25 @@
         },
         "success": {
             "title": "Talebiniz Alındı.",
-            "sub": "48 saat içinde size özel koleksiyon önerisi ile dönüş yapacağız.",
+            "sub": "48 saat içinde size özel hazırladığımız fiyat ve koleksiyon teklifi ile iletişime geçeceğiz.",
             "btn": "Yeni Form"
+        }
+    },
+    "inspiration": {
+        "slide1": {
+            "subtitle": "İLHAMDAN KİMLİĞE",
+            "title": "Mimariden İlham Alan Çizgiler",
+            "desc": "Otelin benzersiz mimarisinden, kıyı konumundan ve seçkin misafir deneyiminden ilham alan özel bir üniforma koleksiyonu. Her çizgi ve kavis, kurumsal kimliğin özünü yansıtır."
+        },
+        "slide2": {
+            "subtitle": "DOKULAR & RENKLER",
+            "title": "Uyumla İşlenen Detaylar",
+            "desc": "Doğal dokular, keten görünümlü kumaşlar ve mimariden ilham alan taş, kum ve ahşap tonları kusursuz bir uyum içinde. Özel aksesuarlar ve ince detaylar üstün işçiliği yansıtır."
+        },
+        "slide3": {
+            "subtitle": "KOLEKSİYON",
+            "title": "Misafirperverlik İçin Tasarlandı",
+            "desc": "Malzeme seçiminden kesime ve son rötuşlara kadar her detay, otelin kimliğini güçlendirmek ve resepsiyondan kat hizmetlerine kadar tüm misafir yolculuğunu zenginleştirmek için tasarlandı."
         }
     }
 }

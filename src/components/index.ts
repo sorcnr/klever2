@@ -9,6 +9,7 @@ import ContactForm from './ContactForm';
 import RefSlider from './RefSlider';
 import AboutSection from './AboutSection';
 import NotFound from './NotFound';
+import InspirationSection from './InspirationSection';
 
 export {
     NavbarComponent,
@@ -16,6 +17,7 @@ export {
     Products,
     HeroSection,
     StatBand,
+    InspirationSection,
     SectorsSection,
     CTASection,
     ContactForm,

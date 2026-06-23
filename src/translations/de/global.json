@@ -101,7 +101,24 @@
     "hero": "Mitarbeiterkleidung, Schuluniformen und Kostüme",
     "Zevq": {
         "head": "Klever Creative: ZEVQ",
-        "body": "Wir verbinden die sorgfältige Produktion von Klever Textile mit einer künstlerischen Vision. ZEVQ ist ein 'Wearable Art'-Projekt, das Luxus und Handwerkskunst in der Festivalmode neu definiert. Von handgefertigten Korsetts bis hin zu ikonischen Kunstpelzdesigns wird jedes Stück durch die technische Expertise der Klever-Werkstätten und die einzigartigen Akzente unseres Designteams zum Leben erweckt.",
+        "body": "Wir verbinden die sorgfältige Produktion von Klever Textile mit einer künstlerischen Vision. ZEVQ ist ein 'Wearable Art'-Projekt, das Luxus und Handwerkskunst in der Festivalmode neu definiert. Von handgefertigten Korsetts bis hin to ikonischen Kunstpelzdesigns wird jedes Stück durch die technische Expertise der Klever-Werkstätten und die einzigartigen Akzente unseres Designteams zum Leben erweckt.",
         "button": "Besuchen Sie die Website"
+    },
+    "inspiration": {
+        "slide1": {
+            "subtitle": "INSPIRATION ZUR IDENTITÄT",
+            "title": "Von der Architektur inspiriert",
+            "desc": "Eine maßgeschneiderte Uniformkollektion, inspiriert von der Architektur des Hotels, der Lage an der Küste und dem anspruchsvollen Gästerlebnis. Jede Linie und Kurve spiegelt die Kernidentität wider."
+        },
+        "slide2": {
+            "subtitle": "TEXTUREN & FARBEN",
+            "title": "In Harmonie gefertigt",
+            "desc": "Natürliche Texturen, Stoffe im Leinen-Look und von der Architektur inspirierte Farben wie Stein-, Sand- und Holztöne in perfekter Harmonie. Akzentuierte Details spiegeln erstklassige Handwerkskunst wider."
+        },
+        "slide3": {
+            "subtitle": "DIE KOLLEKTION",
+            "title": "Für Gastfreundschaft entworfen",
+            "desc": "Jedes Detail – von der Materialauswahl über die Silhouette bis hin zur Veredelung – wurde entwickelt, um die Identität des Hauses zu stärken und die Reise des Gastes von der Rezeption bis zum Zimmerservice zu verbessern."
+        }
     }
 }

@@ -193,5 +193,22 @@
             "sub": "We will get back to you with a personalized collection proposal within 48 hours.",
             "btn": "New Form"
         }
+    },
+    "inspiration": {
+        "slide1": {
+            "subtitle": "INSPIRATION TO IDENTITY",
+            "title": "Inspired by Architecture",
+            "desc": "A bespoke uniform collection inspired by the hotel's architecture, coastal setting and refined guest experience. Every line and curve reflects the core identity."
+        },
+        "slide2": {
+            "subtitle": "TEXTURES & COLORS",
+            "title": "Crafted in Harmony",
+            "desc": "Natural textures, linen-look fabrics, and architectural inspired colors like stone, sand, and wood tones in perfect harmony. Accent details reflect premium craftsmanship."
+        },
+        "slide3": {
+            "subtitle": "THE COLLECTION",
+            "title": "Designed for Hospitality",
+            "desc": "Every detail — from material selection to silhouette and finishing — is designed to reinforce the property's identity and enhance the guest journey from Reception to Housekeeping."
+        }
     }
 }

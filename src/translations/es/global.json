@@ -103,5 +103,22 @@
         "head": "Klever Creative: ZEVQ",
         "body": "Combinamos la producción meticulosa de Klever Textile con una visión artística. ZEVQ es un proyecto de 'arte portátil' que redefine el lujo y la artesanía en la moda de festivales. Desde corsés hechos a mano hasta diseños icónicos de piel sintética, cada pieza cobra vida con la experiencia técnica de los talleres de Klever y los toques únicos de nuestro equipo de diseño.",
         "button": "Visita el sitio web"
+    },
+    "inspiration": {
+        "slide1": {
+            "subtitle": "DE LA INSPIRACIÓN A LA IDENTIDAD",
+            "title": "Inspirado en la Arquitectura",
+            "desc": "Una colección de uniformes a medida inspirada en la arquitectura del hotel, su entorno costero y una experiencia refinada para los huéspedes. Cada línea y curva refleja la identidad principal."
+        },
+        "slide2": {
+            "subtitle": "TEXTURAS Y COLORES",
+            "title": "Creado en Armonía",
+            "desc": "Texturas naturales, telas con aspecto de lino y colores inspirados en la arquitectura como los tonos piedra, arena y madera en perfecta armonía. Los detalles de acento reflejan una artesanía de primera calidad."
+        },
+        "slide3": {
+            "subtitle": "LA COLECCIÓN",
+            "title": "Diseñado para la Hospitalidad",
+            "desc": "Cada detalle, desde la selección de materiales hasta la silueta y los acabados, está diseñado para reforzar la identidad de la propiedad y mejorar la experiencia del huésped desde la recepción hasta el servicio de habitaciones."
+        }
     }
 }
