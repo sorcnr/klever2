@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next";
+import { Link } from "react-router-dom";
 
 const currentYear = new Date().getFullYear();
 
@@ -44,6 +45,7 @@ function Footer() {
                                 <li><a href="#products" className="hover:text-klever-text-primary transition-colors">{t("Nav.products")}</a></li>
                                 <li><a href="#ref" className="hover:text-klever-text-primary transition-colors">{t("Nav.ref")}</a></li>
                                 <li><a href="#contact" className="hover:text-klever-text-primary transition-colors">{t("Nav.contact")}</a></li>
+                                <li><Link to="/blog" className="hover:text-klever-text-primary transition-colors">Blog</Link></li>
                             </ul>
                         </div>
                         

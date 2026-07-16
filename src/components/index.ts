@@ -10,6 +10,7 @@ import RefSlider from './RefSlider';
 import AboutSection from './AboutSection';
 import NotFound from './NotFound';
 import InspirationSection from './InspirationSection';
+import ReadingProgress from './ReadingProgress';
 
 export {
     NavbarComponent,
@@ -23,5 +24,6 @@ export {
     ContactForm,
     RefSlider,
     AboutSection,
-    NotFound
+    NotFound,
+    ReadingProgress
 }

@@ -1,0 +1,28 @@
+{
+  "name": "klever-blog",
+  "private": true,
+  "version": "1.0.0",
+  "main": "package.json",
+  "license": "UNLICENSED",
+  "scripts": {
+    "dev": "sanity dev",
+    "start": "sanity start",
+    "build": "sanity build",
+    "deploy": "sanity deploy",
+    "deploy-graphql": "sanity graphql deploy"
+  },
+  "keywords": [
+    "sanity"
+  ],
+  "dependencies": {
+    "sanity": "^3.0.0",
+    "styled-components": "^6.0.0",
+    "@sanity/icons": "^3.3.0",
+    "@sanity/vision": "^3.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.0.25",
+    "@types/styled-components": "^5.1.26",
+    "typescript": "^5.0.0"
+  }
+}

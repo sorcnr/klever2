@@ -5,9 +5,11 @@ import { components, hooks, utils } from '@generouted/react-router/client'
 
 export type Path =
   | `/`
+  | `/blog`
+  | `/blog/:slug`
 
 export type Params = {
-  
+  '/blog/:slug': { slug: string }
 }
 
 export type ModalPath = never

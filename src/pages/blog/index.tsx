@@ -1,0 +1,364 @@
+import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { motion, AnimatePresence } from 'framer-motion';
+import { client, urlFor } from '../../lib/sanity';
+import { useSeo } from '../../lib/useSeo';
+
+interface Post {
+  _id: string;
+  title: string;
+  slug: { current: string };
+  publishedAt: string;
+  mainImage: any;
+  seo?: { metaDescription?: string };
+  authorName?: string;
+  categories?: { title: string }[];
+  body?: any[];
+}
+
+export default function BlogIndex() {
+  const [posts, setPosts] = useState<Post[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [selectedCategory, setSelectedCategory] = useState('Tümü');
+
+  useSeo({ type: 'blog-list' });
+
+  useEffect(() => {
+    client
+      .fetch<Post[]>(
+        `*[_type == "post"] | order(publishedAt desc) {
+          _id,
+          title,
+          slug,
+          publishedAt,
+          mainImage,
+          seo,
+          "authorName": author->name,
+          "categories": categories[]->{ title },
+          body
+        }`
+      )
+      .then((data) => {
+        setPosts(data);
+        setLoading(false);
+      });
+  }, []);
+
+  // Extract unique categories
+  const categories = [
+    'Tümü',
+    ...Array.from(
+      new Set(
+        posts.flatMap((p) => p.categories?.map((c) => c.title) || []).filter(Boolean)
+      )
+    ),
+  ];
+
+  // Filter posts
+  const filteredPosts = posts.filter((post) => {
+    if (selectedCategory === 'Tümü') return true;
+    return post.categories?.some((c) => c.title === selectedCategory);
+  });
+
+  const featured = filteredPosts[0];
+  const remaining = filteredPosts.slice(1);
+
+  // Helper to calculate reading time
+  const getReadingTime = (body: any[] | undefined) => {
+    if (!body) return '3 dk okuma';
+    const text = body
+      .map((block) => {
+        if (block._type !== 'block' || !block.children) return '';
+        return block.children.map((c: any) => c.text).join(' ');
+      })
+      .join(' ');
+    const words = text.split(/\s+/).length;
+    const minutes = Math.max(1, Math.ceil(words / 200));
+    return `${minutes} dk okuma`;
+  };
+
+  // Animation variants
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    show: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.1,
+      },
+    },
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: 20 },
+    show: {
+      opacity: 1,
+      y: 0,
+      transition: {
+        duration: 0.5,
+        ease: [0.25, 0.1, 0.25, 1],
+      },
+    },
+  };
+
+  return (
+    <div className="bg-klever-primary min-h-screen text-klever-text-primary overflow-hidden">
+      {/* ── Page Header ── */}
+      <section className="relative pt-24 pb-16 md:pt-32 md:pb-24 overflow-hidden border-b border-white/[0.06]">
+        {/* Background Decorative Grid */}
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,#8080800a_1px,transparent_1px),linear-gradient(to_bottom,#8080800a_1px,transparent_1px)] bg-[size:14px_24px] pointer-events-none" />
+        <div className="absolute top-0 right-0 w-96 h-96 bg-klever-gold-primary/5 blur-[120px] rounded-full pointer-events-none" />
+
+        <div className="container-max px-5 md:px-8 lg:px-20 relative z-10">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, ease: 'easeOut' }}
+            className="max-w-2xl"
+          >
+            <span className="eyebrow block mb-4">INSIGHTS &amp; STORIES</span>
+            <h1 className="text-[44px] md:text-[60px] font-serif font-light leading-[1.1] mb-6">
+              Klever <span className="italic text-klever-gold-primary">Journal</span>
+            </h1>
+            <p className="text-klever-text-secondary text-sm md:text-base leading-relaxed font-light max-w-lg">
+              Hospitality tekstili, tasarım trendleri ve lüks otel konseptlerine dair derinlemesine incelemeler.
+            </p>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* ── Sticky Category Filter ── */}
+      <div className="sticky top-16 z-40 bg-klever-primary/90 backdrop-blur-md border-b border-white/[0.06]">
+        <div className="container-max px-5 md:px-8 lg:px-20 py-4 flex items-center justify-between gap-4">
+          <div className="flex items-center gap-2 overflow-x-auto no-scrollbar py-1 w-full lg:w-auto -mx-5 px-5 lg:mx-0 lg:px-0">
+            {categories.map((cat) => (
+              <button
+                key={cat}
+                onClick={() => setSelectedCategory(cat)}
+                className={`px-5 py-2 text-[10px] uppercase tracking-widest transition-all duration-300 flex-shrink-0 font-medium ${
+                  selectedCategory === cat
+                    ? 'bg-klever-gold-primary text-klever-text-dark'
+                    : 'bg-transparent text-klever-text-muted border border-white/10 hover:border-klever-gold-primary hover:text-klever-text-primary'
+                }`}
+              >
+                {cat}
+              </button>
+            ))}
+          </div>
+          <span className="hidden lg:inline text-[11px] text-klever-text-muted font-light uppercase tracking-wider">
+            {filteredPosts.length} içerik bulundu
+          </span>
+        </div>
+      </div>
+
+      {loading ? (
+        <div className="flex items-center justify-center py-48">
+          <div className="relative w-12 h-12">
+            <div className="absolute inset-0 border-2 border-klever-gold-primary/20 rounded-full" />
+            <div className="absolute inset-0 border-2 border-klever-gold-primary border-t-transparent rounded-full animate-spin" />
+          </div>
+        </div>
+      ) : filteredPosts.length === 0 ? (
+        <div className="container-max px-5 md:px-8 lg:px-20 py-32 text-center">
+          <p className="text-klever-text-muted text-xs uppercase tracking-[0.2em]">Henüz bu kategoride yazı eklenmedi</p>
+        </div>
+      ) : (
+        <div className="container-max px-5 md:px-8 lg:px-20 py-16 lg:py-24">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={selectedCategory}
+              initial="hidden"
+              animate="show"
+              variants={containerVariants}
+              className="space-y-16 lg:space-y-24"
+            >
+              {/* ── Featured Post (Cinematic Layout) ── */}
+              {featured && (
+                <motion.div variants={itemVariants}>
+                  <Link
+                    to={`/blog/${featured.slug?.current}`}
+                    className="group block relative overflow-hidden bg-klever-surface border border-white/[0.06] hover:border-klever-gold-primary/30 transition-all duration-700"
+                  >
+                    <div className="flex flex-col lg:flex-row min-h-[420px] lg:min-h-[500px]">
+                      {/* Image Area */}
+                      <div className="lg:w-[60%] relative overflow-hidden min-h-[300px] lg:min-h-auto">
+                        {featured.mainImage ? (
+                          <img
+                            src={urlFor(featured.mainImage)!.width(1200).height(800).url()}
+                            alt={featured.title}
+                            className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-[1200ms] ease-out"
+                          />
+                        ) : (
+                          <div className="absolute inset-0 bg-gradient-to-br from-klever-elevated to-klever-surface" />
+                        )}
+                        <div className="absolute inset-0 bg-gradient-to-t lg:bg-gradient-to-r from-klever-primary via-transparent to-transparent pointer-events-none" />
+                      </div>
+
+                      {/* Content Area */}
+                      <div className="lg:w-[40%] p-8 lg:p-16 flex flex-col justify-center relative z-10 bg-klever-surface/40 backdrop-blur-sm">
+                        <div className="flex items-center gap-3 mb-6">
+                          <span className="eyebrow">Öne Çıkan</span>
+                          <span className="w-1.5 h-1.5 bg-klever-gold-primary rounded-full" />
+                          <span className="text-[10px] uppercase tracking-widest text-klever-text-muted">
+                            {getReadingTime(featured.body)}
+                          </span>
+                        </div>
+
+                        {featured.categories && featured.categories.length > 0 && (
+                          <div className="flex flex-wrap gap-2 mb-6">
+                            {featured.categories.map((cat, i) => (
+                              <span
+                                key={i}
+                                className="text-[9px] uppercase tracking-widest text-klever-gold-primary/80 border border-klever-gold-primary/20 px-2 py-0.5"
+                              >
+                                {cat.title}
+                              </span>
+                            ))}
+                          </div>
+                        )}
+
+                        <h2 className="text-2xl lg:text-4xl font-serif font-light text-klever-text-primary leading-tight mb-6 group-hover:text-klever-gold-primary transition-colors duration-300">
+                          {featured.title}
+                        </h2>
+
+                        {featured.seo?.metaDescription && (
+                          <p className="text-sm text-klever-text-secondary leading-relaxed mb-8 line-clamp-3 font-light">
+                            {featured.seo.metaDescription}
+                          </p>
+                        )}
+
+                        <div className="mt-auto pt-6 border-t border-white/5 flex items-center justify-between">
+                          <div className="text-[10px] uppercase tracking-widest text-klever-text-muted flex items-center gap-2">
+                            {featured.authorName && <span className="text-klever-text-secondary">{featured.authorName}</span>}
+                            {featured.publishedAt && (
+                              <>
+                                <span className="opacity-40">•</span>
+                                <span>
+                                  {new Date(featured.publishedAt).toLocaleDateString('tr-TR', {
+                                    year: 'numeric',
+                                    month: 'long',
+                                    day: 'numeric',
+                                  })}
+                                </span>
+                              </>
+                            )}
+                          </div>
+                          <span className="text-klever-gold-primary text-[10px] uppercase tracking-widest font-medium group-hover:tracking-[0.2em] transition-all duration-300">
+                            Yazıyı Oku →
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  </Link>
+                </motion.div>
+              )}
+
+              {/* ── Magazine Grid Layout ── */}
+              {remaining.length > 0 && (
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                  {remaining.map((post, index) => {
+                    // Create an alternating layout effect (e.g. column spans)
+                    const isLargeCard = index % 5 === 0 || index % 5 === 3;
+                    return (
+                      <motion.div
+                        key={post._id}
+                        variants={itemVariants}
+                        className={`${isLargeCard ? 'lg:col-span-2' : 'lg:col-span-1'}`}
+                      >
+                        <Link
+                          to={`/blog/${post.slug?.current}`}
+                          className="group flex flex-col h-full bg-klever-surface border border-white/[0.04] hover:border-klever-gold-primary/20 transition-all duration-500 overflow-hidden"
+                        >
+                          {/* Image */}
+                          <div className={`relative overflow-hidden bg-klever-elevated ${isLargeCard ? 'h-64 lg:h-80' : 'h-60'}`}>
+                            {post.mainImage ? (
+                              <img
+                                src={urlFor(post.mainImage)!.width(800).height(500).url()}
+                                alt={post.title}
+                                className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-[1000ms] ease-out"
+                              />
+                            ) : (
+                              <div className="absolute inset-0 flex items-center justify-center">
+                                <span className="text-klever-text-disabled text-[10px] uppercase tracking-widest">
+                                  Görsel Yok
+                                </span>
+                              </div>
+                            )}
+
+                            {/* Tags */}
+                            <div className="absolute top-4 left-4 flex flex-wrap gap-1.5 z-10">
+                              {post.categories && post.categories[0] && (
+                                <span className="text-[9px] uppercase tracking-[0.15em] text-klever-text-primary bg-klever-void/90 px-3 py-1 font-medium backdrop-blur-sm border border-white/5">
+                                  {post.categories[0].title}
+                                </span>
+                              )}
+                              <span className="text-[9px] uppercase tracking-[0.15em] text-klever-text-primary bg-klever-gold-primary/95 text-klever-text-dark px-3 py-1 font-medium">
+                                {getReadingTime(post.body)}
+                              </span>
+                            </div>
+                          </div>
+
+                          {/* Content */}
+                          <div className="flex flex-col flex-1 p-8">
+                            <h3 className="text-xl font-serif font-light text-klever-text-primary leading-snug mb-4 group-hover:text-klever-gold-primary transition-colors duration-300">
+                              {post.title}
+                            </h3>
+
+                            {post.seo?.metaDescription && (
+                              <p className="text-[13px] text-klever-text-secondary leading-relaxed font-light line-clamp-3 mb-6">
+                                {post.seo.metaDescription}
+                              </p>
+                            )}
+
+                            <div className="mt-auto pt-5 border-t border-white/5 flex items-center justify-between">
+                              <span className="text-[10px] text-klever-text-muted uppercase tracking-wider font-light">
+                                {post.publishedAt
+                                  ? new Date(post.publishedAt).toLocaleDateString('tr-TR', {
+                                      month: 'long',
+                                      day: 'numeric',
+                                      year: 'numeric',
+                                    })
+                                  : ''}
+                              </span>
+                              <span className="text-klever-gold-primary text-[10px] uppercase tracking-widest font-medium group-hover:tracking-[0.18em] transition-all duration-300">
+                                Oku →
+                              </span>
+                            </div>
+                          </div>
+                        </Link>
+                      </motion.div>
+                    );
+                  })}
+                </div>
+              )}
+            </motion.div>
+          </AnimatePresence>
+        </div>
+      )}
+
+      {/* ── Call To Action Band ── */}
+      <section className="bg-klever-gold-primary text-klever-text-dark relative overflow-hidden py-20 lg:py-28">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-white/10 via-transparent to-transparent pointer-events-none" />
+        <div className="container-max px-5 md:px-8 lg:px-20 text-center relative z-10">
+          <span className="text-[10px] uppercase tracking-[0.2em] text-klever-text-dark/80 block mb-4">İLETİŞİMDE KALIN</span>
+          <h2 className="text-3xl md:text-5xl font-serif font-light leading-tight mb-6 max-w-2xl mx-auto">
+            Gelişmelerden ve Yeni Koleksiyonlardan <span className="italic font-serif">İlk Siz Haberdar Olun</span>
+          </h2>
+          <p className="text-sm text-klever-text-dark/70 max-w-md mx-auto mb-10 font-light leading-relaxed">
+            Klever Textile tasarım atölyesinden en son haberler, yenilikçi kumaş teknolojileri ve özel yayınlar.
+          </p>
+
+          <div className="flex flex-col sm:flex-row justify-center items-center gap-4 max-w-md mx-auto">
+            <input
+              type="email"
+              placeholder="E-posta Adresiniz"
+              className="w-full px-5 py-3.5 bg-klever-void/90 text-klever-text-primary border border-transparent focus:border-klever-text-primary focus:outline-none text-xs placeholder-klever-text-muted"
+            />
+            <button className="w-full sm:w-auto bg-klever-text-dark text-klever-gold-primary px-8 py-3.5 uppercase tracking-button text-[11px] font-medium hover:bg-klever-void hover:text-white transition-colors duration-300 whitespace-nowrap">
+              Abone Ol
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}

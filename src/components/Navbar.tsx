@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router-dom';
 import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/outline";
 
 const LANGUAGES = [
@@ -40,6 +41,10 @@ function NavbarComponent() {
         { id: 'ref', label: t("Nav.ref") },
     ];
 
+    const navRoutes = [
+        { href: '/blog', label: 'Blog' },
+    ];
+
     return (
         <nav 
             className={`fixed top-0 left-0 w-full z-[100] transition-all duration-300 h-16 flex items-center border-b border-white/5 ${
@@ -70,6 +75,16 @@ function NavbarComponent() {
                                 >
                                     {link.label}
                                 </button>
+                            </li>
+                        ))}
+                        {navRoutes.map((route) => (
+                            <li key={route.href}>
+                                <Link
+                                    to={route.href}
+                                    className="text-klever-text-muted hover:text-klever-text-primary text-[11px] tracking-nav uppercase transition-colors"
+                                >
+                                    {route.label}
+                                </Link>
                             </li>
                         ))}
                     </ul>
@@ -121,6 +136,17 @@ function NavbarComponent() {
                                 >
                                     {link.label}
                                 </button>
+                            </li>
+                        ))}
+                        {navRoutes.map((route) => (
+                            <li key={route.href}>
+                                <Link
+                                    to={route.href}
+                                    onClick={() => setIsMenuOpen(false)}
+                                    className="text-klever-text-primary text-xl font-serif"
+                                >
+                                    {route.label}
+                                </Link>
                             </li>
                         ))}
                     </ul>
