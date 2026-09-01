@@ -9,6 +9,7 @@ const LANGUAGES = [
     { code: 'es', label: 'ES' },
     { code: 'de', label: 'DE' },
     { code: 'ru', label: 'RU' },
+    { code: 'ar', label: 'AR' },
 ];
 
 function NavbarComponent() {

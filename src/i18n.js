@@ -7,6 +7,8 @@ import global_es from "./translations/es/global.json";
 import global_de from "./translations/de/global.json";
 import global_ru from "./translations/ru/global.json";
 
+import global_ar from "./translations/ar/global.json";
+
 i18n
     // detect user language
     // learn more: https://github.com/i18next/i18next-browser-languageDetector
@@ -28,11 +30,13 @@ i18n
             es: { translation: global_es },
             de: { translation: global_de },
             ru: { translation: global_ru },
+            ar: { translation: global_ar },
         }
     });
 
 i18n.on('languageChanged', (lng) => {
     document.documentElement.lang = lng;
+    document.documentElement.dir = i18n.dir(lng);
 });
 
 export default i18n;

@@ -140,9 +140,10 @@
     "about": {
         "eyebrow": "Hakkımızda",
         "title": "Hikayemiz",
-        "lead": "Personel giyim, okul üniformaları & kostümleri alanında on yılı aşkın süredir hizmet veren bir ekibiz. Tecrübemiz, özgün ve özel tasarımlar oluşturarak sektördeki yerimizi sağlamlaştırmamıza yardımcı oldu.",
-        "p1": "Atölyemiz, geleneksel kıyafet üretimi yerine, alışılmışın dışında tasarımlar ve özel terzilik hizmetleri sunuyor. Uzman terzilerimiz, ölçüye göre kişiye özel kıyafetler üretmede uzmanlaşmıştır.",
-        "p2": "Markalara ve bireylere özel tasarımlarımızla, her bir kişi veya firma için özel anlam taşıyan giysi koleksiyonları oluşturuyoruz.",
+        "lead": "Klever Textile, lüks otel, resort ve restoranlar için üniformayı yalnızca bir çalışma kıyafeti değil, markanın ve mekânın görsel kimliğinin devamı olarak tasarlar.",
+        "p1": "Her projeye mimari, iç mekân, marka dili, servis kültürü ve operasyonel ihtiyaçları birlikte okuyarak başlıyoruz. Front Office’tan F&B’ye, Culinary’den Housekeeping ve Spa’ya kadar her departman için aynı kimliğe ait, ancak görevin gerektirdiği fonksiyonlara göre farklılaşan koleksiyonlar geliştiriyoruz.",
+        "p2": "Konsept geliştirme, kumaş ve aksesuar seçimi, prototip, fitting ve üretim koordinasyonunu tek bir tasarım sistemi içinde yönetiyoruz. Amacımız yalnızca iyi görünen üniformalar üretmek değil; mekâna ait hissettiren, çalışanla birlikte hareket eden ve misafirin marka algısını güçlendiren giyilebilir bir kimlik yaratmak.",
+        "p3": "Designed around the property. Developed around the people who wear it.",
         "team_title": "Ekibimiz",
         "team": {
             "burcak": { "name": "Burçak Yarın", "role": "Founder & CEO" },
@@ -196,19 +197,19 @@
     },
     "inspiration": {
         "slide1": {
-            "subtitle": "İLHAMDAN KİMLİĞE",
-            "title": "Mimariden İlham Alan Çizgiler",
-            "desc": "Otelin benzersiz mimarisinden, kıyı konumundan ve seçkin misafir deneyiminden ilham alan özel bir üniforma koleksiyonu. Her çizgi ve kavis, kurumsal kimliğin özünü yansıtır."
+            "subtitle": "KLEVER TEXTILE",
+            "title": "Mekânın Kimliğini Giyilebilir Hale Getiriyoruz",
+            "desc": "Otel, resort, restoran ve hospitality markaları için; mimariyi, iç mekânı, marka kimliğini ve servis kültürünü birlikte analiz ederek özgün üniforma sistemleri tasarlıyoruz. Her koleksiyon, bulunduğu mekâna ait hissettirmek üzere geliştirilir."
         },
         "slide2": {
-            "subtitle": "DOKULAR & RENKLER",
-            "title": "Uyumla İşlenen Detaylar",
-            "desc": "Doğal dokular, keten görünümlü kumaşlar ve mimariden ilham alan taş, kum ve ahşap tonları kusursuz bir uyum içinde. Özel aksesuarlar ve ince detaylar üstün işçiliği yansıtır."
+            "subtitle": "DESIGN TO PRODUCTION",
+            "title": "Fikirden Üretime Tek Bir Tasarım Sistemi",
+            "desc": "Konsept geliştirme, kumaş ve aksesuar seçimi, kalıp, prototip, fitting, departmana özel uygulama ve üretim takibini tek süreçte yönetiyoruz. Tasarım kararlarını estetik kadar kullanım, iklim, yıkama ve operasyon koşullarına göre şekillendiriyoruz."
         },
         "slide3": {
-            "subtitle": "KOLEKSİYON",
-            "title": "Misafirperverlik İçin Tasarlandı",
-            "desc": "Malzeme seçiminden kesime ve son rötuşlara kadar her detay, otelin kimliğini güçlendirmek ve resepsiyondan kat hizmetlerine kadar tüm misafir yolculuğunu zenginleştirmek için tasarlandı."
+            "subtitle": "DEPARTMENT-ENGINEERED UNIFORMS",
+            "title": "Her Departman İçin Farklı Bir Çözüm",
+            "desc": "Front Office’tan Housekeeping’e, F&B’den Culinary, Spa & Wellness ve teknik ekiplere kadar her departmanı kendi operasyonel ihtiyaçlarına göre tasarlıyoruz. Hareket özgürlüğü, dayanıklılık, iklim, bakım koşulları ve marka bütünlüğü her üniformanın tasarım kararını belirler."
         }
     }
 }

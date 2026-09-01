@@ -2,9 +2,9 @@ import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 
-import archImg from '../img/inspiration/architecture.png';
-import texturesImg from '../img/inspiration/textures.png';
-import collectionImg from '../img/inspiration/collection.png';
+import archImg from '../img/inspiration/1.png';
+import texturesImg from '../img/inspiration/2.png';
+import collectionImg from '../img/inspiration/3.png';
 
 function InspirationSection() {
     const targetRef = useRef<HTMLDivElement>(null);

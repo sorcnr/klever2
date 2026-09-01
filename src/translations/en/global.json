@@ -140,9 +140,10 @@
     "about": {
         "eyebrow": "About Us",
         "title": "Our Story",
-        "lead": "We are a team providing services in the field of staff clothing, school uniforms, and costumes for over a decade. Our experience has helped solidify our position in the industry by creating unique and special designs.",
-        "p1": "Rather than traditional clothing production, our workshop offers unconventional designs and custom tailoring services. Our expert tailors specialize in creating custom-made garments tailored to individual measurements.",
-        "p2": "With our custom designs for brands and individuals, we create clothing collections that hold special meaning for each person or company.",
+        "lead": "Klever Textile designs uniforms for luxury hotels, resorts, and restaurants not just as workwear, but as an extension of the brand and the visual identity of the space.",
+        "p1": "We approach every project by reading the architecture, interior, brand language, service culture, and operational needs together. From Front Office to F&B, Culinary to Housekeeping and Spa, we develop collections that belong to the same identity but differentiate according to the functions required by the role.",
+        "p2": "We manage concept development, fabric and accessory selection, prototyping, fitting, and production coordination within a single design system. Our goal is not just to produce uniforms that look good; but to create a wearable identity that feels like it belongs to the space, moves with the employee, and strengthens the guest's brand perception.",
+        "p3": "Designed around the property. Developed around the people who wear it.",
         "team_title": "Our Team",
         "team": {
             "burcak": { "name": "Burçak Yarın", "role": "Founder & CEO" },
@@ -196,19 +197,19 @@
     },
     "inspiration": {
         "slide1": {
-            "subtitle": "INSPIRATION TO IDENTITY",
-            "title": "Inspired by Architecture",
-            "desc": "A bespoke uniform collection inspired by the hotel's architecture, coastal setting and refined guest experience. Every line and curve reflects the core identity."
+            "subtitle": "KLEVER TEXTILE",
+            "title": "Translating Space Identity into Wearables",
+            "desc": "For hotel, resort, restaurant, and hospitality brands; we design unique uniform systems by co-analyzing the architecture, interior, brand identity, and service culture. Every collection is developed to feel like it belongs to its location."
         },
         "slide2": {
-            "subtitle": "TEXTURES & COLORS",
-            "title": "Crafted in Harmony",
-            "desc": "Natural textures, linen-look fabrics, and architectural inspired colors like stone, sand, and wood tones in perfect harmony. Accent details reflect premium craftsmanship."
+            "subtitle": "DESIGN TO PRODUCTION",
+            "title": "A Single Design System from Idea to Production",
+            "desc": "We manage concept development, fabric and accessory selection, pattern making, prototyping, fitting, department-specific applications, and production tracking in a single process. We shape design decisions based on aesthetics as much as usage, climate, washing, and operational conditions."
         },
         "slide3": {
-            "subtitle": "THE COLLECTION",
-            "title": "Designed for Hospitality",
-            "desc": "Every detail — from material selection to silhouette and finishing — is designed to reinforce the property's identity and enhance the guest journey from Reception to Housekeeping."
+            "subtitle": "DEPARTMENT-ENGINEERED UNIFORMS",
+            "title": "A Different Solution for Every Department",
+            "desc": "From Front Office to Housekeeping, F&B to Culinary, Spa & Wellness, and technical teams, we design for every department according to their specific operational needs. Freedom of movement, durability, climate, maintenance conditions, and brand integrity determine the design decision for every uniform."
         }
     }
 }

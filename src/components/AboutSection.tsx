@@ -38,6 +38,9 @@ function AboutSection() {
                         <p className="text-klever-text-secondary text-sm leading-relaxed">
                             {t("about.p2")}
                         </p>
+                        <p className="text-klever-text-primary text-sm leading-relaxed font-medium italic">
+                            {t("about.p3")}
+                        </p>
                     </div>
                 </div>
 

@@ -106,19 +106,33 @@
     },
     "inspiration": {
         "slide1": {
-            "subtitle": "INSPIRATION ZUR IDENTITÄT",
-            "title": "Von der Architektur inspiriert",
-            "desc": "Eine maßgeschneiderte Uniformkollektion, inspiriert von der Architektur des Hotels, der Lage an der Küste und dem anspruchsvollen Gästerlebnis. Jede Linie und Kurve spiegelt die Kernidentität wider."
+            "subtitle": "KLEVER TEXTILE",
+            "title": "Wir machen die Identität des Raumes tragbar",
+            "desc": "Für Hotel-, Resort-, Restaurant- und Hospitality-Marken entwerfen wir einzigartige Uniformsysteme, indem wir Architektur, Inneneinrichtung, Markenidentität und Servicekultur gemeinsam analysieren. Jede Kollektion wird so entwickelt, dass sie ein Gefühl der Zugehörigkeit zum jeweiligen Ort vermittelt."
         },
         "slide2": {
-            "subtitle": "TEXTUREN & FARBEN",
-            "title": "In Harmonie gefertigt",
-            "desc": "Natürliche Texturen, Stoffe im Leinen-Look und von der Architektur inspirierte Farben wie Stein-, Sand- und Holztöne in perfekter Harmonie. Akzentuierte Details spiegeln erstklassige Handwerkskunst wider."
+            "subtitle": "DESIGN TO PRODUCTION",
+            "title": "Ein einziges Designsystem von der Idee bis zur Produktion",
+            "desc": "Wir steuern Konzeptentwicklung, Stoff- und Zubehörauswahl, Schnittmustererstellung, Prototyping, Fitting, abteilungsspezifische Anpassungen und Produktionsverfolgung in einem einzigen Prozess. Wir gestalten Designentscheidungen ebenso nach Ästhetik wie nach Nutzung, Klima, Wasch- und Betriebsbedingungen."
         },
         "slide3": {
-            "subtitle": "DIE KOLLEKTION",
-            "title": "Für Gastfreundschaft entworfen",
-            "desc": "Jedes Detail – von der Materialauswahl über die Silhouette bis hin zur Veredelung – wurde entwickelt, um die Identität des Hauses zu stärken und die Reise des Gastes von der Rezeption bis zum Zimmerservice zu verbessern."
+            "subtitle": "DEPARTMENT-ENGINEERED UNIFORMS",
+            "title": "Eine andere Lösung für jede Abteilung",
+            "desc": "Vom Front Office bis zum Housekeeping, von F&B bis Culinary, Spa & Wellness und zu den Technik-Teams entwerfen wir für jede Abteilung entsprechend ihrer spezifischen operativen Anforderungen. Bewegungsfreiheit, Haltbarkeit, Klima, Pflegebedingungen und Markenintegrität bestimmen die Designentscheidung für jede Uniform."
+        }
+    },
+    "about": {
+        "eyebrow": "Über uns",
+        "title": "Unsere Geschichte",
+        "lead": "Klever Textile entwirft Uniformen für Luxushotels, Resorts und Restaurants nicht nur als Arbeitskleidung, sondern als Erweiterung der Marke und der visuellen Identität des Raumes.",
+        "p1": "Wir beginnen jedes Projekt, indem wir Architektur, Interieur, Markensprache, Servicekultur und betriebliche Anforderungen gemeinsam analysieren. Vom Front Office bis F&B, von Culinary bis Housekeeping und Spa entwickeln wir Kollektionen, die dieselbe Identität teilen, sich aber je nach den erforderlichen Funktionen der Rolle unterscheiden.",
+        "p2": "Wir verwalten Konzeptentwicklung, Stoff- und Zubehörauswahl, Prototyping, Fitting und Produktionskoordination in einem einzigen Designsystem. Unser Ziel ist es nicht nur, gut aussehende Uniformen zu produzieren, sondern eine tragbare Identität zu schaffen, die sich anfühlt, als gehöre sie zum Raum, sich mit dem Mitarbeiter bewegt und die Markenwahrnehmung des Gastes stärkt.",
+        "p3": "Designed around the property. Developed around the people who wear it.",
+        "team_title": "Unser Team",
+        "team": {
+            "burcak": { "name": "Burçak Yarın", "role": "Founder & CEO" },
+            "cagil": { "name": "Çağıl Çınar", "role": "CTO" },
+            "burcu": { "name": "Burcu Yarın", "role": "CMO" }
         }
     }
 }
