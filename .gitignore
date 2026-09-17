@@ -28,3 +28,7 @@ dist-ssr
 .agents/
 skills-lock.json
 
+# Scratch & temporary artifacts
+scratch/
+
+
