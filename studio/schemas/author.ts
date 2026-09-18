@@ -1,4 +1,4 @@
-import {defineType, defineField} from 'sanity'
+import {defineType, defineField, defineArrayMember} from 'sanity'
 
 export const author = defineType({
   name: 'author',
@@ -30,14 +30,14 @@ export const author = defineType({
     defineField({
       name: 'bio',
       title: 'Bio',
-      type: 'array',
+      type: 'array' as const,
       of: [
-        {
+        defineArrayMember({
           title: 'Block',
-          type: 'block',
+          type: 'block' as const,
           styles: [{title: 'Normal', value: 'normal'}],
           lists: [],
-        },
+        }),
       ],
     }),
   ],

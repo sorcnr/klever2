@@ -1,4 +1,4 @@
-import {defineType, defineField} from 'sanity'
+import {defineType, defineField, defineArrayMember} from 'sanity'
 
 export const product = defineType({
   name: 'product',
@@ -98,14 +98,14 @@ export const product = defineType({
     defineField({
       name: 'description',
       title: 'Description',
-      type: 'text',
+      type: 'text' as const,
       rows: 5,
     }),
     defineField({
       name: 'specs',
       title: 'Specifications / Details',
-      type: 'array',
-      of: [{type: 'string'}],
+      type: 'array' as const,
+      of: [defineArrayMember({type: 'string'})],
     }),
     defineField({
       name: 'customizable',

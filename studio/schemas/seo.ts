@@ -1,4 +1,4 @@
-import {defineType, defineField} from 'sanity'
+import {defineType, defineField, defineArrayMember} from 'sanity'
 
 export const seo = defineType({
   name: 'seo',
@@ -15,15 +15,15 @@ export const seo = defineType({
     defineField({
       name: 'metaDescription',
       title: 'Meta Description',
-      type: 'text',
+      type: 'text' as const,
       description: 'Description for search engines.',
       validation: (Rule) => Rule.max(160).warning('Longer descriptions may be truncated by search engines'),
     }),
     defineField({
       name: 'metaKeywords',
       title: 'Meta Keywords',
-      type: 'array',
-      of: [{type: 'string'}],
+      type: 'array' as const,
+      of: [defineArrayMember({type: 'string'})],
       description: 'Keywords for search engines.',
     }),
     defineField({

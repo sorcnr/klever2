@@ -1,4 +1,4 @@
-import {defineType, defineField} from 'sanity'
+import {defineType, defineField, defineArrayMember} from 'sanity'
 
 export const post = defineType({
   name: 'post',
@@ -27,7 +27,7 @@ export const post = defineType({
     defineField({
       name: 'author',
       title: 'Author',
-      type: 'reference',
+      type: 'reference' as const,
       to: {type: 'author'},
     }),
     defineField({
@@ -41,8 +41,8 @@ export const post = defineType({
     defineField({
       name: 'categories',
       title: 'Categories',
-      type: 'array',
-      of: [{type: 'reference', to: {type: 'category'}}],
+      type: 'array' as const,
+      of: [defineArrayMember({type: 'reference' as const, to: {type: 'category'}})],
     }),
     defineField({
       name: 'publishedAt',
@@ -52,17 +52,17 @@ export const post = defineType({
     defineField({
       name: 'body',
       title: 'Body',
-      type: 'array',
+      type: 'array' as const,
       of: [
-        {
-          type: 'block',
-        },
-        {
-          type: 'image',
+        defineArrayMember({
+          type: 'block' as const,
+        }),
+        defineArrayMember({
+          type: 'image' as const,
           options: {
             hotspot: true,
           },
-        },
+        }),
       ],
     }),
   ],
