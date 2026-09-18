@@ -3,7 +3,9 @@
         "info": "Über uns",
         "products": "Produkte",
         "ref": "Referenzen",
-        "contact": "Kontakt"
+        "contact": "Kontakt",
+        "shop": "Shop",
+        "blog": "Blog"
     },
     "Info": {
         "head": "Über uns",
@@ -130,9 +132,153 @@
         "p3": "Designed around the property. Developed around the people who wear it.",
         "team_title": "Unser Team",
         "team": {
-            "burcak": { "name": "Burçak Yarın", "role": "Founder & CEO" },
-            "cagil": { "name": "Çağıl Çınar", "role": "CTO" },
-            "burcu": { "name": "Burcu Yarın", "role": "CMO" }
+            "burcak": {
+                "name": "Burçak Yarın",
+                "role": "Founder & CEO"
+            },
+            "cagil": {
+                "name": "Çağıl Çınar",
+                "role": "CTO"
+            },
+            "burcu": {
+                "name": "Burcu Yarın",
+                "role": "CMO"
+            }
+        }
+    },
+    "shop": {
+        "nav": {
+            "home": "Startseite",
+            "shop": "Shop",
+            "blog": "Blog",
+            "menu": "Menü"
+        },
+        "categories": {
+            "all": "Gesamte Kollektion",
+            "kitchen": "Küche & Koch",
+            "hotel": "Hotelwäsche",
+            "spa": "Spa & Bademäntel",
+            "corporate": "Unternehmensuniformen"
+        },
+        "sort": {
+            "featured": "Empfohlen",
+            "priceAsc": "Preis: Aufsteigend",
+            "priceDesc": "Preis: Absteigend"
+        },
+        "product": {
+            "customLogoBadge": "Mit Logo-Stickerei",
+            "minOrder": "Mindestbestellmenge: {{count}} Stück",
+            "price": "Preis",
+            "addToCart": "In den Warenkorb"
+        },
+        "cart": {
+            "title": "Warenkorb ({{count}})",
+            "close": "Schließen",
+            "openCart": "Warenkorb öffnen",
+            "freeShippingNotice": "Noch <0>{{amount}} ₺</0> hinzufügen für <1>kostenlosen Versand</1>!",
+            "freeShippingAchieved": "✓ Glückwunsch, kostenloser Versand erreicht!",
+            "emptyTitle": "Ihr Warenkorb ist leer",
+            "emptyDesc": "Entdecken Sie die exklusiven Hotel-, Restaurant- und Spa-Textilkollektionen von Klever Textile.",
+            "browseCollection": "Kollektion ansehen",
+            "size": "Größe: {{size}}",
+            "color": "Farbe: {{color}}",
+            "minOrderBadge": "Min. Bestellung: {{count}} Stück",
+            "deleteItem": "Artikel entfernen",
+            "subtotal": "Zwischensumme",
+            "shipping": "Versand",
+            "free": "Kostenlos",
+            "total": "Gesamtsumme",
+            "checkout": "Zur Kasse",
+            "clearCart": "Warenkorb leeren",
+            "securePaymentNotice": "🔒 Sichere 3D-Zahlung über Shopier"
+        },
+        "index": {
+            "tagline": "KLEVER TEXTILE SHOP",
+            "heroTitle": "Exklusive Hospitality- & Unternehmenstextil-Kollektion",
+            "heroDesc": "Maßgewebte Stoffe für Fünf-Sterne-Hotels, Köche und gehobene Gastronomie, individuelle Logo-Stickerei und sichere Zahlung über Shopier.",
+            "feature1": "Individuelle Logo- & Namensstickerei",
+            "feature2": "Shopier 3D-Secure Zahlung",
+            "feature3": "Kostenloser Versand ab 1.500 ₺",
+            "feature4": "Großhandels- & Unternehmenslösungen",
+            "searchPlaceholder": "Produkt suchen...",
+            "noResultsTitle": "Keine Produkte gefunden",
+            "noResultsDesc": "Versuchen Sie einen anderen Suchbegriff oder eine andere Kategorie.",
+            "resetFilters": "Filter zurücksetzen"
+        },
+        "detail": {
+            "notFoundTitle": "Produkt nicht gefunden",
+            "notFoundDesc": "Das gesuchte Produkt ist nicht verfügbar oder wurde entfernt.",
+            "backToShop": "Zurück zum Shop",
+            "packPrice": "({{count}} Stück Paketpreis)",
+            "unitPrice": "Einzelpreis (inkl. MwSt.)",
+            "customizationTitle": "Logo-Stickerei / Druck möglich:",
+            "customizationDesc": "Sie können Ihr Firmenlogo beim Bezahlvorgang hochladen oder nach der Bestellung übermitteln.",
+            "minOrderNotice": "Die Mindestbestellmenge für diesen Artikel beträgt <0>{{count}} Stück</0>.",
+            "sizeSelect": "Größen- & Maßauswahl",
+            "standardSize": "Standard",
+            "quantity": "Bestellmenge (Stück)",
+            "total": "Gesamt:",
+            "addedToCart": "Zum Warenkorb hinzugefügt!",
+            "buyNow": "Jetzt kaufen",
+            "trustShipping": "Schneller Versand & DDP",
+            "trustSecure": "Shopier 3D Secure",
+            "trustQuality": "Hervorragende Verarbeitung",
+            "descriptionTitle": "Produktbeschreibung",
+            "specsTitle": "Technische Eigenschaften"
+        },
+        "checkout": {
+            "tagline": "SICHERE ZAHLUNG",
+            "title": "Bestell- & Lieferdaten",
+            "description": "Bitte füllen Sie Ihre Lieferdaten aus, um die Bestellung abzuschließen. Die Zahlung erfolgt sicher über die 3D-Secure-Infrastruktur von Shopier.",
+            "emptyTitle": "Keine Artikel im Warenkorb",
+            "emptyDesc": "Bitte fügen Sie vor dem Bezahlen Produkte aus unserem Shop zum Warenkorb hinzu.",
+            "step1Title": "Persönliche Daten & Kontakt",
+            "firstName": "Vorname *",
+            "firstNamePlaceholder": "Ihr Vorname",
+            "lastName": "Nachname *",
+            "lastNamePlaceholder": "Ihr Nachname",
+            "email": "E-Mail-Adresse *",
+            "emailPlaceholder": "ihrname@unternehmen.com",
+            "phone": "Telefonnummer *",
+            "phonePlaceholder": "05XXXXXXXXX",
+            "companyName": "Firmen- / Institutionsname (Optional)",
+            "companyPlaceholder": "z.B. Grand Hotel / Boutique-Restaurant",
+            "step2Title": "Lieferadresse",
+            "city": "Stadt / Provinz *",
+            "cityPlaceholder": "z.B. İzmir, Istanbul...",
+            "district": "Bezirk *",
+            "districtPlaceholder": "z.B. Konak, Çeşme...",
+            "address": "Vollständige Adresse *",
+            "addressPlaceholder": "Straße, Hausnummer, Etage und Wohnungsnummer...",
+            "orderNote": "Bestellhinweis / Logo- & Stickdetails",
+            "orderNotePlaceholder": "Logofarbe, Stickposition oder besondere Lieferhinweise falls vorhanden...",
+            "summaryTitle": "Bestellübersicht ({{count}} Artikel)",
+            "itemQuantity": "{{count}} Stück",
+            "totalToPay": "Zu zahlender Betrag",
+            "shopierNotice": "Mit Klick auf \"Sicher mit Shopier bezahlen\" werden Sie zur offiziellen <0>Shopier 3D-Secure</0> Zahlungsseite weitergeleitet.",
+            "payButton": "Sicher mit Shopier bezahlen",
+            "sslBadge": "256-Bit SSL-Verschlüsselung • PCI-DSS Level 1",
+            "errorMessage": "Bei der Weiterleitung zur Zahlungsseite ist ein Fehler aufgetreten. Bitte versuchen Sie es erneut."
+        },
+        "success": {
+            "tagline": "BESTELLUNG ERHALTEN",
+            "title": "Vielen Dank, Ihre Bestellung wurde erfolgreich aufgegeben!",
+            "description": "Ihre Zahlung wurde über Shopier sicher bestätigt. Sie werden in jedem Schritt per E-Mail und SMS über den Status informiert.",
+            "refNo": "Bestell-Referenznummer",
+            "logoApprovalTitle": "Logo-Freigabe:",
+            "logoApprovalDesc": "Für bestickte Produkte wird Ihnen die Logo-Platzierung vor Produktionsbeginn zur Freigabe vorgelegt.",
+            "productionTimeTitle": "Produktionszeit:",
+            "productionTimeDesc": "Die individuelle Anfertigung dauert ca. 7 Werktage.",
+            "supportDesc": "<0>Kundendienst:</0> Bei Fragen kontaktieren Sie uns bitte unter Angabe Ihrer Bestellnummer per E-Mail an <1>sorcnr@gmail.com</1>.",
+            "continueShopping": "Weiter einkaufen",
+            "customerService": "Kundenservice"
+        },
+        "cancel": {
+            "tagline": "ZAHLUNG NICHT ABGESCHLOSSEN",
+            "title": "Zahlungsvorgang abgebrochen",
+            "description": "Der Zahlungsvorgang über Shopier wurde abgebrochen oder nicht abgeschlossen. Ihre Artikel bleiben im Warenkorb gespeichert.",
+            "retryPayment": "Zahlung erneut versuchen",
+            "backToShop": "Zurück zum Shop"
         }
     }
 }

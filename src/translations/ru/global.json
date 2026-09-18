@@ -3,7 +3,9 @@
         "info": "О нас",
         "products": "Продукты",
         "ref": "Рекомендации",
-        "contact": "Контакт"
+        "contact": "Контакт",
+        "shop": "Магазин",
+        "blog": "Блог"
     },
     "Info": {
         "head": "О нас",
@@ -130,9 +132,153 @@
         "p3": "Designed around the property. Developed around the people who wear it.",
         "team_title": "Наша Команда",
         "team": {
-            "burcak": { "name": "Burçak Yarın", "role": "Founder & CEO" },
-            "cagil": { "name": "Çağıl Çınar", "role": "CTO" },
-            "burcu": { "name": "Burcu Yarın", "role": "CMO" }
+            "burcak": {
+                "name": "Burçak Yarın",
+                "role": "Founder & CEO"
+            },
+            "cagil": {
+                "name": "Çağıl Çınar",
+                "role": "CTO"
+            },
+            "burcu": {
+                "name": "Burcu Yarın",
+                "role": "CMO"
+            }
+        }
+    },
+    "shop": {
+        "nav": {
+            "home": "Главная",
+            "shop": "Магазин",
+            "blog": "Блог",
+            "menu": "Меню"
+        },
+        "categories": {
+            "all": "Вся коллекция",
+            "kitchen": "Кухня и шеф-повар",
+            "hotel": "Гостиничный текстиль",
+            "spa": "Спа и халаты",
+            "corporate": "Корпоративная униформа"
+        },
+        "sort": {
+            "featured": "Рекомендуемые",
+            "priceAsc": "Цена: по возрастанию",
+            "priceDesc": "Цена: по убыванию"
+        },
+        "product": {
+            "customLogoBadge": "С вышивкой логотипа",
+            "minOrder": "Минимальный заказ: {{count}} шт.",
+            "price": "Цена",
+            "addToCart": "В корзину"
+        },
+        "cart": {
+            "title": "Корзина покупок ({{count}})",
+            "close": "Закрыть",
+            "openCart": "Открыть корзину",
+            "freeShippingNotice": "Добавьте еще <0>{{amount}} ₺</0> для <1>бесплатной доставки</1>!",
+            "freeShippingAchieved": "✓ Поздравляем, у вас бесплатная доставка!",
+            "emptyTitle": "Ваша корзина пуста",
+            "emptyDesc": "Откройте для себя роскошные текстильные коллекции Klever Textile для отелей, ресторанов и спа.",
+            "browseCollection": "Смотреть коллекцию",
+            "size": "Размер: {{size}}",
+            "color": "Цвет: {{color}}",
+            "minOrderBadge": "Мин. заказ: {{count}} шт.",
+            "deleteItem": "Удалить товар",
+            "subtotal": "Подытог",
+            "shipping": "Доставка",
+            "free": "Бесплатно",
+            "total": "Итого",
+            "checkout": "Оформить заказ",
+            "clearCart": "Очистить корзину",
+            "securePaymentNotice": "🔒 Безопасная 3D-оплата через Shopier"
+        },
+        "index": {
+            "tagline": "МАГАЗИН KLEVER TEXTILE",
+            "heroTitle": "Эксклюзивная коллекция текстиля для отелей и бизнеса",
+            "heroDesc": "Ткани индивидуального плетения для пятизвездочных отелей, шеф-поваров и премиальных заведений, персональная вышивка логотипа и надежная оплата через Shopier.",
+            "feature1": "Индивидуальная вышивка логотипа и имени",
+            "feature2": "Безопасная оплата Shopier 3D Secure",
+            "feature3": "Бесплатная доставка от 1 500 ₺",
+            "feature4": "Оптовые и корпоративные решения",
+            "searchPlaceholder": "Поиск товаров...",
+            "noResultsTitle": "Товары не найдены",
+            "noResultsDesc": "Попробуйте изменить поисковый запрос или категорию.",
+            "resetFilters": "Сбросить фильтры"
+        },
+        "detail": {
+            "notFoundTitle": "Товар не найден",
+            "notFoundDesc": "Запрашиваемый товар недоступен или был удален.",
+            "backToShop": "Вернуться в магазин",
+            "packPrice": "(Цена за комплект из {{count}} шт.)",
+            "unitPrice": "Цена за единицу (с НДС)",
+            "customizationTitle": "Возможность вышивки / печати логотипа:",
+            "customizationDesc": "Вы можете загрузить логотип вашей компании при оформлении заказа или отправить его после подтверждения.",
+            "minOrderNotice": "Минимальный объем заказа для данного товара: <0>{{count}} шт.</0>",
+            "sizeSelect": "Выбор размера / формата",
+            "standardSize": "Стандартный",
+            "quantity": "Количество заказа (шт.)",
+            "total": "Итого:",
+            "addedToCart": "Добавлено в корзину!",
+            "buyNow": "Купить сейчас",
+            "trustShipping": "Быстрая доставка & DDP",
+            "trustSecure": "Shopier 3D Secure",
+            "trustQuality": "Безупречное мастерство",
+            "descriptionTitle": "Описание товара",
+            "specsTitle": "Технические характеристики"
+        },
+        "checkout": {
+            "tagline": "БЕЗОПАСНАЯ ОПЛАТА",
+            "title": "Информация о заказе и доставке",
+            "description": "Пожалуйста, заполните данные для доставки, чтобы завершить заказ. Оплата безопасно обрабатывается через Shopier 3D Secure.",
+            "emptyTitle": "В корзине нет товаров",
+            "emptyDesc": "Перед переходом к оплате добавьте товары из магазина в корзину.",
+            "step1Title": "Личные и контактные данные",
+            "firstName": "Имя *",
+            "firstNamePlaceholder": "Ваше имя",
+            "lastName": "Фамилия *",
+            "lastNamePlaceholder": "Ваша фамилия",
+            "email": "Электронная почта *",
+            "emailPlaceholder": "vashaddress@company.com",
+            "phone": "Номер телефона *",
+            "phonePlaceholder": "05XXXXXXXXX",
+            "companyName": "Название компании / организации (необязательно)",
+            "companyPlaceholder": "Напр.: Grand Hotel / Бутик-ресторан",
+            "step2Title": "Адрес доставки",
+            "city": "Город / Провинция *",
+            "cityPlaceholder": "Напр.: Измир, Стамбул...",
+            "district": "Район *",
+            "districtPlaceholder": "Напр.: Конак, Чешме...",
+            "address": "Полный адрес *",
+            "addressPlaceholder": "Улица, дом, корпус, квартира или офис...",
+            "orderNote": "Примечание к заказу / Детали вышивки",
+            "orderNotePlaceholder": "Цвет логотипа, место нанесения вышивки или особые пожелания по доставке...",
+            "summaryTitle": "Детали заказа ({{count}} товаров)",
+            "itemQuantity": "{{count}} шт.",
+            "totalToPay": "Сумма к оплате",
+            "shopierNotice": "При нажатии на «Безопасная оплата через Shopier» вы будете перенаправлены на официальную страницу <0>Shopier 3D Secure</0>.",
+            "payButton": "Безопасная оплата через Shopier",
+            "sslBadge": "256-битный SSL-сертификат • PCI-DSS Уровень 1",
+            "errorMessage": "Произошла ошибка при переходе на страницу оплаты. Пожалуйста, попробуйте еще раз."
+        },
+        "success": {
+            "tagline": "ЗАКАЗ ПРИНЯТ",
+            "title": "Спасибо! Ваш заказ успешно оформлен!",
+            "description": "Ваш платеж успешно подтвержден через систему Shopier. Вы будете получать уведомления по эл. почте и SMS на каждом этапе выполнения заказа.",
+            "refNo": "Номер заказа",
+            "logoApprovalTitle": "Согласование логотипа:",
+            "logoApprovalDesc": "Для изделий с вышивкой макет размещения будет подготовлен нашей командой и отправлен вам на согласование до начала производства.",
+            "productionTimeTitle": "Срок производства:",
+            "productionTimeDesc": "Индивидуальный пошив занимает ориентировочно 7 рабочих дней.",
+            "supportDesc": "<0>Служба поддержки:</0> По всем вопросам обращайтесь с указанием номера заказа на почту <1>sorcnr@gmail.com</1>.",
+            "continueShopping": "Продолжить покупки",
+            "customerService": "Служба поддержки"
+        },
+        "cancel": {
+            "tagline": "ОПЛАТА НЕ ЗАВЕРШЕНА",
+            "title": "Процесс оплаты отменен",
+            "description": "Платеж через Shopier не был завершен или был отменен. Товары сохранены в вашей корзине, и вы можете повторить заказ в любое время.",
+            "retryPayment": "Повторить оплату",
+            "backToShop": "Вернуться в магазин"
         }
     }
 }

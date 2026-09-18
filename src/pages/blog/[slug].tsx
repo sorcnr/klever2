@@ -8,8 +8,8 @@ import ReadingProgress from '../../components/ReadingProgress';
 interface Post {
   _id: string;
   title: string;
-  mainImage: any;
-  body: any[];
+  mainImage: Parameters<typeof urlFor>[0];
+  body: Array<Record<string, unknown>>;
   publishedAt: string;
   _updatedAt?: string;
   slug: { current: string };
@@ -17,10 +17,10 @@ interface Post {
     metaTitle?: string;
     metaDescription?: string;
     metaKeywords?: string[];
-    ogImage?: any;
+    ogImage?: Parameters<typeof urlFor>[0];
   };
   authorName?: string;
-  authorImage?: any;
+  authorImage?: Parameters<typeof urlFor>[0];
   categories?: { title: string }[];
 }
 
@@ -198,20 +198,25 @@ export default function BlogPost() {
   // Extract Table of Contents from h2 headers in body
   const toc =
     post?.body
-      ?.filter((block: any) => block._type === 'block' && block.style === 'h2')
-      ?.map((block: any) => {
-        const text = block.children?.map((c: any) => c.text).join('') || '';
+      ?.filter((block) => {
+        const b = block as { _type?: string; style?: string };
+        return b._type === 'block' && b.style === 'h2';
+      })
+      ?.map((block) => {
+        const b = block as { children?: Array<{ text?: string }> };
+        const text = b.children?.map((c) => c.text || '').join('') || '';
         const id = text.toLowerCase().replace(/[^a-z0-9]+/g, '-');
         return { text, id };
       }) || [];
 
   // Helper to calculate reading time
-  const getReadingTime = (body: any[] | undefined) => {
+  const getReadingTime = (body: Array<Record<string, unknown>> | undefined) => {
     if (!body) return '3 dk okuma';
     const text = body
       .map((block) => {
-        if (block._type !== 'block' || !block.children) return '';
-        return block.children.map((c: any) => c.text).join(' ');
+        const b = block as { _type?: string; children?: Array<{ text?: string }> };
+        if (b._type !== 'block' || !b.children) return '';
+        return b.children.map((c) => c.text || '').join(' ');
       })
       .join(' ');
     const words = text.split(/\s+/).length;

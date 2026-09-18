@@ -1,7 +1,8 @@
 import { useState, useEffect, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
-import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/outline";
+import { Bars3Icon, XMarkIcon, ShoppingBagIcon } from "@heroicons/react/24/outline";
+import { useCart } from '../context/CartContext';
 
 const LANGUAGES = [
     { code: 'en', label: 'EN' },
@@ -16,6 +17,7 @@ function NavbarComponent() {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
     const { t, i18n } = useTranslation();
+    const { totalItems, setIsCartOpen } = useCart();
 
     const handleScroll = useCallback(() => {
         setScrolled(window.scrollY > 20);
@@ -43,7 +45,8 @@ function NavbarComponent() {
     ];
 
     const navRoutes = [
-        { href: '/blog', label: 'Blog' },
+        { href: '/shop', label: t("Nav.shop") },
+        { href: '/blog', label: t("Nav.blog") },
     ];
 
     return (
@@ -107,6 +110,20 @@ function NavbarComponent() {
                         ))}
                     </div>
 
+                    {/* Cart Trigger */}
+                    <button
+                        onClick={() => setIsCartOpen(true)}
+                        className="relative p-2 text-klever-text-muted hover:text-klever-gold-primary transition-colors flex items-center gap-1 group"
+                        aria-label={t("shop.cart.openCart")}
+                    >
+                        <ShoppingBagIcon className="w-5 h-5 transition-transform group-hover:scale-105" />
+                        {totalItems > 0 && (
+                            <span className="absolute -top-1 -right-1 bg-klever-gold-primary text-klever-void font-bold text-[10px] w-4 h-4 rounded-full flex items-center justify-center">
+                                {totalItems > 99 ? '99+' : totalItems}
+                            </span>
+                        )}
+                    </button>
+
                     {/* CTA Button */}
                     <button 
                         onClick={() => scrollToSection('contact')}
@@ -116,13 +133,28 @@ function NavbarComponent() {
                     </button>
                 </div>
 
-                {/* Mobile Menu Toggle */}
-                <button 
-                    className="lg:hidden text-klever-text-primary"
-                    onClick={() => setIsMenuOpen(!isMenuOpen)}
-                >
-                    {isMenuOpen ? <XMarkIcon className="w-6 h-6" /> : <Bars3Icon className="w-6 h-6" />}
-                </button>
+                {/* Mobile Menu & Cart */}
+                <div className="flex items-center gap-2 lg:hidden">
+                    <button
+                        onClick={() => setIsCartOpen(true)}
+                        className="relative p-2 text-klever-text-primary hover:text-klever-gold-primary transition-colors"
+                        aria-label={t("shop.cart.openCart")}
+                    >
+                        <ShoppingBagIcon className="w-6 h-6" />
+                        {totalItems > 0 && (
+                            <span className="absolute -top-1 -right-1 bg-klever-gold-primary text-klever-void font-bold text-[10px] w-4 h-4 rounded-full flex items-center justify-center">
+                                {totalItems > 99 ? '99+' : totalItems}
+                            </span>
+                        )}
+                    </button>
+                    <button 
+                        className="text-klever-text-primary p-1"
+                        onClick={() => setIsMenuOpen(!isMenuOpen)}
+                        aria-label={t("shop.nav.menu")}
+                    >
+                        {isMenuOpen ? <XMarkIcon className="w-6 h-6" /> : <Bars3Icon className="w-6 h-6" />}
+                    </button>
+                </div>
             </div>
 
             {/* Mobile Menu Overlay */}

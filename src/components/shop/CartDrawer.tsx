@@ -1,0 +1,230 @@
+import React from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { XMarkIcon, TrashIcon, ShoppingBagIcon, ArrowRightIcon } from '@heroicons/react/24/outline';
+import { useCart } from '../../context/CartContext';
+import { Link } from 'react-router-dom';
+
+export const CartDrawer: React.FC = () => {
+  const {
+    cart,
+    isCartOpen,
+    setIsCartOpen,
+    removeItem,
+    updateQuantity,
+    clearCart,
+    subtotal,
+    shippingCost,
+    totalAmount,
+    totalItems,
+  } = useCart();
+
+  const freeShippingThreshold = 1500;
+  const progressPercent = Math.min(100, (subtotal / freeShippingThreshold) * 100);
+  const remainingForFreeShipping = Math.max(0, freeShippingThreshold - subtotal);
+
+  return (
+    <AnimatePresence>
+      {isCartOpen && (
+        <div className="fixed inset-0 z-[200] overflow-hidden">
+          {/* Backdrop */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            onClick={() => setIsCartOpen(false)}
+            className="absolute inset-0 bg-black/70 backdrop-blur-sm"
+          />
+
+          <div className="fixed inset-y-0 right-0 max-w-full flex pl-10">
+            <motion.div
+              initial={{ x: '100%' }}
+              animate={{ x: 0 }}
+              exit={{ x: '100%' }}
+              transition={{ type: 'spring', damping: 28, stiffness: 280 }}
+              className="w-screen max-w-md bg-klever-primary border-l border-white/10 text-klever-text-primary flex flex-col shadow-2xl"
+            >
+              {/* Header */}
+              <div className="p-5 border-b border-white/10 flex items-center justify-between bg-klever-void">
+                <div className="flex items-center gap-3">
+                  <ShoppingBagIcon className="w-5 h-5 text-klever-gold-primary" />
+                  <h2 className="text-base font-serif tracking-wide">
+                    Alışveriş Sepeti ({totalItems})
+                  </h2>
+                </div>
+                <button
+                  onClick={() => setIsCartOpen(false)}
+                  className="p-1.5 text-klever-text-muted hover:text-white rounded-full hover:bg-white/5 transition-colors"
+                  aria-label="Kapat"
+                >
+                  <XMarkIcon className="w-5 h-5" />
+                </button>
+              </div>
+
+              {/* Free Shipping Notification */}
+              <div className="px-5 py-3 bg-[#232320] border-b border-white/5">
+                <div className="flex justify-between text-xs mb-1.5 font-sans">
+                  {remainingForFreeShipping > 0 ? (
+                    <span className="text-klever-text-secondary">
+                      <strong className="text-klever-gold-primary">{remainingForFreeShipping.toLocaleString('tr-TR')} ₺</strong> daha ekleyin, <span className="text-white font-medium">Kargo Bedava</span> olsun!
+                    </span>
+                  ) : (
+                    <span className="text-emerald-400 font-medium flex items-center gap-1">
+                      ✓ Tebrikler, Ücretsiz Kargo Kazandınız!
+                    </span>
+                  )}
+                </div>
+                <div className="w-full bg-white/10 h-1.5 rounded-full overflow-hidden">
+                  <div
+                    className="bg-klever-gold-primary h-full transition-all duration-500 rounded-full"
+                    style={{ width: `${progressPercent}%` }}
+                  />
+                </div>
+              </div>
+
+              {/* Items List */}
+              <div className="flex-1 overflow-y-auto p-5 space-y-4">
+                {cart.length === 0 ? (
+                  <div className="h-full flex flex-col items-center justify-center text-center py-16">
+                    <div className="w-16 h-16 rounded-full bg-white/5 flex items-center justify-center mb-4 text-klever-text-muted">
+                      <ShoppingBagIcon className="w-8 h-8" />
+                    </div>
+                    <p className="text-lg font-serif text-white mb-2">Sepetiniz Boş</p>
+                    <p className="text-xs text-klever-text-secondary max-w-xs mb-6">
+                      Klever Textile lüks otel, restoran ve spa tekstil koleksiyonlarını keşfedin.
+                    </p>
+                    <Link
+                      to="/shop"
+                      onClick={() => setIsCartOpen(false)}
+                      className="btn-primary !py-2.5 !px-6 text-xs"
+                    >
+                      Koleksiyonu İncele
+                    </Link>
+                  </div>
+                ) : (
+                  cart.map((item) => (
+                    <div
+                      key={item.id}
+                      className="flex gap-4 p-3 rounded-lg bg-klever-surface/60 border border-white/5 hover:border-white/10 transition-colors"
+                    >
+                      <img
+                        src={item.imageUrl}
+                        alt={item.title}
+                        className="w-20 h-24 object-cover rounded bg-klever-product/20 flex-shrink-0"
+                      />
+                      <div className="flex-1 min-w-0 flex flex-col justify-between">
+                        <div>
+                          <h4 className="text-xs font-serif text-white leading-snug line-clamp-2">
+                            {item.title}
+                          </h4>
+                          {item.variant && (
+                            <p className="text-[11px] text-klever-gold-primary mt-0.5">
+                              {item.variant.size && `Beden: ${item.variant.size}`}
+                              {item.variant.color && ` • Renk: ${item.variant.color}`}
+                            </p>
+                          )}
+                          {item.minOrder > 1 && (
+                            <p className="text-[10px] text-amber-400/90 mt-0.5">
+                              Min. Sipariş: {item.minOrder} adet
+                            </p>
+                          )}
+                        </div>
+
+                        <div className="flex items-center justify-between mt-2 pt-2 border-t border-white/5">
+                          {/* Quantity Counter */}
+                          <div className="flex items-center border border-white/10 rounded overflow-hidden">
+                            <button
+                              onClick={() => updateQuantity(item.id, item.quantity - 1)}
+                              disabled={item.quantity <= (item.minOrder || 1)}
+                              className="px-2 py-0.5 text-xs text-klever-text-secondary hover:text-white disabled:opacity-30 disabled:cursor-not-allowed hover:bg-white/5"
+                            >
+                              -
+                            </button>
+                            <span className="px-2 py-0.5 text-xs font-mono font-medium text-white min-w-[24px] text-center">
+                              {item.quantity}
+                            </span>
+                            <button
+                              onClick={() => updateQuantity(item.id, item.quantity + 1)}
+                              className="px-2 py-0.5 text-xs text-klever-text-secondary hover:text-white hover:bg-white/5"
+                            >
+                              +
+                            </button>
+                          </div>
+
+                          {/* Price & Delete */}
+                          <div className="flex items-center gap-3">
+                            <span className="text-xs font-semibold text-white font-mono">
+                              {(item.price * item.quantity).toLocaleString('tr-TR')} ₺
+                            </span>
+                            <button
+                              onClick={() => removeItem(item.id)}
+                              className="text-klever-text-muted hover:text-red-400 transition-colors p-1"
+                              title="Ürünü Sil"
+                            >
+                              <TrashIcon className="w-3.5 h-3.5" />
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  ))
+                )}
+              </div>
+
+              {/* Footer */}
+              {cart.length > 0 && (
+                <div className="p-5 border-t border-white/10 bg-klever-void space-y-3">
+                  <div className="space-y-1.5 text-xs">
+                    <div className="flex justify-between text-klever-text-secondary">
+                      <span>Ara Toplam</span>
+                      <span className="font-mono text-white">
+                        {subtotal.toLocaleString('tr-TR')} ₺
+                      </span>
+                    </div>
+                    <div className="flex justify-between text-klever-text-secondary">
+                      <span>Kargo</span>
+                      <span className="font-mono text-white">
+                        {shippingCost === 0 ? (
+                          <span className="text-emerald-400">Ücretsiz</span>
+                        ) : (
+                          `${shippingCost.toLocaleString('tr-TR')} ₺`
+                        )}
+                      </span>
+                    </div>
+                    <div className="flex justify-between text-sm font-semibold text-white pt-2 border-t border-white/10">
+                      <span>Genel Toplam</span>
+                      <span className="font-mono text-klever-gold-primary text-base">
+                        {totalAmount.toLocaleString('tr-TR')} ₺
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="pt-2 flex flex-col gap-2">
+                    <Link
+                      to="/shop/checkout"
+                      onClick={() => setIsCartOpen(false)}
+                      className="btn-primary w-full flex items-center justify-center gap-2 !py-3 text-xs tracking-widest uppercase font-semibold"
+                    >
+                      <span>Siparişi Tamamla</span>
+                      <ArrowRightIcon className="w-4 h-4" />
+                    </Link>
+
+                    <div className="flex items-center justify-between pt-1 text-[11px] text-klever-text-muted">
+                      <button
+                        onClick={clearCart}
+                        className="hover:text-red-400 transition-colors"
+                      >
+                        Sepeti Temizle
+                      </button>
+                      <span>🔒 Shopier ile Güvenli 3D Ödeme</span>
+                    </div>
+                  </div>
+                </div>
+              )}
+            </motion.div>
+          </div>
+        </div>
+      )}
+    </AnimatePresence>
+  );
+};

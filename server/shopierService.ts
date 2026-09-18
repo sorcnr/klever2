@@ -5,6 +5,7 @@ import type {
   CartItem,
   BuyerInfo,
   ShopierProductPayload,
+  ShopierProductItem,
   ShopierWebhookPayload,
   WebhookResult,
   CheckoutSessionResult,
@@ -30,7 +31,9 @@ export function getEnv(key: string): string | undefined {
       const match = content.match(new RegExp(`${key}\\s*=\\s*["']?([^"'\\r\\n]+)["']?`));
       if (match) return match[1].trim();
     }
-  } catch {}
+  } catch {
+    // Ignore .env read error
+  }
   return undefined;
 }
 
@@ -154,7 +157,7 @@ export async function createShopierCheckoutSession(
 /**
  * Synchronizes a Shopier product document into Sanity dataset.
  */
-export async function syncProductToSanity(shopierProduct: Record<string, any>): Promise<boolean> {
+export async function syncProductToSanity(shopierProduct: ShopierProductItem): Promise<boolean> {
   const sanityToken = getEnv('SANITY_API_TOKEN');
   const projectId = 'bsdd39m4';
   const dataset = 'production';

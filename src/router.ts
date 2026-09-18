@@ -7,9 +7,15 @@ export type Path =
   | `/`
   | `/blog`
   | `/blog/:slug`
+  | `/shop`
+  | `/shop/:id`
+  | `/shop/cancel`
+  | `/shop/checkout`
+  | `/shop/success`
 
 export type Params = {
   '/blog/:slug': { slug: string }
+  '/shop/:id': { id: string }
 }
 
 export type ModalPath = never

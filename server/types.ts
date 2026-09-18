@@ -1,7 +1,7 @@
 export interface CartVariant {
   size?: string;
   color?: string;
-  [key: string]: any;
+  [key: string]: unknown;
 }
 
 export interface CartItem {
@@ -50,6 +50,23 @@ export interface ShopierProductPayload {
   customNote?: string;
 }
 
+export interface ShopierProductItem {
+  id: string | number;
+  title?: string;
+  description?: string;
+  priceData?: {
+    currency?: string;
+    price?: string;
+  };
+  media?: Array<{
+    type?: string;
+    url?: string;
+  }>;
+  stockStatus?: string;
+  url?: string;
+  [key: string]: unknown;
+}
+
 export type ShopierWebhookEvent =
   | 'product.created'
   | 'product.updated'
@@ -61,8 +78,8 @@ export type ShopierWebhookEvent =
 
 export interface ShopierWebhookPayload {
   event: ShopierWebhookEvent;
-  data?: any;
-  [key: string]: any;
+  data?: unknown;
+  [key: string]: unknown;
 }
 
 export interface WebhookResult {

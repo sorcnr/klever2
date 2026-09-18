@@ -17,7 +17,7 @@ interface PostSeoProps {
   slug: string;
   publishedAt?: string;
   updatedAt?: string;
-  mainImage?: any;
+  mainImage?: Parameters<typeof urlFor>[0];
   authorName?: string;
   categories?: { title: string }[];
 }

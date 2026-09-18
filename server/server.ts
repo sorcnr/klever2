@@ -31,9 +31,10 @@ app.post('/api/shopier/checkout', express.json(), async (req: Request, res: Resp
     console.log('[Shopier API - Prod] Checkout request for total:', totalAmount);
     const result = await createShopierCheckoutSession(cart, buyer, totalAmount);
     res.json(result);
-  } catch (error: any) {
-    console.error('[Shopier API - Prod] Checkout error:', error);
-    res.status(500).json({ error: error.message });
+  } catch (error: unknown) {
+    const err = error as Error;
+    console.error('[Shopier API - Prod] Checkout error:', err);
+    res.status(500).json({ error: err.message });
   }
 });
 
@@ -45,9 +46,10 @@ app.post('/api/shopier/webhook', express.raw({ type: 'application/json' }), asyn
     const result = await handleShopierWebhook(rawBody, signature);
 
     res.status(result.status || 200).json(result);
-  } catch (error: any) {
-    console.error('[Shopier API - Prod] Webhook error:', error);
-    res.status(500).json({ error: error.message });
+  } catch (error: unknown) {
+    const err = error as Error;
+    console.error('[Shopier API - Prod] Webhook error:', err);
+    res.status(500).json({ error: err.message });
   }
 });
 

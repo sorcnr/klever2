@@ -10,7 +10,7 @@ export const client = createClient({
 
 const builder = createImageUrlBuilder({ projectId: 'bsdd39m4', dataset: 'production' });
 
-export function urlFor(source: any) {
-  if (!source?.asset?._ref) return null;
+export function urlFor(source: Parameters<typeof builder.image>[0]) {
+  if (!source) return null;
   return builder.image(source);
 }

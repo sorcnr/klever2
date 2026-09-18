@@ -1,0 +1,306 @@
+import { useState, useEffect } from 'react';
+import { useParams, Link, useNavigate } from 'react-router-dom';
+import { client } from '../../lib/sanity';
+import { fallbackProducts } from '../../data/shopProducts';
+import { Product } from '../../types/shop';
+import { useCart } from '../../context/CartContext';
+import {
+  ShoppingBagIcon,
+  SparklesIcon,
+  ShieldCheckIcon,
+  TruckIcon,
+  ArrowPathIcon,
+  CheckIcon
+} from '@heroicons/react/24/outline';
+
+export default function ProductDetailPage() {
+  const { id } = useParams<{ id: string }>();
+  const navigate = useNavigate();
+  const { addItem } = useCart();
+
+  const [product, setProduct] = useState<Product | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [quantity, setQuantity] = useState<number>(1);
+  const [selectedSize, setSelectedSize] = useState<string>('Standart');
+  const [added, setAdded] = useState(false);
+
+  useEffect(() => {
+    // Check fallback products first for instant response
+    const foundLocal = fallbackProducts.find(
+      (p) => p.slug.current === id || p._id === id || p.shopierId === id
+    );
+
+    if (foundLocal) {
+      setProduct(foundLocal);
+      setQuantity(foundLocal.minOrder || 1);
+    }
+
+    // Try fetching from Sanity
+    client
+      .fetch<Product>(
+        `*[_type == "product" && (slug.current == $id || _id == $id || shopierId == $id)][0] {
+          _id,
+          title,
+          slug,
+          shopierId,
+          shopierUrl,
+          price,
+          currency,
+          category,
+          badge,
+          minOrder,
+          inStock,
+          stockQuantity,
+          imageUrl,
+          description,
+          specs,
+          customizable
+        }`,
+        { id }
+      )
+      .then((data) => {
+        if (data) {
+          setProduct(data);
+          setQuantity(data.minOrder || 1);
+        }
+      })
+      .catch((err) => {
+        console.warn('Product fetch error:', err);
+      })
+      .finally(() => {
+        setLoading(false);
+      });
+  }, [id]);
+
+  if (loading && !product) {
+    return (
+      <div className="min-h-screen bg-klever-primary flex items-center justify-center">
+        <div className="w-8 h-8 border-2 border-klever-gold-primary border-t-transparent rounded-full animate-spin" />
+      </div>
+    );
+  }
+
+  if (!product) {
+    return (
+      <div className="min-h-screen bg-klever-primary flex flex-col items-center justify-center p-5 text-center">
+        <h1 className="text-2xl font-serif text-white mb-2">Ürün Bulunamadı</h1>
+        <p className="text-sm text-klever-text-secondary mb-6">Aradığınız ürün mevcut değil veya kaldırılmış olabilir.</p>
+        <Link to="/shop" className="btn-primary !py-2.5 !px-6 text-xs">
+          Mağazaya Geri Dön
+        </Link>
+      </div>
+    );
+  }
+
+  const minOrder = product.minOrder || 1;
+
+  const handleAddToCart = () => {
+    addItem(product, quantity, { size: selectedSize });
+    setAdded(true);
+    setTimeout(() => setAdded(false), 2000);
+  };
+
+  const handleBuyNow = () => {
+    addItem(product, quantity, { size: selectedSize });
+    navigate('/shop/checkout');
+  };
+
+  const sizes = ['Standart', 'S', 'M', 'L', 'XL'];
+
+  return (
+    <div className="min-h-screen bg-klever-primary text-klever-text-primary pt-24 pb-24">
+      {/* Breadcrumb */}
+      <div className="container-max px-5 md:px-8 lg:px-20 py-4 text-xs font-mono text-klever-text-muted flex items-center gap-2">
+        <Link to="/" className="hover:text-white transition-colors">Ana Sayfa</Link>
+        <span>/</span>
+        <Link to="/shop" className="hover:text-white transition-colors">Mağaza</Link>
+        <span>/</span>
+        <span className="text-klever-gold-primary truncate max-w-xs">{product.title}</span>
+      </div>
+
+      <div className="container-max px-5 md:px-8 lg:px-20 mt-4">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
+          {/* Left Column - Product Imagery */}
+          <div className="lg:col-span-6">
+            <div className="aspect-[4/5] bg-klever-void rounded-sm overflow-hidden border border-white/10 relative">
+              <img
+                src={product.imageUrl}
+                alt={product.title}
+                className="w-full h-full object-cover"
+              />
+              {product.badge && (
+                <span className="absolute top-4 left-4 bg-klever-gold-primary text-klever-void text-xs font-mono font-semibold px-3 py-1 rounded-sm uppercase tracking-wider">
+                  {product.badge}
+                </span>
+              )}
+            </div>
+          </div>
+
+          {/* Right Column - Product Info & Actions */}
+          <div className="lg:col-span-6 flex flex-col">
+            <div className="pb-6 border-b border-white/10">
+              <span className="text-xs uppercase tracking-widest text-klever-gold-primary font-mono block mb-2">
+                {product.category === 'kitchen' && 'Mutfak & Şef'}
+                {product.category === 'hotel' && 'Otel Tekstili'}
+                {product.category === 'spa' && 'Spa & Bornoz'}
+                {product.category === 'corporate' && 'Kurumsal Üniforma'}
+              </span>
+
+              <h1 className="text-2xl md:text-3xl font-serif text-white font-light tracking-tight leading-snug mb-3">
+                {product.title}
+              </h1>
+
+              <div className="flex items-baseline gap-3">
+                <span className="text-2xl md:text-3xl font-mono font-semibold text-white">
+                  {product.price.toLocaleString('tr-TR')} ₺
+                </span>
+                <span className="text-xs text-klever-text-muted font-mono">
+                  {minOrder > 1 ? `(${minOrder} adet paket fiyatı)` : 'Birim Fiyat (KDV Dahil)'}
+                </span>
+              </div>
+            </div>
+
+            {/* Customization / Min Order Notice */}
+            <div className="py-4 space-y-2">
+              {product.customizable && (
+                <div className="p-3 bg-[#22211C] border border-klever-gold-primary/20 rounded text-xs text-amber-200/90 flex items-center gap-2">
+                  <SparklesIcon className="w-4 h-4 text-klever-gold-primary flex-shrink-0" />
+                  <span>
+                    <strong>Logo Nakışı / Baskı İmkanı:</strong> Firmanızın logosunu sipariş aşamasında yükleyebilir veya sipariş sonrasında iletebilirsiniz.
+                  </span>
+                </div>
+              )}
+
+              {minOrder > 1 && (
+                <div className="p-3 bg-white/5 border border-white/10 rounded text-xs text-klever-text-secondary flex items-center gap-2">
+                  <ShieldCheckIcon className="w-4 h-4 text-klever-gold-primary flex-shrink-0" />
+                  <span>Bu ürün için minimum sipariş miktarı <strong>{minOrder} adettir</strong>.</span>
+                </div>
+              )}
+            </div>
+
+            {/* Variant Selector */}
+            <div className="py-4 border-t border-white/10">
+              <label className="text-xs uppercase tracking-wider text-klever-text-muted font-mono block mb-2">
+                Beden / Boyut Seçimi
+              </label>
+              <div className="flex flex-wrap gap-2">
+                {sizes.map((s) => (
+                  <button
+                    key={s}
+                    onClick={() => setSelectedSize(s)}
+                    className={`px-4 py-2 text-xs font-mono rounded border transition-all ${
+                      selectedSize === s
+                        ? 'bg-klever-gold-primary text-klever-void border-klever-gold-primary font-semibold'
+                        : 'bg-white/5 text-klever-text-secondary border-white/10 hover:border-white/30'
+                    }`}
+                  >
+                    {s}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Quantity Stepper */}
+            <div className="py-4 border-t border-white/10">
+              <label className="text-xs uppercase tracking-wider text-klever-text-muted font-mono block mb-2">
+                Sipariş Miktarı (Adet)
+              </label>
+              <div className="flex items-center gap-4">
+                <div className="flex items-center border border-white/20 rounded bg-white/5 overflow-hidden">
+                  <button
+                    onClick={() => setQuantity((q) => Math.max(minOrder, q - (minOrder > 1 ? minOrder : 1)))}
+                    disabled={quantity <= minOrder}
+                    className="px-4 py-2 text-sm text-klever-text-secondary hover:text-white disabled:opacity-30 disabled:cursor-not-allowed hover:bg-white/10"
+                  >
+                    -
+                  </button>
+                  <span className="px-4 py-2 text-sm font-mono font-medium text-white min-w-[50px] text-center">
+                    {quantity}
+                  </span>
+                  <button
+                    onClick={() => setQuantity((q) => q + (minOrder > 1 ? minOrder : 1))}
+                    className="px-4 py-2 text-sm text-klever-text-secondary hover:text-white hover:bg-white/10"
+                  >
+                    +
+                  </button>
+                </div>
+
+                <div className="text-xs text-klever-text-muted font-mono">
+                  Toplam: <strong className="text-white">{(product.price * (quantity / (minOrder > 1 ? minOrder : 1))).toLocaleString('tr-TR')} ₺</strong>
+                </div>
+              </div>
+            </div>
+
+            {/* CTAs */}
+            <div className="pt-6 border-t border-white/10 flex flex-col sm:flex-row gap-3">
+              <button
+                onClick={handleAddToCart}
+                className="flex-1 btn-primary !py-3.5 flex items-center justify-center gap-2 text-xs tracking-widest uppercase font-semibold"
+              >
+                {added ? (
+                  <>
+                    <CheckIcon className="w-4 h-4 text-emerald-400" />
+                    <span>Sepete Eklendi!</span>
+                  </>
+                ) : (
+                  <>
+                    <ShoppingBagIcon className="w-4 h-4" />
+                    <span>Sepete Ekle</span>
+                  </>
+                )}
+              </button>
+
+              <button
+                onClick={handleBuyNow}
+                className="flex-1 btn-secondary !py-3.5 flex items-center justify-center gap-2 text-xs tracking-widest uppercase font-semibold"
+              >
+                <span>Hemen Satın Al</span>
+              </button>
+            </div>
+
+            {/* Trust Badges */}
+            <div className="grid grid-cols-3 gap-3 mt-8 pt-6 border-t border-white/5 text-[11px] text-klever-text-muted">
+              <div className="flex flex-col items-center text-center p-3 rounded bg-white/[0.02]">
+                <TruckIcon className="w-5 h-5 text-klever-gold-primary mb-1.5" />
+                <span>Hızlı Kargo & DDP</span>
+              </div>
+              <div className="flex flex-col items-center text-center p-3 rounded bg-white/[0.02]">
+                <ShieldCheckIcon className="w-5 h-5 text-klever-gold-primary mb-1.5" />
+                <span>Shopier 3D Secure</span>
+              </div>
+              <div className="flex flex-col items-center text-center p-3 rounded bg-white/[0.02]">
+                <ArrowPathIcon className="w-5 h-5 text-klever-gold-primary mb-1.5" />
+                <span>Kusursuz İşçilik</span>
+              </div>
+            </div>
+
+            {/* Specs & Description Section */}
+            <div className="mt-8 pt-8 border-t border-white/10 space-y-6">
+              <div>
+                <h3 className="text-sm font-serif text-white mb-2">Ürün Açıklaması</h3>
+                <p className="text-xs text-klever-text-secondary leading-relaxed whitespace-pre-line">
+                  {product.description}
+                </p>
+              </div>
+
+              {product.specs && product.specs.length > 0 && (
+                <div>
+                  <h3 className="text-sm font-serif text-white mb-2">Teknik Özellikler</h3>
+                  <ul className="space-y-1.5 text-xs text-klever-text-secondary">
+                    {product.specs.map((spec, i) => (
+                      <li key={i} className="flex items-center gap-2">
+                        <span className="text-klever-gold-primary text-xs">✦</span>
+                        <span>{spec}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

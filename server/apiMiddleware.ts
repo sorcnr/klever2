@@ -12,13 +12,13 @@ export function shopierApiPlugin(): Plugin {
         }
 
         // Helper to read JSON body from request stream
-        const readBody = async <T = any>(): Promise<T> => {
+        const readBody = async <T = unknown>(): Promise<T> => {
           return new Promise((resolve) => {
             let body = '';
             req.on('data', (chunk) => (body += chunk));
             req.on('end', () => {
               try {
-                resolve(JSON.parse(body));
+                resolve(JSON.parse(body) as T);
               } catch {
                 resolve({} as T);
               }
@@ -36,10 +36,11 @@ export function shopierApiPlugin(): Plugin {
             const result = await createShopierCheckoutSession(cart, buyer, totalAmount);
             res.setHeader('Content-Type', 'application/json');
             res.end(JSON.stringify(result));
-          } catch (e: any) {
-            console.error('[Shopier API] Checkout error:', e);
+          } catch (e: unknown) {
+            const err = e as Error;
+            console.error('[Shopier API] Checkout error:', err);
             res.statusCode = 500;
-            res.end(JSON.stringify({ error: e.message }));
+            res.end(JSON.stringify({ error: err.message }));
           }
           return;
         }
@@ -56,11 +57,12 @@ export function shopierApiPlugin(): Plugin {
             res.statusCode = result.status || 200;
             res.setHeader('Content-Type', 'application/json');
             res.end(JSON.stringify(result));
-          } catch (e: any) {
-            console.error('[Shopier Webhook API] Error:', e);
+          } catch (e: unknown) {
+            const err = e as Error;
+            console.error('[Shopier Webhook API] Error:', err);
             res.statusCode = 500;
             res.setHeader('Content-Type', 'application/json');
-            res.end(JSON.stringify({ error: e.message }));
+            res.end(JSON.stringify({ error: err.message }));
           }
           return;
         }

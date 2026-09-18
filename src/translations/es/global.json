@@ -3,7 +3,9 @@
         "info": "Acerca de nosotros",
         "products": "Productos",
         "ref": "Referencias",
-        "contact": "Contacto"
+        "contact": "Contacto",
+        "shop": "Tienda",
+        "blog": "Blog"
     },
     "Info": {
         "head": "Acerca de nosotros",
@@ -130,9 +132,153 @@
         "p3": "Designed around the property. Developed around the people who wear it.",
         "team_title": "Nuestro Equipo",
         "team": {
-            "burcak": { "name": "Burçak Yarın", "role": "Founder & CEO" },
-            "cagil": { "name": "Çağıl Çınar", "role": "CTO" },
-            "burcu": { "name": "Burcu Yarın", "role": "CMO" }
+            "burcak": {
+                "name": "Burçak Yarın",
+                "role": "Founder & CEO"
+            },
+            "cagil": {
+                "name": "Çağıl Çınar",
+                "role": "CTO"
+            },
+            "burcu": {
+                "name": "Burcu Yarın",
+                "role": "CMO"
+            }
+        }
+    },
+    "shop": {
+        "nav": {
+            "home": "Inicio",
+            "shop": "Tienda",
+            "blog": "Blog",
+            "menu": "Menú"
+        },
+        "categories": {
+            "all": "Toda la Colección",
+            "kitchen": "Cocina y Chef",
+            "hotel": "Lencería de Hotel",
+            "spa": "Spa y Albornoces",
+            "corporate": "Uniformes Corporativos"
+        },
+        "sort": {
+            "featured": "Destacados",
+            "priceAsc": "Precio: Menor a Mayor",
+            "priceDesc": "Precio: Mayor a Menor"
+        },
+        "product": {
+            "customLogoBadge": "Con Logo Bordado",
+            "minOrder": "Pedido mínimo: {{count}} uds.",
+            "price": "Precio",
+            "addToCart": "Añadir al Carrito"
+        },
+        "cart": {
+            "title": "Carrito de Compras ({{count}})",
+            "close": "Cerrar",
+            "openCart": "Abrir Carrito",
+            "freeShippingNotice": "¡Añade <0>{{amount}} ₺</0> más para <1>Envío Gratis</1>!",
+            "freeShippingAchieved": "✓ ¡Felicidades, tienes Envío Gratis!",
+            "emptyTitle": "Tu Carrito está Vacío",
+            "emptyDesc": "Descubre las exclusivas colecciones textiles para hoteles, restaurantes y spa de Klever Textile.",
+            "browseCollection": "Ver Colección",
+            "size": "Talla: {{size}}",
+            "color": "Color: {{color}}",
+            "minOrderBadge": "Ped. Mínimo: {{count}} uds.",
+            "deleteItem": "Eliminar producto",
+            "subtotal": "Subtotal",
+            "shipping": "Envío",
+            "free": "Gratis",
+            "total": "Total General",
+            "checkout": "Finalizar Pedido",
+            "clearCart": "Vaciar Carrito",
+            "securePaymentNotice": "🔒 Pago 3D Seguro con Shopier"
+        },
+        "index": {
+            "tagline": "TIENDA KLEVER TEXTILE",
+            "heroTitle": "Exclusiva Colección Textil para Hostelería y Empresas",
+            "heroDesc": "Tejidos a medida para hoteles de cinco estrellas, chefs y espacios de lujo, opciones de bordado personalizado y pasarela segura Shopier.",
+            "feature1": "Bordado Personalizado de Logo y Nombre",
+            "feature2": "Pago Seguro 3D con Shopier",
+            "feature3": "Envío Gratis a partir de 1.500 ₺",
+            "feature4": "Soluciones al por Mayor y Corporativas",
+            "searchPlaceholder": "Buscar productos...",
+            "noResultsTitle": "No se encontraron productos coincidentes",
+            "noResultsDesc": "Intenta con otro término de búsqueda o selecciona otra categoría.",
+            "resetFilters": "Restablecer Filtros"
+        },
+        "detail": {
+            "notFoundTitle": "Producto No Encontrado",
+            "notFoundDesc": "El producto solicitado no está disponible o ha sido retirado.",
+            "backToShop": "Volver a la Tienda",
+            "packPrice": "(Precio pack de {{count}} uds.)",
+            "unitPrice": "Precio Unitario (IVA incluido)",
+            "customizationTitle": "Bordado / Estampado de Logo Disponible:",
+            "customizationDesc": "Puedes subir el logotipo de tu empresa durante el pago o enviarlo después de realizar tu pedido.",
+            "minOrderNotice": "La cantidad mínima de pedido para este producto es de <0>{{count}} unidades</0>.",
+            "sizeSelect": "Selección de Talla / Medida",
+            "standardSize": "Estándar",
+            "quantity": "Cantidad (Unidades)",
+            "total": "Total:",
+            "addedToCart": "¡Añadido al Carrito!",
+            "buyNow": "Comprar Ahora",
+            "trustShipping": "Envío Rápido y DDP",
+            "trustSecure": "Shopier 3D Secure",
+            "trustQuality": "Confección Impecable",
+            "descriptionTitle": "Descripción del Producto",
+            "specsTitle": "Especificaciones Técnicas"
+        },
+        "checkout": {
+            "tagline": "PAGO SEGURO",
+            "title": "Datos de Pedido y Entrega",
+            "description": "Por favor, completa tus datos de entrega para finalizar el pedido. El pago se procesará de forma segura con la tecnología 3D Secure de Shopier.",
+            "emptyTitle": "No Hay Productos en el Carrito",
+            "emptyDesc": "Por favor, añade productos de nuestra tienda al carrito antes de proceder al pago.",
+            "step1Title": "Información Personal y de Contacto",
+            "firstName": "Nombre *",
+            "firstNamePlaceholder": "Tu Nombre",
+            "lastName": "Apellidos *",
+            "lastNamePlaceholder": "Tus Apellidos",
+            "email": "Correo Electrónico *",
+            "emailPlaceholder": "tunombre@empresa.com",
+            "phone": "Teléfono *",
+            "phonePlaceholder": "05XXXXXXXXX",
+            "companyName": "Nombre de Empresa / Entidad (Opcional)",
+            "companyPlaceholder": "Ej: Grand Hotel / Restaurante Boutique",
+            "step2Title": "Dirección de Entrega",
+            "city": "Provincia / Ciudad *",
+            "cityPlaceholder": "Ej: İzmir, Estambul...",
+            "district": "Distrito *",
+            "districtPlaceholder": "Ej: Konak, Çeşme...",
+            "address": "Dirección Completa *",
+            "addressPlaceholder": "Barrio, calle, número de edificio y puerta...",
+            "orderNote": "Nota del Pedido / Detalles de Logo y Bordado",
+            "orderNotePlaceholder": "Color del logo, posición del bordado o instrucciones especiales de entrega...",
+            "summaryTitle": "Resumen del Pedido ({{count}} Productos)",
+            "itemQuantity": "{{count}} uds.",
+            "totalToPay": "Importe a Pagar",
+            "shopierNotice": "Al hacer clic en \"Pagar Seguro con Shopier\", serás redirigido a la página oficial de pago seguro <0>Shopier 3D Secure</0>.",
+            "payButton": "Pagar Seguro con Shopier",
+            "sslBadge": "Compra Segura con SSL de 256 bits • PCI-DSS Nivel 1",
+            "errorMessage": "Ocurrió un error al redirigir a la pasarela de pago. Por favor, inténtalo de nuevo."
+        },
+        "success": {
+            "tagline": "PEDIDO RECIBIDO",
+            "title": "¡Muchas Gracias, Tu Pedido ha Sido Registrado!",
+            "description": "Tu pago ha sido confirmado con éxito a través de Shopier. Te mantendremos informado por correo electrónico y SMS en cada fase de tu pedido.",
+            "refNo": "Nº de Referencia del Pedido",
+            "logoApprovalTitle": "Aprobación del Logo:",
+            "logoApprovalDesc": "Para productos bordados, nuestro equipo preparará el boceto de colocación para tu aprobación antes de comenzar la producción.",
+            "productionTimeTitle": "Tiempo de Producción:",
+            "productionTimeDesc": "La confección personalizada requiere aproximadamente 7 días hábiles.",
+            "supportDesc": "<0>Soporte:</0> Para cualquier consulta, puedes escribirnos con tu número de pedido a <1>sorcnr@gmail.com</1>.",
+            "continueShopping": "Continuar Comprando",
+            "customerService": "Atención al Cliente"
+        },
+        "cancel": {
+            "tagline": "PAGO NO COMPLETADO",
+            "title": "El Proceso de Pago ha Sido Cancelado",
+            "description": "El pago a través de Shopier no se completó o fue cancelado. Los productos de tu carrito se han guardado para que puedas volver a intentarlo cuando lo desees.",
+            "retryPayment": "Reintentar Pago",
+            "backToShop": "Volver a la Tienda"
         }
     }
 }

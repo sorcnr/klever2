@@ -9,11 +9,11 @@ interface Post {
   title: string;
   slug: { current: string };
   publishedAt: string;
-  mainImage: any;
+  mainImage: Parameters<typeof urlFor>[0];
   seo?: { metaDescription?: string };
   authorName?: string;
   categories?: { title: string }[];
-  body?: any[];
+  body?: Array<Record<string, unknown>>;
 }
 
 export default function BlogIndex() {
@@ -64,12 +64,13 @@ export default function BlogIndex() {
   const remaining = filteredPosts.slice(1);
 
   // Helper to calculate reading time
-  const getReadingTime = (body: any[] | undefined) => {
+  const getReadingTime = (body: Array<Record<string, unknown>> | undefined) => {
     if (!body) return '3 dk okuma';
     const text = body
       .map((block) => {
-        if (block._type !== 'block' || !block.children) return '';
-        return block.children.map((c: any) => c.text).join(' ');
+        const b = block as { _type?: string; children?: Array<{ text?: string }> };
+        if (b._type !== 'block' || !b.children) return '';
+        return b.children.map((c) => c.text || '').join(' ');
       })
       .join(' ');
     const words = text.split(/\s+/).length;

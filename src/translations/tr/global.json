@@ -3,6 +3,8 @@
         "info": "Hakkımızda",
         "products": "Ürünler",
         "ref": "Referanslar",
+        "shop": "Mağaza",
+        "blog": "Blog",
         "contact": "İletişim"
     },
     "Info": {
@@ -129,12 +131,30 @@
         "title": "Sektörlere Özel Çözümler",
         "more": "Tümünü Gör →",
         "items": {
-            "otel": { "title": "Otel & Resort", "desc": "Lüks konaklama işletmeleri için prestijli üniforma koleksiyonları." },
-            "dining": { "title": "Fine Dining", "desc": "Restoran ve servis ekipleri için estetik ve fonksiyonel tasarımlar." },
-            "spa": { "title": "Spa & Wellness", "desc": "Konfor ve hijyeni ön planda tutan, rahatlatıcı tekstil çözümleri." },
-            "aviation": { "title": "Havacılık", "desc": "Kabin ve yer ekipleri için yüksek standartlı teknik kıyafetler." },
-            "corp": { "title": "Kurumsal", "desc": "Ofis ve yönetim kadroları için modern ve kurumsal görünümler." },
-            "health": { "title": "Sağlık", "desc": "Medikal ekipler için teknik kumaşlı, dayanıklı üniformalar." }
+            "otel": {
+                "title": "Otel & Resort",
+                "desc": "Lüks konaklama işletmeleri için prestijli üniforma koleksiyonları."
+            },
+            "dining": {
+                "title": "Fine Dining",
+                "desc": "Restoran ve servis ekipleri için estetik ve fonksiyonel tasarımlar."
+            },
+            "spa": {
+                "title": "Spa & Wellness",
+                "desc": "Konfor ve hijyeni ön planda tutan, rahatlatıcı tekstil çözümleri."
+            },
+            "aviation": {
+                "title": "Havacılık",
+                "desc": "Kabin ve yer ekipleri için yüksek standartlı teknik kıyafetler."
+            },
+            "corp": {
+                "title": "Kurumsal",
+                "desc": "Ofis ve yönetim kadroları için modern ve kurumsal görünümler."
+            },
+            "health": {
+                "title": "Sağlık",
+                "desc": "Medikal ekipler için teknik kumaşlı, dayanıklı üniformalar."
+            }
         }
     },
     "about": {
@@ -146,9 +166,18 @@
         "p3": "Designed around the property. Developed around the people who wear it.",
         "team_title": "Ekibimiz",
         "team": {
-            "burcak": { "name": "Burçak Yarın", "role": "Founder & CEO" },
-            "cagil": { "name": "Çağıl Çınar", "role": "CTO" },
-            "burcu": { "name": "Burcu Yarın", "role": "CMO" }
+            "burcak": {
+                "name": "Burçak Yarın",
+                "role": "Founder & CEO"
+            },
+            "cagil": {
+                "name": "Çağıl Çınar",
+                "role": "CTO"
+            },
+            "burcu": {
+                "name": "Burcu Yarın",
+                "role": "CMO"
+            }
         }
     },
     "cta_home": {
@@ -210,6 +239,141 @@
             "subtitle": "DEPARTMENT-ENGINEERED UNIFORMS",
             "title": "Her Departman İçin Farklı Bir Çözüm",
             "desc": "Front Office’tan Housekeeping’e, F&B’den Culinary, Spa & Wellness ve teknik ekiplere kadar her departmanı kendi operasyonel ihtiyaçlarına göre tasarlıyoruz. Hareket özgürlüğü, dayanıklılık, iklim, bakım koşulları ve marka bütünlüğü her üniformanın tasarım kararını belirler."
+        }
+    },
+    "shop": {
+        "nav": {
+            "home": "Ana Sayfa",
+            "shop": "Mağaza",
+            "blog": "Blog",
+            "menu": "Menü"
+        },
+        "categories": {
+            "all": "Tüm Koleksiyon",
+            "kitchen": "Mutfak & Şef",
+            "hotel": "Otel Tekstili",
+            "spa": "Spa & Bornoz",
+            "corporate": "Kurumsal Üniforma"
+        },
+        "sort": {
+            "featured": "Öne Çıkanlar",
+            "priceAsc": "Fiyat: Düşükten Yükseğe",
+            "priceDesc": "Fiyat: Yüksekten Düşüğe"
+        },
+        "product": {
+            "customLogoBadge": "Logo Nakışlı",
+            "minOrder": "Minimum sipariş: {{count}} adet",
+            "price": "Fiyat",
+            "addToCart": "Sepete Ekle"
+        },
+        "cart": {
+            "title": "Alışveriş Sepeti ({{count}})",
+            "close": "Kapat",
+            "openCart": "Sepeti Aç",
+            "freeShippingNotice": "<0>{{amount}} ₺</0> daha ekleyin, <1>Kargo Bedava</1> olsun!",
+            "freeShippingAchieved": "✓ Tebrikler, Ücretsiz Kargo Kazandınız!",
+            "emptyTitle": "Sepetiniz Boş",
+            "emptyDesc": "Klever Textile lüks otel, restoran ve spa tekstil koleksiyonlarını keşfedin.",
+            "browseCollection": "Koleksiyonu İncele",
+            "size": "Beden: {{size}}",
+            "color": "Renk: {{color}}",
+            "minOrderBadge": "Min. Sipariş: {{count}} adet",
+            "deleteItem": "Ürünü Sil",
+            "subtotal": "Ara Toplam",
+            "shipping": "Kargo",
+            "free": "Ücretsiz",
+            "total": "Genel Toplam",
+            "checkout": "Siparişi Tamamla",
+            "clearCart": "Sepeti Temizle",
+            "securePaymentNotice": "🔒 Shopier ile Güvenli 3D Ödeme"
+        },
+        "index": {
+            "tagline": "KLEVER TEXTILE MAĞAZA",
+            "heroTitle": "Seçkin Hospitality & Kurumsal Tekstil Koleksiyonu",
+            "heroDesc": "Beş yıldızlı oteller, şefler ve lüks işletmeler için özel dokunmuş kumaşlar, kişiye özel nakışlı logo seçenekleri ve güvenli Shopier ödeme altyapısı.",
+            "feature1": "Özel Logo & İsim Nakışı",
+            "feature2": "Shopier 3D Secure Ödeme",
+            "feature3": "1.500 ₺ Üzeri Ücretsiz Kargo",
+            "feature4": "Toptan & Kurumsal Çözümler",
+            "searchPlaceholder": "Ürün ara...",
+            "noResultsTitle": "Aramanızla eşleşen ürün bulunamadı",
+            "noResultsDesc": "Farklı bir arama terimi veya kategori deneyin.",
+            "resetFilters": "Filtreleri Sıfırla"
+        },
+        "detail": {
+            "notFoundTitle": "Ürün Bulunamadı",
+            "notFoundDesc": "Aradığınız ürün mevcut değil veya kaldırılmış olabilir.",
+            "backToShop": "Mağazaya Geri Dön",
+            "packPrice": "({{count}} adet paket fiyatı)",
+            "unitPrice": "Birim Fiyat (KDV Dahil)",
+            "customizationTitle": "Logo Nakışı / Baskı İmkanı:",
+            "customizationDesc": "Firmanızın logosunu sipariş aşamasında yükleyebilir veya sipariş sonrasında iletebilirsiniz.",
+            "minOrderNotice": "Bu ürün için minimum sipariş miktarı <0>{{count}} adettir</0>.",
+            "sizeSelect": "Beden / Boyut Seçimi",
+            "standardSize": "Standart",
+            "quantity": "Sipariş Miktarı (Adet)",
+            "total": "Toplam:",
+            "addedToCart": "Sepete Eklendi!",
+            "buyNow": "Hemen Satın Al",
+            "trustShipping": "Hızlı Kargo & DDP",
+            "trustSecure": "Shopier 3D Secure",
+            "trustQuality": "Kusursuz İşçilik",
+            "descriptionTitle": "Ürün Açıklaması",
+            "specsTitle": "Teknik Özellikler"
+        },
+        "checkout": {
+            "tagline": "GÜVENLİ ÖDEME",
+            "title": "Sipariş & Teslimat Bilgileri",
+            "description": "Siparişinizi tamamlamak için lütfen teslimat bilgilerinizi doldurunuz. Ödeme işlemi Shopier güvencesiyle 3D Secure altyapısında gerçekleşecektir.",
+            "emptyTitle": "Sepetinizde Ürün Yok",
+            "emptyDesc": "Ödeme sayfasına geçmeden önce lütfen mağazamızdan sepetinize ürün ekleyin.",
+            "step1Title": "Kişisel & İletişim Bilgileri",
+            "firstName": "Ad *",
+            "firstNamePlaceholder": "Adınız",
+            "lastName": "Soyad *",
+            "lastNamePlaceholder": "Soyadınız",
+            "email": "E-posta Adresi *",
+            "emailPlaceholder": "adiniz@firma.com",
+            "phone": "Telefon Numarası *",
+            "phonePlaceholder": "05XXXXXXXXX",
+            "companyName": "Firma / Kurum Adı (Opsiyonel)",
+            "companyPlaceholder": "Örn: Grand Hotel / Butik Restoran",
+            "step2Title": "Teslimat Adresi",
+            "city": "İl *",
+            "cityPlaceholder": "Örn: İzmir, İstanbul...",
+            "district": "İlçe *",
+            "districtPlaceholder": "Örn: Konak, Çeşme...",
+            "address": "Açık Adres *",
+            "addressPlaceholder": "Mahalle, cadde, sokak, bina ve daire no...",
+            "orderNote": "Sipariş Notu / Logo & Nakış Detayı",
+            "orderNotePlaceholder": "Varsa logo rengi, nakış konumu veya özel teslimat talimatınız...",
+            "summaryTitle": "Sipariş Özeti ({{count}} Ürün)",
+            "itemQuantity": "{{count}} adet",
+            "totalToPay": "Ödenecek Tutar",
+            "shopierNotice": "\"Shopier ile Güvenli Öde\" butonuna tıkladığınızda resmi <0>Shopier 3D Secure</0> ödeme sayfasına yönlendirileceksiniz.",
+            "payButton": "Shopier ile Güvenli Öde",
+            "sslBadge": "256-bit SSL Güvenli Alışveriş • PCI-DSS Seviye 1",
+            "errorMessage": "Ödeme sayfasına yönlendirilirken bir hata oluştu. Lütfen tekrar deneyin."
+        },
+        "success": {
+            "tagline": "SİPARİŞİNİZ ALINDI",
+            "title": "Teşekkür Ederiz, Siparişiniz Başarıyla Oluşturuldu!",
+            "description": "Ödemeniz Shopier güvencesiyle başarıyla onaylandı. Siparişinizin her aşamasında size e-posta ve SMS ile bilgilendirme sağlanacaktır.",
+            "refNo": "Sipariş Referans No",
+            "logoApprovalTitle": "Logo Onayı:",
+            "logoApprovalDesc": "Nakışlı ürünler için logo yerleşimi ekibimiz tarafından hazırlanıp üretim öncesi onayınıza sunulacaktır.",
+            "productionTimeTitle": "Üretim Süresi:",
+            "productionTimeDesc": "Kişiye / kuruma özel üretim yaklaşık 7 iş günü sürmektedir.",
+            "supportDesc": "<0>Destek:</0> Her türlü soru için sipariş numaranız ile birlikte <1>sorcnr@gmail.com</1> adresinden bize ulaşabilirsiniz.",
+            "continueShopping": "Alışverişe Devam Et",
+            "customerService": "Müşteri Hizmetleri"
+        },
+        "cancel": {
+            "tagline": "ÖDEME TAMAMLANAMADI",
+            "title": "Ödeme İşlemi İptal Edildi",
+            "description": "Shopier ödeme adımı tamamlanmadı veya iptal edildi. Sepetinizdeki ürünler korunmuştur, dilediğiniz zaman siparişinizi tekrar deneyebilirsiniz.",
+            "retryPayment": "Ödemeyi Tekrar Dene",
+            "backToShop": "Mağazaya Dön"
         }
     }
 }

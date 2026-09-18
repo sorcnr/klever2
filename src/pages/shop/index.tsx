@@ -1,0 +1,204 @@
+import { useState, useEffect, useMemo } from 'react';
+import { MagnifyingGlassIcon, FunnelIcon } from '@heroicons/react/24/outline';
+import { client } from '../../lib/sanity';
+import { fallbackProducts } from '../../data/shopProducts';
+import { Product } from '../../types/shop';
+import { ProductCard } from '../../components/shop/ProductCard';
+
+export default function ShopIndex() {
+  const [products, setProducts] = useState<Product[]>(fallbackProducts);
+  const [loading, setLoading] = useState(true);
+  const [selectedCategory, setSelectedCategory] = useState<string>('all');
+  const [searchQuery, setSearchQuery] = useState('');
+  const [sortBy, setSortBy] = useState<'featured' | 'price-asc' | 'price-desc'>('featured');
+
+  useEffect(() => {
+    // Fetch products from Sanity CMS
+    client
+      .fetch<Product[]>(
+        `*[_type == "product"] | order(_createdAt desc) {
+          _id,
+          title,
+          slug,
+          shopierId,
+          shopierUrl,
+          price,
+          currency,
+          category,
+          badge,
+          minOrder,
+          inStock,
+          stockQuantity,
+          imageUrl,
+          description,
+          specs,
+          customizable
+        }`
+      )
+      .then((data) => {
+        if (data && data.length > 0) {
+          // Merge with fallback products if needed
+          setProducts(data);
+        } else {
+          setProducts(fallbackProducts);
+        }
+      })
+      .catch((err) => {
+        console.warn('Sanity products query fallback:', err);
+        setProducts(fallbackProducts);
+      })
+      .finally(() => {
+        setLoading(false);
+      });
+  }, []);
+
+  const categories = [
+    { id: 'all', label: 'Tüm Koleksiyon' },
+    { id: 'kitchen', label: 'Mutfak & Şef' },
+    { id: 'hotel', label: 'Otel Tekstili' },
+    { id: 'spa', label: 'Spa & Bornoz' },
+    { id: 'corporate', label: 'Kurumsal Üniforma' },
+  ];
+
+  const filteredProducts = useMemo(() => {
+    return products
+      .filter((product) => {
+        const matchesCategory =
+          selectedCategory === 'all' || product.category === selectedCategory;
+        const matchesSearch =
+          searchQuery.trim() === '' ||
+          product.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+          product.description.toLowerCase().includes(searchQuery.toLowerCase());
+        return matchesCategory && matchesSearch;
+      })
+      .sort((a, b) => {
+        if (sortBy === 'price-asc') return a.price - b.price;
+        if (sortBy === 'price-desc') return b.price - a.price;
+        return 0;
+      });
+  }, [products, selectedCategory, searchQuery, sortBy]);
+
+  return (
+    <div className="min-h-screen bg-klever-primary text-klever-text-primary pb-24">
+      {/* Hero Banner */}
+      <section className="relative pt-28 pb-16 px-5 md:px-8 lg:px-20 border-b border-white/5 bg-gradient-to-b from-klever-void to-klever-primary">
+        <div className="container-max">
+          <div className="max-w-3xl">
+            <span className="text-xs uppercase tracking-widest text-klever-gold-primary font-mono block mb-3">
+              KLEVER TEXTILE MAĞAZA
+            </span>
+            <h1 className="text-3xl md:text-5xl font-serif text-white font-light mb-4 tracking-tight leading-tight">
+              Seçkin Hospitality & Kurumsal Tekstil Koleksiyonu
+            </h1>
+            <p className="text-sm md:text-base text-klever-text-secondary leading-relaxed font-sans">
+              Beş yıldızlı oteller, şefler ve lüks işletmeler için özel dokunmuş kumaşlar, kişiye özel nakışlı logo seçenekleri ve güvenli Shopier ödeme altyapısı.
+            </p>
+          </div>
+
+          {/* Quick Features */}
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-8 pt-8 border-t border-white/10 text-xs">
+            <div className="flex items-center gap-2">
+              <span className="text-klever-gold-primary">✦</span>
+              <span className="text-klever-text-secondary">Özel Logo & İsim Nakışı</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <span className="text-klever-gold-primary">✦</span>
+              <span className="text-klever-text-secondary">Shopier 3D Secure Ödeme</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <span className="text-klever-gold-primary">✦</span>
+              <span className="text-klever-text-secondary">1.500 ₺ Üzeri Ücretsiz Kargo</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <span className="text-klever-gold-primary">✦</span>
+              <span className="text-klever-text-secondary">Toptan & Kurumsal Çözümler</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Catalog Main Container */}
+      <main className="container-max px-5 md:px-8 lg:px-20 pt-10">
+        {/* Filters & Search Bar */}
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-8 border-b border-white/5">
+          {/* Category Tabs */}
+          <div className="flex items-center gap-2 overflow-x-auto pb-2 md:pb-0 scrollbar-none">
+            {categories.map((cat) => (
+              <button
+                key={cat.id}
+                onClick={() => setSelectedCategory(cat.id)}
+                className={`px-4 py-2 text-xs rounded-full font-medium whitespace-nowrap transition-all ${
+                  selectedCategory === cat.id
+                    ? 'bg-klever-gold-primary text-klever-void shadow-md'
+                    : 'bg-white/5 text-klever-text-secondary hover:text-white hover:bg-white/10'
+                }`}
+              >
+                {cat.label}
+              </button>
+            ))}
+          </div>
+
+          {/* Search & Sort Controls */}
+          <div className="flex items-center gap-3">
+            {/* Search */}
+            <div className="relative flex-1 md:w-56">
+              <MagnifyingGlassIcon className="w-4 h-4 text-klever-text-muted absolute left-3 top-1/2 -translate-y-1/2" />
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Ürün ara..."
+                className="w-full bg-white/5 border border-white/10 rounded-full pl-9 pr-4 py-1.5 text-xs text-white placeholder-klever-text-muted focus:outline-none focus:border-klever-gold-primary transition-colors"
+              />
+            </div>
+
+            {/* Sort Dropdown */}
+            <div className="relative">
+              <select
+                value={sortBy}
+                onChange={(e) => setSortBy(e.target.value as 'featured' | 'price-asc' | 'price-desc')}
+                className="bg-white/5 border border-white/10 rounded-full px-4 py-1.5 text-xs text-klever-text-secondary focus:outline-none focus:border-klever-gold-primary cursor-pointer transition-colors"
+              >
+                <option value="featured" className="bg-klever-surface text-white">Öne Çıkanlar</option>
+                <option value="price-asc" className="bg-klever-surface text-white">Fiyat: Düşükten Yükseğe</option>
+                <option value="price-desc" className="bg-klever-surface text-white">Fiyat: Yüksekten Düşüğe</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        {/* Products Grid */}
+        <div className="pt-8">
+          {loading ? (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {[...Array(4)].map((_, i) => (
+                <div key={i} className="aspect-[4/5] bg-white/5 animate-pulse rounded-sm" />
+              ))}
+            </div>
+          ) : filteredProducts.length === 0 ? (
+            <div className="py-20 text-center">
+              <FunnelIcon className="w-10 h-10 text-klever-text-muted mx-auto mb-3" />
+              <p className="text-lg font-serif text-white mb-1">Aramanızla eşleşen ürün bulunamadı</p>
+              <p className="text-xs text-klever-text-muted mb-4">Farklı bir arama terimi veya kategori deneyin.</p>
+              <button
+                onClick={() => {
+                  setSelectedCategory('all');
+                  setSearchQuery('');
+                }}
+                className="btn-secondary !py-2 !px-4 text-xs"
+              >
+                Filtreleri Sıfırla
+              </button>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 lg:gap-6">
+              {filteredProducts.map((product) => (
+                <ProductCard key={product._id} product={product} />
+              ))}
+            </div>
+          )}
+        </div>
+      </main>
+    </div>
+  );
+}
