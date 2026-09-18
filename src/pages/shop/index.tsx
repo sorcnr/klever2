@@ -32,6 +32,8 @@ export default function ShopIndex() {
           inStock,
           stockQuantity,
           imageUrl,
+          images,
+          image,
           description,
           specs,
           customizable

@@ -4,6 +4,7 @@ import { ShoppingBagIcon, SparklesIcon } from '@heroicons/react/24/outline';
 import { Product } from '../../types/shop';
 import { useCart } from '../../context/CartContext';
 import { useTranslation } from 'react-i18next';
+import { resolveProductImages } from '../../utils/productImages';
 
 interface ProductCardProps {
   product: Product;
@@ -12,21 +13,53 @@ interface ProductCardProps {
 export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
   const { addItem } = useCart();
   const { t } = useTranslation();
+  const images = resolveProductImages(product);
+  const primaryImage = images[0];
+  const secondaryImage = images[1];
 
   return (
     <div className="group flex flex-col bg-klever-surface/40 border border-white/5 hover:border-klever-gold-primary/40 transition-all duration-300 rounded-sm overflow-hidden">
-      {/* Image Area */}
+      {/* Image Area with Secondary Image Crossfade */}
       <Link
         to={`/shop/${product.slug.current}`}
         className="aspect-[4/5] overflow-hidden bg-klever-void relative block"
       >
         <img
-          src={product.imageUrl}
+          src={primaryImage}
           alt={product.title}
-          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+          className={`w-full h-full object-cover transition-all duration-700 group-hover:scale-105 ${
+            secondaryImage ? 'group-hover:opacity-0' : ''
+          }`}
           loading="lazy"
         />
-        <div className="absolute inset-0 bg-klever-primary/0 group-hover:bg-klever-primary/20 transition-colors duration-300" />
+
+        {secondaryImage && (
+          <img
+            src={secondaryImage}
+            alt={`${product.title} - Görsel 2`}
+            className="absolute inset-0 w-full h-full object-cover opacity-0 transition-all duration-700 group-hover:opacity-100 group-hover:scale-105"
+            loading="lazy"
+          />
+        )}
+
+        <div className="absolute inset-0 bg-klever-primary/0 group-hover:bg-klever-primary/10 transition-colors duration-300" />
+
+        {/* Multi-image subtle counter dots */}
+        {images.length > 1 && (
+          <div className="absolute bottom-2.5 right-2.5 flex items-center gap-1 z-10 bg-black/60 backdrop-blur-sm px-1.5 py-0.5 rounded-full border border-white/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+            {images.slice(0, 4).map((_, i) => (
+              <span
+                key={i}
+                className={`w-1 h-1 rounded-full ${
+                  i === 0 ? 'bg-klever-gold-primary' : 'bg-white/40'
+                }`}
+              />
+            ))}
+            {images.length > 4 && (
+              <span className="text-[8px] font-mono text-white/70">+{images.length - 4}</span>
+            )}
+          </div>
+        )}
 
         {/* Badges */}
         <div className="absolute top-3 left-3 flex flex-col gap-1.5 z-10">

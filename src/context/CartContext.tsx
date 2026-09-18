@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { CartItem, Product } from '../types/shop';
+import { resolvePrimaryProductImage } from '../utils/productImages';
 
 interface CartContextType {
   cart: CartItem[];
@@ -65,7 +66,7 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
           title: product.title,
           price: product.price,
           currency: product.currency || 'TRY',
-          imageUrl: product.imageUrl,
+          imageUrl: resolvePrimaryProductImage(product),
           quantity: addQty,
           minOrder: product.minOrder || 1,
           variant,

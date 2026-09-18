@@ -3,6 +3,9 @@ import mas1 from '../img/masonry/masonry1.webp';
 import mas2 from '../img/masonry/masonry2.webp';
 import mas3 from '../img/masonry/masonry3.webp';
 import mas4 from '../img/masonry/masonry4.webp';
+import work2 from '../img/work-2.jpg';
+import work3 from '../img/work-3.jpg';
+import working1 from '../img/working-1.jpg';
 
 export const fallbackProducts: Product[] = [
   {
@@ -19,6 +22,12 @@ export const fallbackProducts: Product[] = [
     inStock: true,
     stockQuantity: 100,
     imageUrl: 'https://cdn.shopier.app/pictures_large/cosmocraft_a68214f3974a6dfe11f0654422956109.png',
+    images: [
+      'https://cdn.shopier.app/pictures_large/cosmocraft_a68214f3974a6dfe11f0654422956109.png',
+      mas2,
+      work2,
+      working1,
+    ],
     description: `Custom Hospitality Apron – Minimum Order 10 Pieces.
 Designed for cafés, restaurants, hotels, bakeries and hospitality teams.
 This professional bib apron can be customized with your company, hotel or restaurant logo and is produced specifically for your team.
@@ -56,6 +65,7 @@ Product Details:
     inStock: true,
     stockQuantity: 50,
     imageUrl: mas1,
+    images: [mas1, mas3, work3, mas4],
     description: '5 yıldızlı otellerin tercihi %100 uzun elyaflı Mısır pamuğundan dokunmuş 300 iplik sıklığında nefes alabilir, ipeksi tuşeli nevresim seti. Endüstriyel yıkamaya yüksek mukavemetlidir.',
     specs: [
       '%100 Organik Taraklı Mısır Pamuğu',
@@ -80,6 +90,7 @@ Product Details:
     inStock: true,
     stockQuantity: 40,
     imageUrl: mas3,
+    images: [mas3, mas1, working1],
     description: 'İçi su emici bukle havlu, dışı şık balıksırtı waffle dokuma. Şal yaka lüks spa ve termal otel bornozu. Otel veya kişisel nakış logosu uygulanabilir.',
     specs: [
       '%100 Ege Pamuğu',
@@ -104,6 +115,7 @@ Product Details:
     inStock: true,
     stockQuantity: 60,
     imageUrl: mas2,
+    images: [mas2, work2, mas4],
     description: 'Mutfakta maksimum konfor ve zarafet için tasarlandı. Nefes alabilir keten-pamuk karışımı kumaş, gizli paslanmaz çıtçıtlar, sol kol termometre/kalem cebi.',
     specs: [
       '%55 Keten, %45 Pamuk Karışımı',
@@ -128,6 +140,7 @@ Product Details:
     inStock: true,
     stockQuantity: 80,
     imageUrl: mas4,
+    images: [mas4, work3, mas1],
     description: 'Butik otel ve lüks restoran ön büro & servis ekipleri için özel kalıplanmış klasik yelek. Tok duruşlu İtalyan gabardin kumaş ve saten sırt astarı.',
     specs: [
       'Yüksek Kalite Yün-Viskon Karışımı',

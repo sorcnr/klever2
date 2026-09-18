@@ -19,7 +19,9 @@ export interface Product {
   minOrder?: number;
   inStock?: boolean;
   stockQuantity?: number;
-  imageUrl: string;
+  imageUrl?: string;
+  images?: Array<unknown>;
+  image?: unknown;
   description: string;
   specs?: string[];
   customizable?: boolean;

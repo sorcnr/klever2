@@ -88,9 +88,24 @@ export const product = defineType({
       type: 'url',
     }),
     defineField({
+      name: 'images',
+      title: 'Uploaded Images',
+      description: 'Product photo gallery (the first image serves as the main cover)',
+      type: 'array' as const,
+      of: [
+        defineArrayMember({
+          type: 'image' as const,
+          options: {
+            hotspot: true,
+          },
+        }),
+      ],
+    }),
+    defineField({
       name: 'image',
-      title: 'Uploaded Image',
-      type: 'image',
+      title: 'Uploaded Image (Legacy)',
+      type: 'image' as const,
+      hidden: true,
       options: {
         hotspot: true,
       },
@@ -119,7 +134,7 @@ export const product = defineType({
       title: 'title',
       price: 'price',
       currency: 'currency',
-      media: 'image',
+      media: 'images.0',
     },
     prepare({title, price, currency, media}) {
       return {

@@ -5,6 +5,7 @@ import { fallbackProducts } from '../../data/shopProducts';
 import { Product } from '../../types/shop';
 import { useCart } from '../../context/CartContext';
 import { useTranslation, Trans } from 'react-i18next';
+import { ProductGallery } from '../../components/shop/ProductGallery';
 import {
   ShoppingBagIcon,
   SparklesIcon,
@@ -54,6 +55,8 @@ export default function ProductDetailPage() {
           inStock,
           stockQuantity,
           imageUrl,
+          images,
+          image,
           description,
           specs,
           customizable
@@ -128,20 +131,9 @@ export default function ProductDetailPage() {
 
       <div className="container-max px-5 md:px-8 lg:px-20 mt-4">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
-          {/* Left Column - Product Imagery */}
+          {/* Left Column - Product Imagery Gallery */}
           <div className="lg:col-span-6">
-            <div className="aspect-[4/5] bg-klever-void rounded-sm overflow-hidden border border-white/10 relative">
-              <img
-                src={product.imageUrl}
-                alt={product.title}
-                className="w-full h-full object-cover"
-              />
-              {product.badge && (
-                <span className="absolute top-4 left-4 bg-klever-gold-primary text-klever-void text-xs font-mono font-semibold px-3 py-1 rounded-sm uppercase tracking-wider">
-                  {product.badge}
-                </span>
-              )}
-            </div>
+            <ProductGallery product={product} />
           </div>
 
           {/* Right Column - Product Info & Actions */}
