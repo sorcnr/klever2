@@ -3,8 +3,10 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { XMarkIcon, TrashIcon, ShoppingBagIcon, ArrowRightIcon } from '@heroicons/react/24/outline';
 import { useCart } from '../../context/CartContext';
 import { Link } from 'react-router-dom';
+import { useTranslation, Trans } from 'react-i18next';
 
 export const CartDrawer: React.FC = () => {
+  const { t } = useTranslation();
   const {
     cart,
     isCartOpen,
@@ -49,13 +51,13 @@ export const CartDrawer: React.FC = () => {
                 <div className="flex items-center gap-3">
                   <ShoppingBagIcon className="w-5 h-5 text-klever-gold-primary" />
                   <h2 className="text-base font-serif tracking-wide">
-                    Alışveriş Sepeti ({totalItems})
+                    {t('shop.cart.title', { count: totalItems })}
                   </h2>
                 </div>
                 <button
                   onClick={() => setIsCartOpen(false)}
                   className="p-1.5 text-klever-text-muted hover:text-white rounded-full hover:bg-white/5 transition-colors"
-                  aria-label="Kapat"
+                  aria-label={t('shop.cart.close')}
                 >
                   <XMarkIcon className="w-5 h-5" />
                 </button>
@@ -66,11 +68,18 @@ export const CartDrawer: React.FC = () => {
                 <div className="flex justify-between text-xs mb-1.5 font-sans">
                   {remainingForFreeShipping > 0 ? (
                     <span className="text-klever-text-secondary">
-                      <strong className="text-klever-gold-primary">{remainingForFreeShipping.toLocaleString('tr-TR')} ₺</strong> daha ekleyin, <span className="text-white font-medium">Kargo Bedava</span> olsun!
+                      <Trans
+                        i18nKey="shop.cart.freeShippingNotice"
+                        values={{ amount: remainingForFreeShipping.toLocaleString('tr-TR') }}
+                        components={[
+                          <strong key="0" className="text-klever-gold-primary" />,
+                          <span key="1" className="text-white font-medium" />,
+                        ]}
+                      />
                     </span>
                   ) : (
                     <span className="text-emerald-400 font-medium flex items-center gap-1">
-                      ✓ Tebrikler, Ücretsiz Kargo Kazandınız!
+                      {t('shop.cart.freeShippingAchieved')}
                     </span>
                   )}
                 </div>
@@ -89,16 +98,16 @@ export const CartDrawer: React.FC = () => {
                     <div className="w-16 h-16 rounded-full bg-white/5 flex items-center justify-center mb-4 text-klever-text-muted">
                       <ShoppingBagIcon className="w-8 h-8" />
                     </div>
-                    <p className="text-lg font-serif text-white mb-2">Sepetiniz Boş</p>
+                    <p className="text-lg font-serif text-white mb-2">{t('shop.cart.emptyTitle')}</p>
                     <p className="text-xs text-klever-text-secondary max-w-xs mb-6">
-                      Klever Textile lüks otel, restoran ve spa tekstil koleksiyonlarını keşfedin.
+                      {t('shop.cart.emptyDesc')}
                     </p>
                     <Link
                       to="/shop"
                       onClick={() => setIsCartOpen(false)}
                       className="btn-primary !py-2.5 !px-6 text-xs"
                     >
-                      Koleksiyonu İncele
+                      {t('shop.cart.browseCollection')}
                     </Link>
                   </div>
                 ) : (
@@ -119,13 +128,13 @@ export const CartDrawer: React.FC = () => {
                           </h4>
                           {item.variant && (
                             <p className="text-[11px] text-klever-gold-primary mt-0.5">
-                              {item.variant.size && `Beden: ${item.variant.size}`}
-                              {item.variant.color && ` • Renk: ${item.variant.color}`}
+                              {item.variant.size && t('shop.cart.size', { size: item.variant.size })}
+                              {item.variant.color && ` • ${t('shop.cart.color', { color: item.variant.color })}`}
                             </p>
                           )}
                           {item.minOrder > 1 && (
                             <p className="text-[10px] text-amber-400/90 mt-0.5">
-                              Min. Sipariş: {item.minOrder} adet
+                              {t('shop.cart.minOrderBadge', { count: item.minOrder })}
                             </p>
                           )}
                         </div>
@@ -159,7 +168,8 @@ export const CartDrawer: React.FC = () => {
                             <button
                               onClick={() => removeItem(item.id)}
                               className="text-klever-text-muted hover:text-red-400 transition-colors p-1"
-                              title="Ürünü Sil"
+                              title={t('shop.cart.deleteItem')}
+                              aria-label={t('shop.cart.deleteItem')}
                             >
                               <TrashIcon className="w-3.5 h-3.5" />
                             </button>
@@ -176,23 +186,23 @@ export const CartDrawer: React.FC = () => {
                 <div className="p-5 border-t border-white/10 bg-klever-void space-y-3">
                   <div className="space-y-1.5 text-xs">
                     <div className="flex justify-between text-klever-text-secondary">
-                      <span>Ara Toplam</span>
+                      <span>{t('shop.cart.subtotal')}</span>
                       <span className="font-mono text-white">
                         {subtotal.toLocaleString('tr-TR')} ₺
                       </span>
                     </div>
                     <div className="flex justify-between text-klever-text-secondary">
-                      <span>Kargo</span>
+                      <span>{t('shop.cart.shipping')}</span>
                       <span className="font-mono text-white">
                         {shippingCost === 0 ? (
-                          <span className="text-emerald-400">Ücretsiz</span>
+                          <span className="text-emerald-400">{t('shop.cart.free')}</span>
                         ) : (
                           `${shippingCost.toLocaleString('tr-TR')} ₺`
                         )}
                       </span>
                     </div>
                     <div className="flex justify-between text-sm font-semibold text-white pt-2 border-t border-white/10">
-                      <span>Genel Toplam</span>
+                      <span>{t('shop.cart.total')}</span>
                       <span className="font-mono text-klever-gold-primary text-base">
                         {totalAmount.toLocaleString('tr-TR')} ₺
                       </span>
@@ -205,7 +215,7 @@ export const CartDrawer: React.FC = () => {
                       onClick={() => setIsCartOpen(false)}
                       className="btn-primary w-full flex items-center justify-center gap-2 !py-3 text-xs tracking-widest uppercase font-semibold"
                     >
-                      <span>Siparişi Tamamla</span>
+                      <span>{t('shop.cart.checkout')}</span>
                       <ArrowRightIcon className="w-4 h-4" />
                     </Link>
 
@@ -214,9 +224,9 @@ export const CartDrawer: React.FC = () => {
                         onClick={clearCart}
                         className="hover:text-red-400 transition-colors"
                       >
-                        Sepeti Temizle
+                        {t('shop.cart.clearCart')}
                       </button>
-                      <span>🔒 Shopier ile Güvenli 3D Ödeme</span>
+                      <span>{t('shop.cart.securePaymentNotice')}</span>
                     </div>
                   </div>
                 </div>

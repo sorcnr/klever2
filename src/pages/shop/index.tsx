@@ -4,8 +4,10 @@ import { client } from '../../lib/sanity';
 import { fallbackProducts } from '../../data/shopProducts';
 import { Product } from '../../types/shop';
 import { ProductCard } from '../../components/shop/ProductCard';
+import { useTranslation } from 'react-i18next';
 
 export default function ShopIndex() {
+  const { t } = useTranslation();
   const [products, setProducts] = useState<Product[]>(fallbackProducts);
   const [loading, setLoading] = useState(true);
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
@@ -53,11 +55,11 @@ export default function ShopIndex() {
   }, []);
 
   const categories = [
-    { id: 'all', label: 'Tüm Koleksiyon' },
-    { id: 'kitchen', label: 'Mutfak & Şef' },
-    { id: 'hotel', label: 'Otel Tekstili' },
-    { id: 'spa', label: 'Spa & Bornoz' },
-    { id: 'corporate', label: 'Kurumsal Üniforma' },
+    { id: 'all', label: t('shop.categories.all') },
+    { id: 'kitchen', label: t('shop.categories.kitchen') },
+    { id: 'hotel', label: t('shop.categories.hotel') },
+    { id: 'spa', label: t('shop.categories.spa') },
+    { id: 'corporate', label: t('shop.categories.corporate') },
   ];
 
   const filteredProducts = useMemo(() => {
@@ -85,13 +87,13 @@ export default function ShopIndex() {
         <div className="container-max">
           <div className="max-w-3xl">
             <span className="text-xs uppercase tracking-widest text-klever-gold-primary font-mono block mb-3">
-              KLEVER TEXTILE MAĞAZA
+              {t('shop.index.tagline')}
             </span>
             <h1 className="text-3xl md:text-5xl font-serif text-white font-light mb-4 tracking-tight leading-tight">
-              Seçkin Hospitality & Kurumsal Tekstil Koleksiyonu
+              {t('shop.index.heroTitle')}
             </h1>
             <p className="text-sm md:text-base text-klever-text-secondary leading-relaxed font-sans">
-              Beş yıldızlı oteller, şefler ve lüks işletmeler için özel dokunmuş kumaşlar, kişiye özel nakışlı logo seçenekleri ve güvenli Shopier ödeme altyapısı.
+              {t('shop.index.heroDesc')}
             </p>
           </div>
 
@@ -99,19 +101,19 @@ export default function ShopIndex() {
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-8 pt-8 border-t border-white/10 text-xs">
             <div className="flex items-center gap-2">
               <span className="text-klever-gold-primary">✦</span>
-              <span className="text-klever-text-secondary">Özel Logo & İsim Nakışı</span>
+              <span className="text-klever-text-secondary">{t('shop.index.feature1')}</span>
             </div>
             <div className="flex items-center gap-2">
               <span className="text-klever-gold-primary">✦</span>
-              <span className="text-klever-text-secondary">Shopier 3D Secure Ödeme</span>
+              <span className="text-klever-text-secondary">{t('shop.index.feature2')}</span>
             </div>
             <div className="flex items-center gap-2">
               <span className="text-klever-gold-primary">✦</span>
-              <span className="text-klever-text-secondary">1.500 ₺ Üzeri Ücretsiz Kargo</span>
+              <span className="text-klever-text-secondary">{t('shop.index.feature3')}</span>
             </div>
             <div className="flex items-center gap-2">
               <span className="text-klever-gold-primary">✦</span>
-              <span className="text-klever-text-secondary">Toptan & Kurumsal Çözümler</span>
+              <span className="text-klever-text-secondary">{t('shop.index.feature4')}</span>
             </div>
           </div>
         </div>
@@ -147,7 +149,7 @@ export default function ShopIndex() {
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Ürün ara..."
+                placeholder={t('shop.index.searchPlaceholder')}
                 className="w-full bg-white/5 border border-white/10 rounded-full pl-9 pr-4 py-1.5 text-xs text-white placeholder-klever-text-muted focus:outline-none focus:border-klever-gold-primary transition-colors"
               />
             </div>
@@ -159,9 +161,15 @@ export default function ShopIndex() {
                 onChange={(e) => setSortBy(e.target.value as 'featured' | 'price-asc' | 'price-desc')}
                 className="bg-white/5 border border-white/10 rounded-full px-4 py-1.5 text-xs text-klever-text-secondary focus:outline-none focus:border-klever-gold-primary cursor-pointer transition-colors"
               >
-                <option value="featured" className="bg-klever-surface text-white">Öne Çıkanlar</option>
-                <option value="price-asc" className="bg-klever-surface text-white">Fiyat: Düşükten Yükseğe</option>
-                <option value="price-desc" className="bg-klever-surface text-white">Fiyat: Yüksekten Düşüğe</option>
+                <option value="featured" className="bg-klever-surface text-white">
+                  {t('shop.sort.featured')}
+                </option>
+                <option value="price-asc" className="bg-klever-surface text-white">
+                  {t('shop.sort.priceAsc')}
+                </option>
+                <option value="price-desc" className="bg-klever-surface text-white">
+                  {t('shop.sort.priceDesc')}
+                </option>
               </select>
             </div>
           </div>
@@ -178,8 +186,8 @@ export default function ShopIndex() {
           ) : filteredProducts.length === 0 ? (
             <div className="py-20 text-center">
               <FunnelIcon className="w-10 h-10 text-klever-text-muted mx-auto mb-3" />
-              <p className="text-lg font-serif text-white mb-1">Aramanızla eşleşen ürün bulunamadı</p>
-              <p className="text-xs text-klever-text-muted mb-4">Farklı bir arama terimi veya kategori deneyin.</p>
+              <p className="text-lg font-serif text-white mb-1">{t('shop.index.noResultsTitle')}</p>
+              <p className="text-xs text-klever-text-muted mb-4">{t('shop.index.noResultsDesc')}</p>
               <button
                 onClick={() => {
                   setSelectedCategory('all');
@@ -187,7 +195,7 @@ export default function ShopIndex() {
                 }}
                 className="btn-secondary !py-2 !px-4 text-xs"
               >
-                Filtreleri Sıfırla
+                {t('shop.index.resetFilters')}
               </button>
             </div>
           ) : (

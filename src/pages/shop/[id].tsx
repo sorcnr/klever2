@@ -4,19 +4,21 @@ import { client } from '../../lib/sanity';
 import { fallbackProducts } from '../../data/shopProducts';
 import { Product } from '../../types/shop';
 import { useCart } from '../../context/CartContext';
+import { useTranslation, Trans } from 'react-i18next';
 import {
   ShoppingBagIcon,
   SparklesIcon,
   ShieldCheckIcon,
   TruckIcon,
   ArrowPathIcon,
-  CheckIcon
+  CheckIcon,
 } from '@heroicons/react/24/outline';
 
 export default function ProductDetailPage() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const { addItem } = useCart();
+  const { t } = useTranslation();
 
   const [product, setProduct] = useState<Product | null>(null);
   const [loading, setLoading] = useState(true);
@@ -83,10 +85,12 @@ export default function ProductDetailPage() {
   if (!product) {
     return (
       <div className="min-h-screen bg-klever-primary flex flex-col items-center justify-center p-5 text-center">
-        <h1 className="text-2xl font-serif text-white mb-2">Ürün Bulunamadı</h1>
-        <p className="text-sm text-klever-text-secondary mb-6">Aradığınız ürün mevcut değil veya kaldırılmış olabilir.</p>
+        <h1 className="text-2xl font-serif text-white mb-2">{t('shop.detail.notFoundTitle')}</h1>
+        <p className="text-sm text-klever-text-secondary mb-6">
+          {t('shop.detail.notFoundDesc')}
+        </p>
         <Link to="/shop" className="btn-primary !py-2.5 !px-6 text-xs">
-          Mağazaya Geri Dön
+          {t('shop.detail.backToShop')}
         </Link>
       </div>
     );
@@ -111,9 +115,13 @@ export default function ProductDetailPage() {
     <div className="min-h-screen bg-klever-primary text-klever-text-primary pt-24 pb-24">
       {/* Breadcrumb */}
       <div className="container-max px-5 md:px-8 lg:px-20 py-4 text-xs font-mono text-klever-text-muted flex items-center gap-2">
-        <Link to="/" className="hover:text-white transition-colors">Ana Sayfa</Link>
+        <Link to="/" className="hover:text-white transition-colors">
+          {t('shop.nav.home')}
+        </Link>
         <span>/</span>
-        <Link to="/shop" className="hover:text-white transition-colors">Mağaza</Link>
+        <Link to="/shop" className="hover:text-white transition-colors">
+          {t('Nav.shop')}
+        </Link>
         <span>/</span>
         <span className="text-klever-gold-primary truncate max-w-xs">{product.title}</span>
       </div>
@@ -140,10 +148,10 @@ export default function ProductDetailPage() {
           <div className="lg:col-span-6 flex flex-col">
             <div className="pb-6 border-b border-white/10">
               <span className="text-xs uppercase tracking-widest text-klever-gold-primary font-mono block mb-2">
-                {product.category === 'kitchen' && 'Mutfak & Şef'}
-                {product.category === 'hotel' && 'Otel Tekstili'}
-                {product.category === 'spa' && 'Spa & Bornoz'}
-                {product.category === 'corporate' && 'Kurumsal Üniforma'}
+                {product.category === 'kitchen' && t('shop.categories.kitchen')}
+                {product.category === 'hotel' && t('shop.categories.hotel')}
+                {product.category === 'spa' && t('shop.categories.spa')}
+                {product.category === 'corporate' && t('shop.categories.corporate')}
               </span>
 
               <h1 className="text-2xl md:text-3xl font-serif text-white font-light tracking-tight leading-snug mb-3">
@@ -155,7 +163,9 @@ export default function ProductDetailPage() {
                   {product.price.toLocaleString('tr-TR')} ₺
                 </span>
                 <span className="text-xs text-klever-text-muted font-mono">
-                  {minOrder > 1 ? `(${minOrder} adet paket fiyatı)` : 'Birim Fiyat (KDV Dahil)'}
+                  {minOrder > 1
+                    ? t('shop.detail.packPrice', { count: minOrder })
+                    : t('shop.detail.unitPrice')}
                 </span>
               </div>
             </div>
@@ -166,7 +176,8 @@ export default function ProductDetailPage() {
                 <div className="p-3 bg-[#22211C] border border-klever-gold-primary/20 rounded text-xs text-amber-200/90 flex items-center gap-2">
                   <SparklesIcon className="w-4 h-4 text-klever-gold-primary flex-shrink-0" />
                   <span>
-                    <strong>Logo Nakışı / Baskı İmkanı:</strong> Firmanızın logosunu sipariş aşamasında yükleyebilir veya sipariş sonrasında iletebilirsiniz.
+                    <strong>{t('shop.detail.customizationTitle')}</strong>{' '}
+                    {t('shop.detail.customizationDesc')}
                   </span>
                 </div>
               )}
@@ -174,7 +185,13 @@ export default function ProductDetailPage() {
               {minOrder > 1 && (
                 <div className="p-3 bg-white/5 border border-white/10 rounded text-xs text-klever-text-secondary flex items-center gap-2">
                   <ShieldCheckIcon className="w-4 h-4 text-klever-gold-primary flex-shrink-0" />
-                  <span>Bu ürün için minimum sipariş miktarı <strong>{minOrder} adettir</strong>.</span>
+                  <span>
+                    <Trans
+                      i18nKey="shop.detail.minOrderNotice"
+                      values={{ count: minOrder }}
+                      components={[<strong key="0" />]}
+                    />
+                  </span>
                 </div>
               )}
             </div>
@@ -182,7 +199,7 @@ export default function ProductDetailPage() {
             {/* Variant Selector */}
             <div className="py-4 border-t border-white/10">
               <label className="text-xs uppercase tracking-wider text-klever-text-muted font-mono block mb-2">
-                Beden / Boyut Seçimi
+                {t('shop.detail.sizeSelect')}
               </label>
               <div className="flex flex-wrap gap-2">
                 {sizes.map((s) => (
@@ -195,7 +212,7 @@ export default function ProductDetailPage() {
                         : 'bg-white/5 text-klever-text-secondary border-white/10 hover:border-white/30'
                     }`}
                   >
-                    {s}
+                    {s === 'Standart' ? t('shop.detail.standardSize') : s}
                   </button>
                 ))}
               </div>
@@ -204,7 +221,7 @@ export default function ProductDetailPage() {
             {/* Quantity Stepper */}
             <div className="py-4 border-t border-white/10">
               <label className="text-xs uppercase tracking-wider text-klever-text-muted font-mono block mb-2">
-                Sipariş Miktarı (Adet)
+                {t('shop.detail.quantity')}
               </label>
               <div className="flex items-center gap-4">
                 <div className="flex items-center border border-white/20 rounded bg-white/5 overflow-hidden">
@@ -227,7 +244,10 @@ export default function ProductDetailPage() {
                 </div>
 
                 <div className="text-xs text-klever-text-muted font-mono">
-                  Toplam: <strong className="text-white">{(product.price * (quantity / (minOrder > 1 ? minOrder : 1))).toLocaleString('tr-TR')} ₺</strong>
+                  {t('shop.detail.total')}{' '}
+                  <strong className="text-white">
+                    {(product.price * (quantity / (minOrder > 1 ? minOrder : 1))).toLocaleString('tr-TR')} ₺
+                  </strong>
                 </div>
               </div>
             </div>
@@ -241,12 +261,12 @@ export default function ProductDetailPage() {
                 {added ? (
                   <>
                     <CheckIcon className="w-4 h-4 text-emerald-400" />
-                    <span>Sepete Eklendi!</span>
+                    <span>{t('shop.detail.addedToCart')}</span>
                   </>
                 ) : (
                   <>
                     <ShoppingBagIcon className="w-4 h-4" />
-                    <span>Sepete Ekle</span>
+                    <span>{t('shop.product.addToCart')}</span>
                   </>
                 )}
               </button>
@@ -255,7 +275,7 @@ export default function ProductDetailPage() {
                 onClick={handleBuyNow}
                 className="flex-1 btn-secondary !py-3.5 flex items-center justify-center gap-2 text-xs tracking-widest uppercase font-semibold"
               >
-                <span>Hemen Satın Al</span>
+                <span>{t('shop.detail.buyNow')}</span>
               </button>
             </div>
 
@@ -263,22 +283,24 @@ export default function ProductDetailPage() {
             <div className="grid grid-cols-3 gap-3 mt-8 pt-6 border-t border-white/5 text-[11px] text-klever-text-muted">
               <div className="flex flex-col items-center text-center p-3 rounded bg-white/[0.02]">
                 <TruckIcon className="w-5 h-5 text-klever-gold-primary mb-1.5" />
-                <span>Hızlı Kargo & DDP</span>
+                <span>{t('shop.detail.trustShipping')}</span>
               </div>
               <div className="flex flex-col items-center text-center p-3 rounded bg-white/[0.02]">
                 <ShieldCheckIcon className="w-5 h-5 text-klever-gold-primary mb-1.5" />
-                <span>Shopier 3D Secure</span>
+                <span>{t('shop.detail.trustSecure')}</span>
               </div>
               <div className="flex flex-col items-center text-center p-3 rounded bg-white/[0.02]">
                 <ArrowPathIcon className="w-5 h-5 text-klever-gold-primary mb-1.5" />
-                <span>Kusursuz İşçilik</span>
+                <span>{t('shop.detail.trustQuality')}</span>
               </div>
             </div>
 
             {/* Specs & Description Section */}
             <div className="mt-8 pt-8 border-t border-white/10 space-y-6">
               <div>
-                <h3 className="text-sm font-serif text-white mb-2">Ürün Açıklaması</h3>
+                <h3 className="text-sm font-serif text-white mb-2">
+                  {t('shop.detail.descriptionTitle')}
+                </h3>
                 <p className="text-xs text-klever-text-secondary leading-relaxed whitespace-pre-line">
                   {product.description}
                 </p>
@@ -286,7 +308,9 @@ export default function ProductDetailPage() {
 
               {product.specs && product.specs.length > 0 && (
                 <div>
-                  <h3 className="text-sm font-serif text-white mb-2">Teknik Özellikler</h3>
+                  <h3 className="text-sm font-serif text-white mb-2">
+                    {t('shop.detail.specsTitle')}
+                  </h3>
                   <ul className="space-y-1.5 text-xs text-klever-text-secondary">
                     {product.specs.map((spec, i) => (
                       <li key={i} className="flex items-center gap-2">

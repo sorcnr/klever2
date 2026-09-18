@@ -2,15 +2,17 @@ import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useCart } from '../../context/CartContext';
 import { BuyerDetails } from '../../types/shop';
+import { useTranslation, Trans } from 'react-i18next';
 import {
   ShieldCheckIcon,
   LockClosedIcon,
   ShoppingBagIcon,
-  ArrowRightIcon
+  ArrowRightIcon,
 } from '@heroicons/react/24/outline';
 
 export default function CheckoutPage() {
   const navigate = useNavigate();
+  const { t } = useTranslation();
   const { cart, subtotal, shippingCost, totalAmount, clearCart } = useCart();
 
   const [buyer, setBuyer] = useState<BuyerDetails>({
@@ -35,12 +37,12 @@ export default function CheckoutPage() {
         <div className="w-16 h-16 rounded-full bg-white/5 flex items-center justify-center mb-4 text-klever-text-muted">
           <ShoppingBagIcon className="w-8 h-8" />
         </div>
-        <h1 className="text-2xl font-serif text-white mb-2">Sepetinizde Ürün Yok</h1>
+        <h1 className="text-2xl font-serif text-white mb-2">{t('shop.checkout.emptyTitle')}</h1>
         <p className="text-sm text-klever-text-secondary max-w-sm mb-6">
-          Ödeme sayfasına geçmeden önce lütfen mağazamızdan sepetinize ürün ekleyin.
+          {t('shop.checkout.emptyDesc')}
         </p>
         <Link to="/shop" className="btn-primary !py-2.5 !px-6 text-xs tracking-widest uppercase">
-          Koleksiyonu İncele
+          {t('shop.cart.browseCollection')}
         </Link>
       </div>
     );
@@ -98,7 +100,7 @@ export default function CheckoutPage() {
       if (shopierItem?.shopierUrl) {
         window.location.href = shopierItem.shopierUrl;
       } else {
-        setError('Ödeme sayfasına yönlendirilirken bir hata oluştu. Lütfen tekrar deneyin.');
+        setError(t('shop.checkout.errorMessage'));
       }
     } finally {
       setLoading(false);
@@ -112,13 +114,13 @@ export default function CheckoutPage() {
           {/* Header */}
           <div className="pb-8 border-b border-white/10 mb-8">
             <span className="text-xs uppercase tracking-widest text-klever-gold-primary font-mono block mb-1">
-              GÜVENLİ ÖDEME
+              {t('shop.checkout.tagline')}
             </span>
             <h1 className="text-2xl md:text-3xl font-serif text-white font-light">
-              Sipariş & Teslimat Bilgileri
+              {t('shop.checkout.title')}
             </h1>
             <p className="text-xs text-klever-text-secondary mt-1">
-              Siparişinizi tamamlamak için lütfen teslimat bilgilerinizi doldurunuz. Ödeme işlemi Shopier güvencesiyle 3D Secure altyapısında gerçekleşecektir.
+              {t('shop.checkout.description')}
             </p>
           </div>
 
@@ -135,31 +137,35 @@ export default function CheckoutPage() {
               <div className="bg-klever-surface/40 border border-white/10 p-5 rounded-sm space-y-4">
                 <h3 className="text-sm font-serif text-white flex items-center gap-2">
                   <span className="w-5 h-5 rounded-full bg-klever-gold-primary text-klever-void text-[11px] font-mono flex items-center justify-center font-bold">1</span>
-                  Kişisel & İletişim Bilgileri
+                  {t('shop.checkout.step1Title')}
                 </h3>
 
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="text-[11px] text-klever-text-muted font-mono block mb-1">Ad *</label>
+                    <label className="text-[11px] text-klever-text-muted font-mono block mb-1">
+                      {t('shop.checkout.firstName')}
+                    </label>
                     <input
                       type="text"
                       name="firstName"
                       required
                       value={buyer.firstName}
                       onChange={handleInputChange}
-                      placeholder="Adınız"
+                      placeholder={t('shop.checkout.firstNamePlaceholder')}
                       className="w-full bg-white/5 border border-white/10 rounded px-3 py-2 text-xs text-white placeholder-klever-text-muted focus:outline-none focus:border-klever-gold-primary"
                     />
                   </div>
                   <div>
-                    <label className="text-[11px] text-klever-text-muted font-mono block mb-1">Soyad *</label>
+                    <label className="text-[11px] text-klever-text-muted font-mono block mb-1">
+                      {t('shop.checkout.lastName')}
+                    </label>
                     <input
                       type="text"
                       name="lastName"
                       required
                       value={buyer.lastName}
                       onChange={handleInputChange}
-                      placeholder="Soyadınız"
+                      placeholder={t('shop.checkout.lastNamePlaceholder')}
                       className="w-full bg-white/5 border border-white/10 rounded px-3 py-2 text-xs text-white placeholder-klever-text-muted focus:outline-none focus:border-klever-gold-primary"
                     />
                   </div>
@@ -167,39 +173,45 @@ export default function CheckoutPage() {
 
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="text-[11px] text-klever-text-muted font-mono block mb-1">E-posta Adresi *</label>
+                    <label className="text-[11px] text-klever-text-muted font-mono block mb-1">
+                      {t('shop.checkout.email')}
+                    </label>
                     <input
                       type="email"
                       name="email"
                       required
                       value={buyer.email}
                       onChange={handleInputChange}
-                      placeholder="adiniz@firma.com"
+                      placeholder={t('shop.checkout.emailPlaceholder')}
                       className="w-full bg-white/5 border border-white/10 rounded px-3 py-2 text-xs text-white placeholder-klever-text-muted focus:outline-none focus:border-klever-gold-primary"
                     />
                   </div>
                   <div>
-                    <label className="text-[11px] text-klever-text-muted font-mono block mb-1">Telefon Numarası *</label>
+                    <label className="text-[11px] text-klever-text-muted font-mono block mb-1">
+                      {t('shop.checkout.phone')}
+                    </label>
                     <input
                       type="tel"
                       name="phone"
                       required
                       value={buyer.phone}
                       onChange={handleInputChange}
-                      placeholder="05XXXXXXXXX"
+                      placeholder={t('shop.checkout.phonePlaceholder')}
                       className="w-full bg-white/5 border border-white/10 rounded px-3 py-2 text-xs text-white placeholder-klever-text-muted focus:outline-none focus:border-klever-gold-primary"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="text-[11px] text-klever-text-muted font-mono block mb-1">Firma / Kurum Adı (Opsiyonel)</label>
+                  <label className="text-[11px] text-klever-text-muted font-mono block mb-1">
+                    {t('shop.checkout.companyName')}
+                  </label>
                   <input
                     type="text"
                     name="companyName"
                     value={buyer.companyName}
                     onChange={handleInputChange}
-                    placeholder="Örn: Grand Hotel / Butik Restoran"
+                    placeholder={t('shop.checkout.companyPlaceholder')}
                     className="w-full bg-white/5 border border-white/10 rounded px-3 py-2 text-xs text-white placeholder-klever-text-muted focus:outline-none focus:border-klever-gold-primary"
                   />
                 </div>
@@ -209,59 +221,65 @@ export default function CheckoutPage() {
               <div className="bg-klever-surface/40 border border-white/10 p-5 rounded-sm space-y-4">
                 <h3 className="text-sm font-serif text-white flex items-center gap-2">
                   <span className="w-5 h-5 rounded-full bg-klever-gold-primary text-klever-void text-[11px] font-mono flex items-center justify-center font-bold">2</span>
-                  Teslimat Adresi
+                  {t('shop.checkout.step2Title')}
                 </h3>
 
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="text-[11px] text-klever-text-muted font-mono block mb-1">İl *</label>
+                    <label className="text-[11px] text-klever-text-muted font-mono block mb-1">
+                      {t('shop.checkout.city')}
+                    </label>
                     <input
                       type="text"
                       name="city"
                       required
                       value={buyer.city}
                       onChange={handleInputChange}
-                      placeholder="Örn: İzmir, İstanbul..."
+                      placeholder={t('shop.checkout.cityPlaceholder')}
                       className="w-full bg-white/5 border border-white/10 rounded px-3 py-2 text-xs text-white placeholder-klever-text-muted focus:outline-none focus:border-klever-gold-primary"
                     />
                   </div>
                   <div>
-                    <label className="text-[11px] text-klever-text-muted font-mono block mb-1">İlçe *</label>
+                    <label className="text-[11px] text-klever-text-muted font-mono block mb-1">
+                      {t('shop.checkout.district')}
+                    </label>
                     <input
                       type="text"
                       name="district"
                       required
                       value={buyer.district}
                       onChange={handleInputChange}
-                      placeholder="Örn: Konak, Çeşme..."
+                      placeholder={t('shop.checkout.districtPlaceholder')}
                       className="w-full bg-white/5 border border-white/10 rounded px-3 py-2 text-xs text-white placeholder-klever-text-muted focus:outline-none focus:border-klever-gold-primary"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="text-[11px] text-klever-text-muted font-mono block mb-1">Açık Adres *</label>
+                  <label className="text-[11px] text-klever-text-muted font-mono block mb-1">
+                    {t('shop.checkout.address')}
+                  </label>
                   <textarea
                     name="address"
                     required
                     rows={3}
                     value={buyer.address}
                     onChange={handleInputChange}
-                    placeholder="Mahalle, cadde, sokak, bina ve daire no..."
+                    placeholder={t('shop.checkout.addressPlaceholder')}
                     className="w-full bg-white/5 border border-white/10 rounded px-3 py-2 text-xs text-white placeholder-klever-text-muted focus:outline-none focus:border-klever-gold-primary"
                   />
                 </div>
 
                 <div>
                   <label className="text-[11px] text-klever-text-muted font-mono block mb-1">
-                    Sipariş Notu / Logo & Nakış Detayı
+                    {t('shop.checkout.orderNote')}
                   </label>
                   <textarea
                     name="orderNote"
                     rows={2}
                     value={buyer.orderNote}
                     onChange={handleInputChange}
-                    placeholder="Varsa logo rengi, nakış konumu veya özel teslimat talimatınız..."
+                    placeholder={t('shop.checkout.orderNotePlaceholder')}
                     className="w-full bg-white/5 border border-white/10 rounded px-3 py-2 text-xs text-white placeholder-klever-text-muted focus:outline-none focus:border-klever-gold-primary"
                   />
                 </div>
@@ -272,7 +290,7 @@ export default function CheckoutPage() {
             <div className="lg:col-span-5 space-y-5">
               <div className="bg-klever-surface/60 border border-white/10 p-5 rounded-sm sticky top-24">
                 <h3 className="text-sm font-serif text-white pb-3 border-b border-white/10 mb-4">
-                  Sipariş Özeti ({cart.length} Ürün)
+                  {t('shop.checkout.summaryTitle', { count: cart.length })}
                 </h3>
 
                 {/* Items preview */}
@@ -287,7 +305,8 @@ export default function CheckoutPage() {
                       <div className="flex-1 min-w-0">
                         <p className="font-serif text-white truncate">{item.title}</p>
                         <p className="text-[11px] text-klever-text-muted">
-                          {item.quantity} adet {item.variant?.size && `• ${item.variant.size}`}
+                          {t('shop.checkout.itemQuantity', { count: item.quantity })}{' '}
+                          {item.variant?.size && `• ${item.variant.size}`}
                         </p>
                         <p className="font-mono text-white text-xs font-semibold mt-0.5">
                           {(item.price * item.quantity).toLocaleString('tr-TR')} ₺
@@ -300,21 +319,21 @@ export default function CheckoutPage() {
                 {/* Costs */}
                 <div className="py-4 space-y-2 text-xs border-b border-white/10">
                   <div className="flex justify-between text-klever-text-secondary">
-                    <span>Ara Toplam</span>
+                    <span>{t('shop.cart.subtotal')}</span>
                     <span className="font-mono text-white">{subtotal.toLocaleString('tr-TR')} ₺</span>
                   </div>
                   <div className="flex justify-between text-klever-text-secondary">
-                    <span>Kargo</span>
+                    <span>{t('shop.cart.shipping')}</span>
                     <span className="font-mono text-white">
                       {shippingCost === 0 ? (
-                        <span className="text-emerald-400">Ücretsiz</span>
+                        <span className="text-emerald-400">{t('shop.cart.free')}</span>
                       ) : (
                         `${shippingCost.toLocaleString('tr-TR')} ₺`
                       )}
                     </span>
                   </div>
                   <div className="flex justify-between text-sm font-semibold text-white pt-2 border-t border-white/5">
-                    <span>Ödenecek Tutar</span>
+                    <span>{t('shop.checkout.totalToPay')}</span>
                     <span className="font-mono text-klever-gold-primary text-lg">
                       {totalAmount.toLocaleString('tr-TR')} ₺
                     </span>
@@ -326,7 +345,10 @@ export default function CheckoutPage() {
                   <div className="flex items-start gap-2.5 p-3 rounded bg-white/[0.03] border border-white/5 text-[11px] text-klever-text-secondary">
                     <LockClosedIcon className="w-4 h-4 text-klever-gold-primary flex-shrink-0 mt-0.5" />
                     <span>
-                      "Shopier ile Güvenli Öde" butonuna tıkladığınızda resmi <strong>Shopier 3D Secure</strong> ödeme sayfasına yönlendirileceksiniz.
+                      <Trans
+                        i18nKey="shop.checkout.shopierNotice"
+                        components={[<strong key="0" />]}
+                      />
                     </span>
                   </div>
 
@@ -339,7 +361,7 @@ export default function CheckoutPage() {
                       <div className="w-4 h-4 border-2 border-klever-void border-t-transparent rounded-full animate-spin" />
                     ) : (
                       <>
-                        <span>Shopier ile Güvenli Öde</span>
+                        <span>{t('shop.checkout.payButton')}</span>
                         <ArrowRightIcon className="w-4 h-4" />
                       </>
                     )}
@@ -348,7 +370,7 @@ export default function CheckoutPage() {
 
                 <div className="pt-2 text-center text-[10px] text-klever-text-muted flex items-center justify-center gap-2">
                   <ShieldCheckIcon className="w-3.5 h-3.5 text-emerald-400" />
-                  <span>256-bit SSL Güvenli Alışveriş • PCI-DSS Seviye 1</span>
+                  <span>{t('shop.checkout.sslBadge')}</span>
                 </div>
               </div>
             </div>

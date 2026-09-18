@@ -1,11 +1,13 @@
 import { useEffect } from 'react';
 import { useSearchParams, Link } from 'react-router-dom';
 import { useCart } from '../../context/CartContext';
+import { useTranslation, Trans } from 'react-i18next';
 import { CheckCircleIcon, ArrowRightIcon, EnvelopeIcon } from '@heroicons/react/24/outline';
 
 export default function OrderSuccessPage() {
   const [searchParams] = useSearchParams();
   const { clearCart } = useCart();
+  const { t } = useTranslation();
   const orderId = searchParams.get('orderId') || `KLV-${Math.floor(100000 + Math.random() * 900000)}`;
 
   useEffect(() => {
@@ -21,21 +23,23 @@ export default function OrderSuccessPage() {
         </div>
 
         <span className="text-xs uppercase tracking-widest text-klever-gold-primary font-mono block mb-2">
-          SİPARİŞİNİZ ALINDI
+          {t('shop.success.tagline')}
         </span>
 
         <h1 className="text-3xl md:text-4xl font-serif text-white font-light mb-4">
-          Teşekkür Ederiz, Siparişiniz Başarıyla Oluşturuldu!
+          {t('shop.success.title')}
         </h1>
 
         <p className="text-sm text-klever-text-secondary leading-relaxed mb-6">
-          Ödemeniz Shopier güvencesiyle başarıyla onaylandı. Siparişinizin her aşamasında size e-posta ve SMS ile bilgilendirme sağlanacaktır.
+          {t('shop.success.description')}
         </p>
 
         {/* Order Details Card */}
         <div className="bg-klever-surface/60 border border-white/10 rounded-sm p-6 text-left space-y-4 mb-8">
           <div className="flex justify-between items-center pb-4 border-b border-white/10">
-            <span className="text-xs text-klever-text-muted font-mono">Sipariş Referans No</span>
+            <span className="text-xs text-klever-text-muted font-mono">
+              {t('shop.success.refNo')}
+            </span>
             <span className="text-sm font-mono font-bold text-klever-gold-primary tracking-wider">
               {orderId}
             </span>
@@ -44,15 +48,33 @@ export default function OrderSuccessPage() {
           <div className="space-y-2 text-xs text-klever-text-secondary">
             <div className="flex items-start gap-2">
               <span className="text-klever-gold-primary">✦</span>
-              <span><strong>Logo Onayı:</strong> Nakışlı ürünler için logo yerleşimi ekibimiz tarafından hazırlanıp üretim öncesi onayınıza sunulacaktır.</span>
+              <span>
+                <strong>{t('shop.success.logoApprovalTitle')}</strong>{' '}
+                {t('shop.success.logoApprovalDesc')}
+              </span>
             </div>
             <div className="flex items-start gap-2">
               <span className="text-klever-gold-primary">✦</span>
-              <span><strong>Üretim Süresi:</strong> Kişiye / kuruma özel üretim yaklaşık 7 iş günü sürmektedir.</span>
+              <span>
+                <strong>{t('shop.success.productionTimeTitle')}</strong>{' '}
+                {t('shop.success.productionTimeDesc')}
+              </span>
             </div>
             <div className="flex items-start gap-2">
               <span className="text-klever-gold-primary">✦</span>
-              <span><strong>Destek:</strong> Her türlü soru için sipariş numaranız ile birlikte <a href="mailto:sorcnr@gmail.com" className="text-klever-gold-primary underline">sorcnr@gmail.com</a> adresinden bize ulaşabilirsiniz.</span>
+              <span>
+                <Trans
+                  i18nKey="shop.success.supportDesc"
+                  components={[
+                    <strong key="0" />,
+                    <a
+                      key="1"
+                      href="mailto:sorcnr@gmail.com"
+                      className="text-klever-gold-primary underline"
+                    />,
+                  ]}
+                />
+              </span>
             </div>
           </div>
         </div>
@@ -63,7 +85,7 @@ export default function OrderSuccessPage() {
             to="/shop"
             className="btn-primary !py-3 !px-8 text-xs tracking-widest uppercase font-semibold flex items-center gap-2"
           >
-            <span>Alışverişe Devam Et</span>
+            <span>{t('shop.success.continueShopping')}</span>
             <ArrowRightIcon className="w-4 h-4" />
           </Link>
 
@@ -72,7 +94,7 @@ export default function OrderSuccessPage() {
             className="btn-secondary !py-3 !px-6 text-xs tracking-widest uppercase font-semibold flex items-center gap-2"
           >
             <EnvelopeIcon className="w-4 h-4" />
-            <span>Müşteri Hizmetleri</span>
+            <span>{t('shop.success.customerService')}</span>
           </a>
         </div>
       </div>

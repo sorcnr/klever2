@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ShoppingBagIcon, SparklesIcon } from '@heroicons/react/24/outline';
 import { Product } from '../../types/shop';
 import { useCart } from '../../context/CartContext';
+import { useTranslation } from 'react-i18next';
 
 interface ProductCardProps {
   product: Product;
@@ -10,6 +11,7 @@ interface ProductCardProps {
 
 export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
   const { addItem } = useCart();
+  const { t } = useTranslation();
 
   return (
     <div className="group flex flex-col bg-klever-surface/40 border border-white/5 hover:border-klever-gold-primary/40 transition-all duration-300 rounded-sm overflow-hidden">
@@ -35,7 +37,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
           )}
           {product.customizable && (
             <span className="text-[9px] uppercase tracking-wider font-sans bg-black/70 backdrop-blur-md text-amber-200 px-2 py-0.5 rounded-sm border border-amber-500/20 flex items-center gap-1">
-              <SparklesIcon className="w-2.5 h-2.5" /> Logo Nakışlı
+              <SparklesIcon className="w-2.5 h-2.5" /> {t('shop.product.customLogoBadge')}
             </span>
           )}
         </div>
@@ -45,10 +47,10 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
       <div className="p-4 flex-1 flex flex-col justify-between bg-klever-surface/20">
         <div>
           <span className="text-[10px] uppercase tracking-widest text-klever-gold-primary font-mono block mb-1">
-            {product.category === 'kitchen' && 'Mutfak & Şef'}
-            {product.category === 'hotel' && 'Otel Tekstili'}
-            {product.category === 'spa' && 'Spa & Wellness'}
-            {product.category === 'corporate' && 'Kurumsal Üniforma'}
+            {product.category === 'kitchen' && t('shop.categories.kitchen')}
+            {product.category === 'hotel' && t('shop.categories.hotel')}
+            {product.category === 'spa' && t('shop.categories.spa')}
+            {product.category === 'corporate' && t('shop.categories.corporate')}
           </span>
 
           <Link to={`/shop/${product.slug.current}`}>
@@ -59,7 +61,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
 
           {product.minOrder && product.minOrder > 1 && (
             <p className="text-[11px] text-klever-text-muted mt-1">
-              Minimum sipariş: {product.minOrder} adet
+              {t('shop.product.minOrder', { count: product.minOrder })}
             </p>
           )}
         </div>
@@ -67,7 +69,9 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
         {/* Price and CTA */}
         <div className="mt-4 pt-3 border-t border-white/5 flex items-center justify-between gap-2">
           <div>
-            <span className="text-xs text-klever-text-muted block text-[10px] uppercase font-mono">Fiyat</span>
+            <span className="text-xs text-klever-text-muted block text-[10px] uppercase font-mono">
+              {t('shop.product.price')}
+            </span>
             <span className="text-base font-semibold font-mono text-white">
               {product.price.toLocaleString('tr-TR')} ₺
             </span>
@@ -76,10 +80,10 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
           <button
             onClick={() => addItem(product, product.minOrder || 1)}
             className="p-2.5 rounded bg-white/5 hover:bg-klever-gold-primary hover:text-klever-void text-klever-text-primary border border-white/10 hover:border-klever-gold-primary transition-all duration-200 flex items-center justify-center gap-1 text-xs font-medium"
-            title="Sepete Ekle"
+            title={t('shop.product.addToCart')}
           >
             <ShoppingBagIcon className="w-4 h-4" />
-            <span className="hidden sm:inline text-[11px]">Sepete Ekle</span>
+            <span className="hidden sm:inline text-[11px]">{t('shop.product.addToCart')}</span>
           </button>
         </div>
       </div>

@@ -1,7 +1,10 @@
 import { Link } from 'react-router-dom';
 import { XCircleIcon, ArrowLeftIcon, ShoppingBagIcon } from '@heroicons/react/24/outline';
+import { useTranslation } from 'react-i18next';
 
 export default function OrderCancelPage() {
+  const { t } = useTranslation();
+
   return (
     <div className="min-h-screen bg-klever-primary text-klever-text-primary pt-32 pb-24 px-5 md:px-8">
       <div className="container-max max-w-xl mx-auto text-center">
@@ -10,15 +13,15 @@ export default function OrderCancelPage() {
         </div>
 
         <span className="text-xs uppercase tracking-widest text-amber-400 font-mono block mb-2">
-          ÖDEME TAMAMLANAMADI
+          {t('shop.cancel.tagline')}
         </span>
 
         <h1 className="text-2xl md:text-3xl font-serif text-white font-light mb-4">
-          Ödeme İşlemi İptal Edildi
+          {t('shop.cancel.title')}
         </h1>
 
         <p className="text-sm text-klever-text-secondary leading-relaxed mb-8">
-          Shopier ödeme adımı tamamlanmadı veya iptal edildi. Sepetinizdeki ürünler korunmuştur, dilediğiniz zaman siparişinizi tekrar deneyebilirsiniz.
+          {t('shop.cancel.description')}
         </p>
 
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
@@ -27,7 +30,7 @@ export default function OrderCancelPage() {
             className="btn-primary !py-3 !px-8 text-xs tracking-widest uppercase font-semibold flex items-center gap-2"
           >
             <ShoppingBagIcon className="w-4 h-4" />
-            <span>Ödemeyi Tekrar Dene</span>
+            <span>{t('shop.cancel.retryPayment')}</span>
           </Link>
 
           <Link
@@ -35,7 +38,7 @@ export default function OrderCancelPage() {
             className="btn-secondary !py-3 !px-6 text-xs tracking-widest uppercase font-semibold flex items-center gap-2"
           >
             <ArrowLeftIcon className="w-4 h-4" />
-            <span>Mağazaya Dön</span>
+            <span>{t('shop.cancel.backToShop')}</span>
           </Link>
         </div>
       </div>
