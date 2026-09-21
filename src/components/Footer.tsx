@@ -41,10 +41,10 @@ function Footer() {
                         <div className="flex flex-col gap-4">
                             <span className="text-[10px] uppercase tracking-widest text-klever-text-disabled">Navigate</span>
                             <ul className="space-y-2 text-[11px] text-klever-text-muted">
-                                <li><a href="#info" className="hover:text-klever-text-primary transition-colors">{t("Nav.info")}</a></li>
-                                <li><a href="#products" className="hover:text-klever-text-primary transition-colors">{t("Nav.products")}</a></li>
-                                <li><a href="#ref" className="hover:text-klever-text-primary transition-colors">{t("Nav.ref")}</a></li>
-                                <li><a href="#contact" className="hover:text-klever-text-primary transition-colors">{t("Nav.contact")}</a></li>
+                                <li><Link to="/#info" className="hover:text-klever-text-primary transition-colors">{t("Nav.info")}</Link></li>
+                                <li><Link to="/#products" className="hover:text-klever-text-primary transition-colors">{t("Nav.products")}</Link></li>
+                                <li><Link to="/#ref" className="hover:text-klever-text-primary transition-colors">{t("Nav.ref")}</Link></li>
+                                <li><Link to="/#contact" className="hover:text-klever-text-primary transition-colors">{t("Nav.contact")}</Link></li>
                                 <li><Link to="/blog" className="hover:text-klever-text-primary transition-colors">Blog</Link></li>
                             </ul>
                         </div>
@@ -63,7 +63,14 @@ function Footer() {
                                     </a>
                                 </li>
                                 <li>
-                                    <a href="#" className="hover:text-klever-text-primary transition-colors">LinkedIn</a>
+                                    <a 
+                                        href="https://www.linkedin.com" 
+                                        target="_blank" 
+                                        rel="noopener noreferrer" 
+                                        className="hover:text-klever-text-primary transition-colors"
+                                    >
+                                        LinkedIn
+                                    </a>
                                 </li>
                             </ul>
                         </div>
@@ -76,8 +83,8 @@ function Footer() {
                         &copy; {currentYear} KLEVER TEXTILE. ALL RIGHTS RESERVED.
                     </p>
                     <div className="flex items-center gap-8">
-                        <a href="#" className="text-[10px] text-klever-text-disabled hover:text-klever-text-muted transition-colors uppercase tracking-widest">Privacy Policy</a>
-                        <a href="#" className="text-[10px] text-klever-text-disabled hover:text-klever-text-muted transition-colors uppercase tracking-widest">Terms of Service</a>
+                        <span className="text-[10px] text-klever-text-disabled uppercase tracking-widest">Privacy Policy</span>
+                        <span className="text-[10px] text-klever-text-disabled uppercase tracking-widest">Terms of Service</span>
                     </div>
                 </div>
             </div>

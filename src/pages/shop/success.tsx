@@ -71,7 +71,9 @@ export default function OrderSuccessPage() {
                       key="1"
                       href="mailto:sorcnr@gmail.com"
                       className="text-klever-gold-primary underline"
-                    />,
+                    >
+                      sorcnr@gmail.com
+                    </a>,
                   ]}
                 />
               </span>

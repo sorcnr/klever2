@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { XMarkIcon, TrashIcon, ShoppingBagIcon, ArrowRightIcon } from '@heroicons/react/24/outline';
 import { useCart } from '../../context/CartContext';
@@ -24,10 +24,28 @@ export const CartDrawer: React.FC = () => {
   const progressPercent = Math.min(100, (subtotal / freeShippingThreshold) * 100);
   const remainingForFreeShipping = Math.max(0, freeShippingThreshold - subtotal);
 
+  useEffect(() => {
+    if (!isCartOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setIsCartOpen(false);
+    };
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isCartOpen, setIsCartOpen]);
+
   return (
     <AnimatePresence>
       {isCartOpen && (
-        <div className="fixed inset-0 z-[200] overflow-hidden">
+        <div
+          className="fixed inset-0 z-[200] overflow-hidden"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="cart-drawer-heading"
+        >
           {/* Backdrop */}
           <motion.div
             initial={{ opacity: 0 }}
@@ -50,7 +68,7 @@ export const CartDrawer: React.FC = () => {
               <div className="p-5 border-b border-white/10 flex items-center justify-between bg-klever-void">
                 <div className="flex items-center gap-3">
                   <ShoppingBagIcon className="w-5 h-5 text-klever-gold-primary" />
-                  <h2 className="text-base font-serif tracking-wide">
+                  <h2 id="cart-drawer-heading" className="text-base font-serif tracking-wide">
                     {t('shop.cart.title', { count: totalItems })}
                   </h2>
                 </div>
@@ -143,6 +161,8 @@ export const CartDrawer: React.FC = () => {
                           {/* Quantity Counter */}
                           <div className="flex items-center border border-white/10 rounded overflow-hidden">
                             <button
+                              type="button"
+                              aria-label={t('shop.cart.decreaseQuantity', 'Miktarı Azalt')}
                               onClick={() => updateQuantity(item.id, item.quantity - 1)}
                               disabled={item.quantity <= (item.minOrder || 1)}
                               className="px-2 py-0.5 text-xs text-klever-text-secondary hover:text-white disabled:opacity-30 disabled:cursor-not-allowed hover:bg-white/5"
@@ -153,6 +173,8 @@ export const CartDrawer: React.FC = () => {
                               {item.quantity}
                             </span>
                             <button
+                              type="button"
+                              aria-label={t('shop.cart.increaseQuantity', 'Miktarı Artır')}
                               onClick={() => updateQuantity(item.id, item.quantity + 1)}
                               className="px-2 py-0.5 text-xs text-klever-text-secondary hover:text-white hover:bg-white/5"
                             >

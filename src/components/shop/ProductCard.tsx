@@ -36,7 +36,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
         {secondaryImage && (
           <img
             src={secondaryImage}
-            alt={`${product.title} - Görsel 2`}
+            alt={`${product.title} - 2`}
             className="absolute inset-0 w-full h-full object-cover opacity-0 transition-all duration-700 group-hover:opacity-100 group-hover:scale-105"
             loading="lazy"
           />
@@ -112,6 +112,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
 
           <button
             onClick={() => addItem(product, product.minOrder || 1)}
+            aria-label={t('shop.product.addToCart')}
             className="p-2.5 rounded bg-white/5 hover:bg-klever-gold-primary hover:text-klever-void text-klever-text-primary border border-white/10 hover:border-klever-gold-primary transition-all duration-200 flex items-center justify-center gap-1 text-xs font-medium"
             title={t('shop.product.addToCart')}
           >

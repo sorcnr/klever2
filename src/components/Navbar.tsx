@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { Bars3Icon, XMarkIcon, ShoppingBagIcon } from "@heroicons/react/24/outline";
 import { useCart } from '../context/CartContext';
 
@@ -18,6 +18,7 @@ function NavbarComponent() {
     const [scrolled, setScrolled] = useState(false);
     const { t, i18n } = useTranslation();
     const { totalItems, setIsCartOpen } = useCart();
+    const navigate = useNavigate();
 
     const handleScroll = useCallback(() => {
         setScrolled(window.scrollY > 20);
@@ -33,8 +34,8 @@ function NavbarComponent() {
         const section = document.getElementById(sectionId);
         if (section) {
             section.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        } else if (window.location.pathname !== '/') {
-            window.location.href = `/#${sectionId}`;
+        } else {
+            navigate(`/#${sectionId}`);
         }
     };
 
@@ -61,12 +62,12 @@ function NavbarComponent() {
         >
             <div className="container-max px-5 md:px-8 lg:px-20 flex items-center justify-between">
                 {/* Logo */}
-                <a 
-                    href="/" 
+                <Link 
+                    to="/" 
                     className="text-klever-text-primary text-2xl font-light tracking-logo uppercase transition-opacity hover:opacity-80"
                 >
                     KLEVER
-                </a>
+                </Link>
 
                 {/* Desktop Navigation */}
                 <div className="hidden lg:flex items-center gap-12">
@@ -98,6 +99,9 @@ function NavbarComponent() {
                         {LANGUAGES.map((lang) => (
                           <button
                             key={lang.code}
+                            type="button"
+                            aria-label={`Language: ${lang.label}`}
+                            aria-pressed={i18n.resolvedLanguage === lang.code}
                             onClick={() => i18n.changeLanguage(lang.code)}
                             className={`text-[10px] tracking-widest transition-colors ${
                               i18n.resolvedLanguage === lang.code 
@@ -188,6 +192,9 @@ function NavbarComponent() {
                         {LANGUAGES.map((lang) => (
                           <button
                             key={lang.code}
+                            type="button"
+                            aria-label={`Language: ${lang.label}`}
+                            aria-pressed={i18n.resolvedLanguage === lang.code}
                             onClick={() => {
                                 i18n.changeLanguage(lang.code);
                                 setIsMenuOpen(false);

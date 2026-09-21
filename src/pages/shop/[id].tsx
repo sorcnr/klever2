@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { client } from '../../lib/sanity';
 import { fallbackProducts } from '../../data/shopProducts';
@@ -26,8 +26,16 @@ export default function ProductDetailPage() {
   const [quantity, setQuantity] = useState<number>(1);
   const [selectedSize, setSelectedSize] = useState<string>('Standart');
   const [added, setAdded] = useState(false);
+  const addedTimerRef = useRef<NodeJS.Timeout | null>(null);
 
   useEffect(() => {
+    return () => {
+      if (addedTimerRef.current) clearTimeout(addedTimerRef.current);
+    };
+  }, []);
+
+  useEffect(() => {
+    let isMounted = true;
     // Check fallback products first for instant response
     const foundLocal = fallbackProducts.find(
       (p) => p.slug.current === id || p._id === id || p.shopierId === id
@@ -64,17 +72,23 @@ export default function ProductDetailPage() {
         { id }
       )
       .then((data) => {
+        if (!isMounted) return;
         if (data) {
           setProduct(data);
           setQuantity(data.minOrder || 1);
         }
       })
       .catch((err) => {
+        if (!isMounted) return;
         console.warn('Product fetch error:', err);
       })
       .finally(() => {
-        setLoading(false);
+        if (isMounted) setLoading(false);
       });
+
+    return () => {
+      isMounted = false;
+    };
   }, [id]);
 
   if (loading && !product) {
@@ -104,7 +118,8 @@ export default function ProductDetailPage() {
   const handleAddToCart = () => {
     addItem(product, quantity, { size: selectedSize });
     setAdded(true);
-    setTimeout(() => setAdded(false), 2000);
+    if (addedTimerRef.current) clearTimeout(addedTimerRef.current);
+    addedTimerRef.current = setTimeout(() => setAdded(false), 2000);
   };
 
   const handleBuyNow = () => {
@@ -190,13 +205,19 @@ export default function ProductDetailPage() {
 
             {/* Variant Selector */}
             <div className="py-4 border-t border-white/10">
-              <label className="text-xs uppercase tracking-wider text-klever-text-muted font-mono block mb-2">
+              <span id="size-selector-label" className="text-xs uppercase tracking-wider text-klever-text-muted font-mono block mb-2">
                 {t('shop.detail.sizeSelect')}
-              </label>
-              <div className="flex flex-wrap gap-2">
+              </span>
+              <div
+                role="radiogroup"
+                aria-labelledby="size-selector-label"
+                className="flex flex-wrap gap-2"
+              >
                 {sizes.map((s) => (
                   <button
                     key={s}
+                    role="radio"
+                    aria-checked={selectedSize === s}
                     onClick={() => setSelectedSize(s)}
                     className={`px-4 py-2 text-xs font-mono rounded border transition-all ${
                       selectedSize === s
@@ -212,12 +233,14 @@ export default function ProductDetailPage() {
 
             {/* Quantity Stepper */}
             <div className="py-4 border-t border-white/10">
-              <label className="text-xs uppercase tracking-wider text-klever-text-muted font-mono block mb-2">
+              <span id="quantity-stepper-label" className="text-xs uppercase tracking-wider text-klever-text-muted font-mono block mb-2">
                 {t('shop.detail.quantity')}
-              </label>
+              </span>
               <div className="flex items-center gap-4">
                 <div className="flex items-center border border-white/20 rounded bg-white/5 overflow-hidden">
                   <button
+                    type="button"
+                    aria-label={t('shop.detail.decreaseQuantity', 'Miktarı Azalt')}
                     onClick={() => setQuantity((q) => Math.max(minOrder, q - (minOrder > 1 ? minOrder : 1)))}
                     disabled={quantity <= minOrder}
                     className="px-4 py-2 text-sm text-klever-text-secondary hover:text-white disabled:opacity-30 disabled:cursor-not-allowed hover:bg-white/10"
@@ -228,6 +251,8 @@ export default function ProductDetailPage() {
                     {quantity}
                   </span>
                   <button
+                    type="button"
+                    aria-label={t('shop.detail.increaseQuantity', 'Miktarı Artır')}
                     onClick={() => setQuantity((q) => q + (minOrder > 1 ? minOrder : 1))}
                     className="px-4 py-2 text-sm text-klever-text-secondary hover:text-white hover:bg-white/10"
                   >

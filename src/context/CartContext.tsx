@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useState, useEffect, useCallback, useMemo } from 'react';
 import { CartItem, Product } from '../types/shop';
 import { resolvePrimaryProductImage } from '../utils/productImages';
 
@@ -42,50 +42,53 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   }, [cart]);
 
-  const addItem = (product: Product, quantity = 1, variant?: { size?: string; color?: string }) => {
-    const minOrder = product.minOrder || 1;
-    const addQty = Math.max(quantity, minOrder);
+  const addItem = useCallback(
+    (product: Product, quantity = 1, variant?: { size?: string; color?: string }) => {
+      const minOrder = product.minOrder || 1;
+      const addQty = Math.max(quantity, minOrder);
 
-    const variantKey = variant ? `${variant.size || ''}-${variant.color || ''}` : 'standard';
-    const compositeId = `${product._id}-${variantKey}`;
+      const variantKey = variant ? `${variant.size || ''}-${variant.color || ''}` : 'standard';
+      const compositeId = `${product._id}-${variantKey}`;
 
-    setCart((prev) => {
-      const existing = prev.find((item) => item.id === compositeId);
-      if (existing) {
-        return prev.map((item) =>
-          item.id === compositeId
-            ? { ...item, quantity: item.quantity + addQty }
-            : item
-        );
-      }
-      return [
-        ...prev,
-        {
-          id: compositeId,
-          productId: product._id,
-          title: product.title,
-          price: product.price,
-          currency: product.currency || 'TRY',
-          imageUrl: resolvePrimaryProductImage(product),
-          quantity: addQty,
-          minOrder: product.minOrder || 1,
-          variant,
-          shopierUrl: product.shopierUrl,
-          shopierId: product.shopierId,
-        },
-      ];
-    });
+      setCart((prev) => {
+        const existing = prev.find((item) => item.id === compositeId);
+        if (existing) {
+          return prev.map((item) =>
+            item.id === compositeId
+              ? { ...item, quantity: item.quantity + addQty }
+              : item
+          );
+        }
+        return [
+          ...prev,
+          {
+            id: compositeId,
+            productId: product._id,
+            title: product.title,
+            price: product.price,
+            currency: product.currency || 'TRY',
+            imageUrl: resolvePrimaryProductImage(product),
+            quantity: addQty,
+            minOrder: product.minOrder || 1,
+            variant,
+            shopierUrl: product.shopierUrl,
+            shopierId: product.shopierId,
+          },
+        ];
+      });
 
-    setIsCartOpen(true);
-  };
+      setIsCartOpen(true);
+    },
+    []
+  );
 
-  const removeItem = (cartItemId: string) => {
+  const removeItem = useCallback((cartItemId: string) => {
     setCart((prev) => prev.filter((item) => item.id !== cartItemId));
-  };
+  }, []);
 
-  const updateQuantity = (cartItemId: string, newQty: number) => {
+  const updateQuantity = useCallback((cartItemId: string, newQty: number) => {
     if (newQty <= 0) {
-      removeItem(cartItemId);
+      setCart((prev) => prev.filter((item) => item.id !== cartItemId));
       return;
     }
     setCart((prev) =>
@@ -97,36 +100,52 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
         return item;
       })
     );
-  };
+  }, []);
 
-  const clearCart = () => {
+  const clearCart = useCallback(() => {
     setCart([]);
-  };
+  }, []);
 
-  const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
-  const subtotal = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
-  const shippingCost = subtotal === 0 || subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : STANDARD_SHIPPING_FEE;
-  const totalAmount = subtotal + shippingCost;
-
-  return (
-    <CartContext.Provider
-      value={{
-        cart,
-        addItem,
-        removeItem,
-        updateQuantity,
-        clearCart,
-        isCartOpen,
-        setIsCartOpen,
-        totalItems,
-        subtotal,
-        shippingCost,
-        totalAmount,
-      }}
-    >
-      {children}
-    </CartContext.Provider>
+  const totalItems = useMemo(() => cart.reduce((sum, item) => sum + item.quantity, 0), [cart]);
+  const subtotal = useMemo(
+    () => cart.reduce((sum, item) => sum + item.price * item.quantity, 0),
+    [cart]
   );
+  const shippingCost = useMemo(
+    () => (subtotal === 0 || subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : STANDARD_SHIPPING_FEE),
+    [subtotal]
+  );
+  const totalAmount = useMemo(() => subtotal + shippingCost, [subtotal, shippingCost]);
+
+  const value = useMemo(
+    () => ({
+      cart,
+      addItem,
+      removeItem,
+      updateQuantity,
+      clearCart,
+      isCartOpen,
+      setIsCartOpen,
+      totalItems,
+      subtotal,
+      shippingCost,
+      totalAmount,
+    }),
+    [
+      cart,
+      addItem,
+      removeItem,
+      updateQuantity,
+      clearCart,
+      isCartOpen,
+      totalItems,
+      subtotal,
+      shippingCost,
+      totalAmount,
+    ]
+  );
+
+  return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
 };
 
 // eslint-disable-next-line react-refresh/only-export-components

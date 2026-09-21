@@ -28,6 +28,7 @@ export default function BlogIndex() {
   useSeo({ type: 'blog-list' });
 
   useEffect(() => {
+    let isMounted = true;
     client
       .fetch<Post[]>(
         `*[_type == "post"] | order(publishedAt desc) {
@@ -43,9 +44,19 @@ export default function BlogIndex() {
         }`
       )
       .then((data) => {
-        setPosts(data);
+        if (!isMounted) return;
+        setPosts(data || []);
+        setLoading(false);
+      })
+      .catch((err) => {
+        if (!isMounted) return;
+        console.warn('Blog posts fetch error:', err);
         setLoading(false);
       });
+
+    return () => {
+      isMounted = false;
+    };
   }, []);
 
   const allLabel = isTr ? 'Tümü' : 'All';
@@ -395,6 +406,7 @@ export default function BlogIndex() {
           <div className="flex flex-col sm:flex-row justify-center items-center gap-4 max-w-md mx-auto">
             <input
               type="email"
+              aria-label={isTr ? 'E-posta Adresiniz' : 'Your Email Address'}
               placeholder={isTr ? 'E-posta Adresiniz' : 'Your Email Address'}
               className="w-full px-5 py-3.5 bg-klever-void/90 text-klever-text-primary border border-transparent focus:border-klever-text-primary focus:outline-none text-xs placeholder-klever-text-muted"
             />

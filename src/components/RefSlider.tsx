@@ -71,7 +71,8 @@ function RefSlider() {
                         >
                             <img
                                 src={logo}
-                                alt="Reference"
+                                alt=""
+                                role="presentation"
                                 className="max-h-14 sm:max-h-10 lg:max-h-12 w-auto object-contain grayscale opacity-50 sm:opacity-40 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-500 contrast-125"
                             />
                         </div>

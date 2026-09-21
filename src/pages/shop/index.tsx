@@ -15,6 +15,7 @@ export default function ShopIndex() {
   const [sortBy, setSortBy] = useState<'featured' | 'price-asc' | 'price-desc'>('featured');
 
   useEffect(() => {
+    let isMounted = true;
     // Fetch products from Sanity CMS
     client
       .fetch<Product[]>(
@@ -40,6 +41,7 @@ export default function ShopIndex() {
         }`
       )
       .then((data) => {
+        if (!isMounted) return;
         if (data && data.length > 0) {
           // Merge with fallback products if needed
           setProducts(data);
@@ -48,12 +50,17 @@ export default function ShopIndex() {
         }
       })
       .catch((err) => {
+        if (!isMounted) return;
         console.warn('Sanity products query fallback:', err);
         setProducts(fallbackProducts);
       })
       .finally(() => {
-        setLoading(false);
+        if (isMounted) setLoading(false);
       });
+
+    return () => {
+      isMounted = false;
+    };
   }, []);
 
   const categories = [
@@ -151,6 +158,7 @@ export default function ShopIndex() {
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
+                aria-label={t('shop.index.searchPlaceholder')}
                 placeholder={t('shop.index.searchPlaceholder')}
                 className="w-full bg-white/5 border border-white/10 rounded-full pl-9 pr-4 py-1.5 text-xs text-white placeholder-klever-text-muted focus:outline-none focus:border-klever-gold-primary transition-colors"
               />
@@ -160,6 +168,7 @@ export default function ShopIndex() {
             <div className="relative">
               <select
                 value={sortBy}
+                aria-label={t('shop.sort.featured')}
                 onChange={(e) => setSortBy(e.target.value as 'featured' | 'price-asc' | 'price-desc')}
                 className="bg-white/5 border border-white/10 rounded-full px-4 py-1.5 text-xs text-klever-text-secondary focus:outline-none focus:border-klever-gold-primary cursor-pointer transition-colors"
               >

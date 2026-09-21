@@ -142,10 +142,11 @@ export default function CheckoutPage() {
 
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="text-[11px] text-klever-text-muted font-mono block mb-1">
+                    <label htmlFor="checkout-firstName" className="text-[11px] text-klever-text-muted font-mono block mb-1">
                       {t('shop.checkout.firstName')}
                     </label>
                     <input
+                      id="checkout-firstName"
                       type="text"
                       name="firstName"
                       required
@@ -156,10 +157,11 @@ export default function CheckoutPage() {
                     />
                   </div>
                   <div>
-                    <label className="text-[11px] text-klever-text-muted font-mono block mb-1">
+                    <label htmlFor="checkout-lastName" className="text-[11px] text-klever-text-muted font-mono block mb-1">
                       {t('shop.checkout.lastName')}
                     </label>
                     <input
+                      id="checkout-lastName"
                       type="text"
                       name="lastName"
                       required
@@ -173,10 +175,11 @@ export default function CheckoutPage() {
 
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="text-[11px] text-klever-text-muted font-mono block mb-1">
+                    <label htmlFor="checkout-email" className="text-[11px] text-klever-text-muted font-mono block mb-1">
                       {t('shop.checkout.email')}
                     </label>
                     <input
+                      id="checkout-email"
                       type="email"
                       name="email"
                       required
@@ -187,10 +190,11 @@ export default function CheckoutPage() {
                     />
                   </div>
                   <div>
-                    <label className="text-[11px] text-klever-text-muted font-mono block mb-1">
+                    <label htmlFor="checkout-phone" className="text-[11px] text-klever-text-muted font-mono block mb-1">
                       {t('shop.checkout.phone')}
                     </label>
                     <input
+                      id="checkout-phone"
                       type="tel"
                       name="phone"
                       required
@@ -203,10 +207,11 @@ export default function CheckoutPage() {
                 </div>
 
                 <div>
-                  <label className="text-[11px] text-klever-text-muted font-mono block mb-1">
+                  <label htmlFor="checkout-companyName" className="text-[11px] text-klever-text-muted font-mono block mb-1">
                     {t('shop.checkout.companyName')}
                   </label>
                   <input
+                    id="checkout-companyName"
                     type="text"
                     name="companyName"
                     value={buyer.companyName}
@@ -226,10 +231,11 @@ export default function CheckoutPage() {
 
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="text-[11px] text-klever-text-muted font-mono block mb-1">
+                    <label htmlFor="checkout-city" className="text-[11px] text-klever-text-muted font-mono block mb-1">
                       {t('shop.checkout.city')}
                     </label>
                     <input
+                      id="checkout-city"
                       type="text"
                       name="city"
                       required
@@ -240,10 +246,11 @@ export default function CheckoutPage() {
                     />
                   </div>
                   <div>
-                    <label className="text-[11px] text-klever-text-muted font-mono block mb-1">
+                    <label htmlFor="checkout-district" className="text-[11px] text-klever-text-muted font-mono block mb-1">
                       {t('shop.checkout.district')}
                     </label>
                     <input
+                      id="checkout-district"
                       type="text"
                       name="district"
                       required
@@ -256,10 +263,11 @@ export default function CheckoutPage() {
                 </div>
 
                 <div>
-                  <label className="text-[11px] text-klever-text-muted font-mono block mb-1">
+                  <label htmlFor="checkout-address" className="text-[11px] text-klever-text-muted font-mono block mb-1">
                     {t('shop.checkout.address')}
                   </label>
                   <textarea
+                    id="checkout-address"
                     name="address"
                     required
                     rows={3}
@@ -271,10 +279,11 @@ export default function CheckoutPage() {
                 </div>
 
                 <div>
-                  <label className="text-[11px] text-klever-text-muted font-mono block mb-1">
+                  <label htmlFor="checkout-orderNote" className="text-[11px] text-klever-text-muted font-mono block mb-1">
                     {t('shop.checkout.orderNote')}
                   </label>
                   <textarea
+                    id="checkout-orderNote"
                     name="orderNote"
                     rows={2}
                     value={buyer.orderNote}

@@ -80,7 +80,9 @@ export function useSeo(props: SeoProps) {
   const serialized = JSON.stringify(props);
 
   useEffect(() => {
-    if (props.type === 'blog-list') {
+    const activeProps = JSON.parse(serialized) as SeoProps;
+
+    if (activeProps.type === 'blog-list') {
       const title = formatTitle('Blog');
       const description =
         'Klever Textile Journal: insights into luxury hospitality uniforms, bespoke tailoring trends, and high-performance textile innovations.';
@@ -130,7 +132,7 @@ export function useSeo(props: SeoProps) {
       };
     }
 
-    if (props.type === 'blog-post') {
+    if (activeProps.type === 'blog-post') {
       const {
         title,
         description = '',
@@ -141,7 +143,7 @@ export function useSeo(props: SeoProps) {
         mainImage,
         authorName,
         categories = [],
-      } = props;
+      } = activeProps;
 
       const pageTitle = formatTitle(title);
       const url = `${SITE_URL}/blog/${slug}`;

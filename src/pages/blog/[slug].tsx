@@ -84,16 +84,23 @@ const portableTextComponents: PortableTextComponents = {
     strong: ({ children }) => (
       <strong className="font-medium text-klever-text-primary">{children}</strong>
     ),
-    link: ({ value, children }) => (
-      <a
-        href={value?.href}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="text-klever-gold-primary underline underline-offset-4 hover:text-klever-gold-light transition-colors font-medium"
-      >
-        {children}
-      </a>
-    ),
+    link: ({ value, children }) => {
+      const href = value?.href || '';
+      const isSafe = /^(https?:\/\/|\/|mailto:|tel:)/i.test(href);
+      if (!isSafe) {
+        return <span className="text-klever-gold-primary font-medium">{children}</span>;
+      }
+      return (
+        <a
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-klever-gold-primary underline underline-offset-4 hover:text-klever-gold-light transition-colors font-medium"
+        >
+          {children}
+        </a>
+      );
+    },
   },
   list: {
     bullet: ({ children }) => (
@@ -145,7 +152,9 @@ export default function BlogPost() {
 
   useEffect(() => {
     if (!slug) return;
+    let isMounted = true;
     setLoading(true);
+
     client
       .fetch<Post>(
         `*[_type == "post" && slug.current == $slug][0]{
@@ -164,6 +173,7 @@ export default function BlogPost() {
         { slug }
       )
       .then((data) => {
+        if (!isMounted) return;
         setPost(data);
         setLoading(false);
 
@@ -184,7 +194,12 @@ export default function BlogPost() {
               }`,
               { slug, categories: currentCategories }
             )
-            .then((res) => setRelatedPosts(res));
+            .then((res) => {
+              if (isMounted) setRelatedPosts(res);
+            })
+            .catch((err) => {
+              console.warn('Related posts fetch error:', err);
+            });
         } else {
           // Fallback to latest 3
           client
@@ -201,9 +216,23 @@ export default function BlogPost() {
               }`,
               { slug }
             )
-            .then((res) => setRelatedPosts(res));
+            .then((res) => {
+              if (isMounted) setRelatedPosts(res);
+            })
+            .catch((err) => {
+              console.warn('Latest posts fallback fetch error:', err);
+            });
         }
+      })
+      .catch((err) => {
+        if (!isMounted) return;
+        console.warn('Post fetch error:', err);
+        setLoading(false);
       });
+
+    return () => {
+      isMounted = false;
+    };
   }, [slug]);
 
   // Extract Table of Contents from h2 headers in body

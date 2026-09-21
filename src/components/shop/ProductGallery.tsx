@@ -60,6 +60,18 @@ export const ProductGallery: React.FC<ProductGalleryProps> = ({ product, classNa
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isLightboxOpen, handlePrev, handleNext]);
 
+  // Lock body scroll when lightbox is open
+  useEffect(() => {
+    if (isLightboxOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [isLightboxOpen]);
+
   // Handle subtle lens zoom positioning
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -74,11 +86,20 @@ export const ProductGallery: React.FC<ProductGalleryProps> = ({ product, classNa
     <div className={`flex flex-col select-none ${className}`}>
       {/* Main Viewport Container */}
       <div
+        role="button"
+        tabIndex={0}
+        aria-label={t('shop.gallery.openFullscreen', 'Tam ekran büyüt')}
         className="group relative aspect-[4/5] w-full bg-klever-void rounded-sm overflow-hidden border border-white/10 cursor-zoom-in"
         onMouseEnter={() => setIsZoomed(true)}
         onMouseLeave={() => setIsZoomed(false)}
         onMouseMove={handleMouseMove}
         onClick={() => setIsLightboxOpen(true)}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            setIsLightboxOpen(true);
+          }
+        }}
       >
         {/* Animated Image View */}
         <AnimatePresence mode="wait">
@@ -123,8 +144,8 @@ export const ProductGallery: React.FC<ProductGalleryProps> = ({ product, classNa
             setIsLightboxOpen(true);
           }}
           className="absolute top-4 right-4 p-2 rounded-full bg-black/60 hover:bg-klever-gold-primary hover:text-klever-void text-white/80 backdrop-blur-md border border-white/10 opacity-0 group-hover:opacity-100 transition-all duration-300 z-10 shadow-md"
-          title="Tam Ekran Görüntüle"
-          aria-label="Tam Ekran Görüntüle"
+          title={t('shop.gallery.fullscreen', 'Tam Ekran Görüntüle')}
+          aria-label={t('shop.gallery.fullscreen', 'Tam Ekran Görüntüle')}
         >
           <ArrowsPointingOutIcon className="w-4 h-4" />
         </button>
@@ -135,7 +156,7 @@ export const ProductGallery: React.FC<ProductGalleryProps> = ({ product, classNa
             <button
               onClick={handlePrev}
               className="absolute left-3 top-1/2 -translate-y-1/2 p-2 rounded-full bg-black/50 hover:bg-klever-gold-primary hover:text-klever-void text-white backdrop-blur-md border border-white/10 opacity-0 group-hover:opacity-100 transition-all duration-200 z-10 shadow-lg"
-              aria-label="Önceki Görsel"
+              aria-label={t('shop.gallery.prev', 'Önceki Görsel')}
             >
               <ChevronLeftIcon className="w-5 h-5" />
             </button>
@@ -143,7 +164,7 @@ export const ProductGallery: React.FC<ProductGalleryProps> = ({ product, classNa
             <button
               onClick={handleNext}
               className="absolute right-3 top-1/2 -translate-y-1/2 p-2 rounded-full bg-black/50 hover:bg-klever-gold-primary hover:text-klever-void text-white backdrop-blur-md border border-white/10 opacity-0 group-hover:opacity-100 transition-all duration-200 z-10 shadow-lg"
-              aria-label="Sonraki Görsel"
+              aria-label={t('shop.gallery.next', 'Sonraki Görsel')}
             >
               <ChevronRightIcon className="w-5 h-5" />
             </button>
@@ -194,8 +215,13 @@ export const ProductGallery: React.FC<ProductGalleryProps> = ({ product, classNa
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
+            role="dialog"
+            aria-modal="true"
+            aria-label={product.title}
             className="fixed inset-0 z-50 bg-black/95 backdrop-blur-xl flex flex-col justify-between p-4 md:p-8 select-none"
-            onClick={() => setIsLightboxOpen(false)}
+            onClick={(e) => {
+              if (e.target === e.currentTarget) setIsLightboxOpen(false);
+            }}
           >
             {/* Top Bar: Title & Close Button */}
             <div className="flex items-center justify-between text-white z-20">
@@ -210,22 +236,19 @@ export const ProductGallery: React.FC<ProductGalleryProps> = ({ product, classNa
               <button
                 onClick={() => setIsLightboxOpen(false)}
                 className="p-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors"
-                aria-label="Kapat"
+                aria-label={t('shop.gallery.close', 'Kapat')}
               >
                 <XMarkIcon className="w-6 h-6" />
               </button>
             </div>
 
             {/* Central Lightbox Image View */}
-            <div
-              className="relative flex-1 flex items-center justify-center my-4 overflow-hidden"
-              onClick={(e) => e.stopPropagation()}
-            >
+            <div className="relative flex-1 flex items-center justify-center my-4 overflow-hidden">
               {images.length > 1 && (
                 <button
                   onClick={handlePrev}
                   className="absolute left-2 md:left-6 top-1/2 -translate-y-1/2 p-3 rounded-full bg-black/60 hover:bg-klever-gold-primary hover:text-klever-void text-white backdrop-blur-md border border-white/15 transition-all z-20 shadow-xl"
-                  aria-label="Önceki"
+                  aria-label={t('shop.gallery.prev', 'Önceki')}
                 >
                   <ChevronLeftIcon className="w-6 h-6" />
                 </button>
@@ -248,7 +271,7 @@ export const ProductGallery: React.FC<ProductGalleryProps> = ({ product, classNa
                 <button
                   onClick={handleNext}
                   className="absolute right-2 md:right-6 top-1/2 -translate-y-1/2 p-3 rounded-full bg-black/60 hover:bg-klever-gold-primary hover:text-klever-void text-white backdrop-blur-md border border-white/15 transition-all z-20 shadow-xl"
-                  aria-label="Sonraki"
+                  aria-label={t('shop.gallery.next', 'Sonraki')}
                 >
                   <ChevronRightIcon className="w-6 h-6" />
                 </button>
@@ -257,14 +280,12 @@ export const ProductGallery: React.FC<ProductGalleryProps> = ({ product, classNa
 
             {/* Bottom Bar: Lightbox Thumbnails */}
             {images.length > 1 && (
-              <div
-                className="flex items-center justify-center gap-3 overflow-x-auto py-2 z-20"
-                onClick={(e) => e.stopPropagation()}
-              >
+              <div className="flex items-center justify-center gap-3 overflow-x-auto py-2 z-20">
                 {images.map((imgUrl, idx) => (
                   <button
                     key={`lb-${imgUrl}-${idx}`}
                     onClick={() => setActiveIndex(idx)}
+                    aria-label={`Görsel ${idx + 1}`}
                     className={`w-14 h-16 rounded-sm overflow-hidden border transition-all duration-150 ${
                       idx === activeIndex
                         ? 'border-klever-gold-primary ring-2 ring-klever-gold-primary/50 scale-105 opacity-100'
