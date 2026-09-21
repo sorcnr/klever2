@@ -1,9 +1,18 @@
 /** @type {import('tailwindcss').Config} */
 import withMT from '@material-tailwind/react/utils/withMT'
 
-export default withMT({
-  content: [
+function withOpacity(variableName) {
+  return ({ opacityValue }) => {
+    if (opacityValue !== undefined) {
+      return `rgba(var(${variableName}), ${opacityValue})`;
+    }
+    return `rgb(var(${variableName}))`;
+  };
+}
 
+export default withMT({
+  darkMode: 'class',
+  content: [
     "./src/**/*.{js,ts,jsx,tsx,mdx}",
   ],
 
@@ -11,31 +20,32 @@ export default withMT({
     extend: {
       colors: {
         klever: {
-          void: "#111110",
-          primary: "#1C1C1A",
-          surface: "#2A2A26",
-          elevated: "#3A3A34",
-          cream: "#F5F2ED",
-          "cream-deep": "#EDE9E2",
-          product: "#D5CFC6",
+          void: withOpacity('--klever-void'),
+          primary: withOpacity('--klever-primary'),
+          surface: withOpacity('--klever-surface'),
+          elevated: withOpacity('--klever-elevated'),
+          cream: withOpacity('--klever-cream'),
+          "cream-deep": withOpacity('--klever-cream-deep'),
+          product: withOpacity('--klever-product'),
+          border: withOpacity('--klever-border'),
           gold: {
-            light: "#F0D898",
-            primary: "#C4A96A",
-            dark: "#8B7355",
-            bronze: "#5C4A32",
+            light: withOpacity('--klever-gold-light'),
+            primary: withOpacity('--klever-gold-primary'),
+            dark: withOpacity('--klever-gold-dark'),
+            bronze: withOpacity('--klever-gold-bronze'),
           },
           text: {
-            primary: "#F0EDE8",
-            secondary: "#B8B4AE",
-            muted: "#666660",
-            disabled: "#3A3A34",
-            dark: "#1C1C1A",
+            primary: withOpacity('--klever-text-primary'),
+            secondary: withOpacity('--klever-text-secondary'),
+            muted: withOpacity('--klever-text-muted'),
+            disabled: withOpacity('--klever-text-disabled'),
+            dark: withOpacity('--klever-text-dark'),
           },
           status: {
-            success: "#1D9E75",
-            error: "#E24B4A",
-            warning: "#EF9F27",
-            info: "#378ADD",
+            success: withOpacity('--klever-status-success'),
+            error: withOpacity('--klever-status-error'),
+            warning: withOpacity('--klever-status-warning'),
+            info: withOpacity('--klever-status-info'),
           }
         },
       },

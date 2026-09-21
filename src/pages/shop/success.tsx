@@ -26,7 +26,7 @@ export default function OrderSuccessPage() {
           {t('shop.success.tagline')}
         </span>
 
-        <h1 className="text-3xl md:text-4xl font-serif text-white font-light mb-4">
+        <h1 className="text-3xl md:text-4xl font-serif text-klever-text-primary dark:text-white font-light mb-4">
           {t('shop.success.title')}
         </h1>
 
@@ -35,8 +35,8 @@ export default function OrderSuccessPage() {
         </p>
 
         {/* Order Details Card */}
-        <div className="bg-klever-surface/60 border border-white/10 rounded-sm p-6 text-left space-y-4 mb-8">
-          <div className="flex justify-between items-center pb-4 border-b border-white/10">
+        <div className="bg-klever-surface border border-klever-border/10 rounded-sm p-6 text-left space-y-4 mb-8">
+          <div className="flex justify-between items-center pb-4 border-b border-klever-border/10">
             <span className="text-xs text-klever-text-muted font-mono">
               {t('shop.success.refNo')}
             </span>

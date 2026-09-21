@@ -15,17 +15,17 @@ function Products() {
     ];
 
     return (
-        <section className="bg-klever-cream section-padding" id="products">
+        <section className="bg-klever-cream section-padding transition-colors duration-300" id="products">
             <div className="container-max">
                 {/* Header */}
                 <div className="flex justify-between items-end mb-12">
                     <div>
                         <span className="eyebrow block mb-2 !text-klever-text-muted">{t("products.eyebrow")}</span>
-                        <h2 className="text-2xl lg:text-3xl font-serif text-klever-primary">
+                        <h2 className="text-2xl lg:text-3xl font-serif text-klever-text-dark">
                             {t("products.title")}
                         </h2>
                     </div>
-                    <button className="text-[11px] text-klever-primary tracking-widest uppercase hover:underline underline-offset-4 transition-all pb-1 font-medium">
+                    <button className="text-[11px] text-klever-text-dark tracking-widest uppercase hover:underline underline-offset-4 transition-all pb-1 font-medium">
                         {t("products.more")}
                     </button>
                 </div>
@@ -35,7 +35,7 @@ function Products() {
                     {collections.map((item) => (
                         <div 
                             key={item.id} 
-                            className="group cursor-pointer border-[0.5px] border-black/5 bg-white transition-all duration-300 hover:border-klever-gold-primary/40"
+                            className="group cursor-pointer border border-klever-border/10 bg-klever-surface transition-all duration-300 hover:border-klever-gold-primary/40 shadow-sm"
                         >
                             {/* Image Area */}
                             <div className="aspect-[2/3] overflow-hidden bg-klever-product relative">
@@ -48,11 +48,11 @@ function Products() {
                             </div>
 
                             {/* Info Area */}
-                            <div className="p-4 bg-white">
+                            <div className="p-4 bg-klever-surface">
                                 <span className="text-[9px] uppercase tracking-widest text-klever-gold-primary block mb-1">
                                     {item.category}
                                 </span>
-                                <h3 className="text-sm font-medium text-klever-primary group-hover:text-klever-gold-primary transition-colors italic font-serif">
+                                <h3 className="text-sm font-medium text-klever-text-primary group-hover:text-klever-gold-primary transition-colors italic font-serif">
                                     {item.name}
                                 </h3>
                             </div>

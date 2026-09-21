@@ -7,7 +7,7 @@ import { ProductCard } from '../../components/shop/ProductCard';
 import { useTranslation } from 'react-i18next';
 
 export default function ShopIndex() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [products, setProducts] = useState<Product[]>(fallbackProducts);
   const [loading, setLoading] = useState(true);
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
@@ -90,16 +90,58 @@ export default function ShopIndex() {
   }, [products, selectedCategory, searchQuery, sortBy]);
 
   return (
-    <div className="min-h-screen bg-klever-primary text-klever-text-primary pb-24">
+    <div className="min-h-screen bg-klever-primary text-klever-text-primary pb-24 transition-colors duration-300">
       {/* Hero Banner */}
-      <section className="relative pt-28 pb-16 px-5 md:px-8 lg:px-20 border-b border-white/5 bg-gradient-to-b from-klever-void to-klever-primary">
+      <section className="relative pt-28 pb-16 px-5 md:px-8 lg:px-20 border-b border-klever-border/10 bg-gradient-to-b from-klever-void to-klever-primary">
         <div className="container-max">
           <div className="max-w-3xl">
             <span className="text-xs uppercase tracking-widest text-klever-gold-primary font-mono block mb-3">
               {t('shop.index.tagline')}
             </span>
-            <h1 className="text-3xl md:text-5xl font-serif text-white font-light mb-4 tracking-tight leading-tight">
-              {t('shop.index.heroTitle')}
+            <h1 className="text-3xl md:text-5xl font-serif text-klever-text-primary dark:text-white font-light mb-4 tracking-tight leading-tight">
+              {i18n.language === 'tr' ? (
+                <>
+                  Seçkin Hospitality &amp;{' '}
+                  <span className="italic text-klever-gold-primary">
+                    Kurumsal Tekstil Koleksiyonu
+                  </span>
+                </>
+              ) : i18n.language === 'de' ? (
+                <>
+                  Exklusive Hospitality- &amp;{' '}
+                  <span className="italic text-klever-gold-primary">
+                    Unternehmenstextil-Kollektion
+                  </span>
+                </>
+              ) : i18n.language === 'es' ? (
+                <>
+                  Exclusiva Colección Textil para{' '}
+                  <span className="italic text-klever-gold-primary">
+                    Hostelería y Empresas
+                  </span>
+                </>
+              ) : i18n.language === 'ru' ? (
+                <>
+                  Эксклюзивная коллекция текстиля для{' '}
+                  <span className="italic text-klever-gold-primary">
+                    отелей и бизнеса
+                  </span>
+                </>
+              ) : i18n.language === 'ar' ? (
+                <>
+                  مجموعة منسوجات الضيافة{' '}
+                  <span className="italic text-klever-gold-primary">
+                    والشركات الراقية
+                  </span>
+                </>
+              ) : (
+                <>
+                  Premium Hospitality &amp;{' '}
+                  <span className="italic text-klever-gold-primary">
+                    Corporate Textile Collection
+                  </span>
+                </>
+              )}
             </h1>
             <p className="text-sm md:text-base text-klever-text-secondary leading-relaxed font-sans">
               {t('shop.index.heroDesc')}
@@ -107,7 +149,7 @@ export default function ShopIndex() {
           </div>
 
           {/* Quick Features */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-8 pt-8 border-t border-white/10 text-xs">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-8 pt-8 border-t border-klever-border/10 text-xs">
             <div className="flex items-center gap-2">
               <span className="text-klever-gold-primary">✦</span>
               <span className="text-klever-text-secondary">{t('shop.index.feature1')}</span>
@@ -131,7 +173,7 @@ export default function ShopIndex() {
       {/* Catalog Main Container */}
       <main className="container-max px-5 md:px-8 lg:px-20 pt-10">
         {/* Filters & Search Bar */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-8 border-b border-white/5">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-8 border-b border-klever-border/10">
           {/* Category Tabs */}
           <div className="relative -mx-5 w-[calc(100%+2.5rem)] md:mx-0 md:w-auto overflow-hidden">
             {/* Right Fade Mask for mobile scroll hint */}
@@ -153,8 +195,8 @@ export default function ShopIndex() {
                     }}
                     className={`px-4 py-2 rounded-full text-[10px] md:text-[11px] uppercase tracking-[0.14em] transition-all duration-300 flex-shrink-0 font-medium whitespace-nowrap active:scale-95 ${
                       isSelected
-                        ? 'bg-klever-gold-primary text-klever-void font-semibold shadow-[0_2px_12px_rgba(196,169,106,0.25)] ring-1 ring-klever-gold-light/40'
-                        : 'bg-white/[0.04] text-klever-text-secondary border border-white/[0.08] hover:border-klever-gold-primary/40 hover:text-klever-text-primary'
+                        ? 'bg-klever-gold-primary text-klever-text-dark font-semibold shadow-[0_2px_12px_rgba(196,169,106,0.25)] ring-1 ring-klever-gold-light/40'
+                        : 'bg-klever-surface text-klever-text-secondary border border-klever-border/10 hover:border-klever-gold-primary/40 hover:text-klever-text-primary'
                     }`}
                   >
                     {cat.label}
@@ -177,7 +219,7 @@ export default function ShopIndex() {
                 onChange={(e) => setSearchQuery(e.target.value)}
                 aria-label={t('shop.index.searchPlaceholder')}
                 placeholder={t('shop.index.searchPlaceholder')}
-                className="w-full bg-white/5 border border-white/10 rounded-full pl-9 pr-4 py-1.5 text-xs text-white placeholder-klever-text-muted focus:outline-none focus:border-klever-gold-primary transition-colors"
+                className="w-full bg-klever-surface border border-klever-border/15 rounded-full pl-9 pr-4 py-1.5 text-xs text-klever-text-primary placeholder-klever-text-muted focus:outline-none focus:border-klever-gold-primary transition-colors"
               />
             </div>
 
@@ -187,15 +229,15 @@ export default function ShopIndex() {
                 value={sortBy}
                 aria-label={t('shop.sort.featured')}
                 onChange={(e) => setSortBy(e.target.value as 'featured' | 'price-asc' | 'price-desc')}
-                className="bg-white/5 border border-white/10 rounded-full px-4 py-1.5 text-xs text-klever-text-secondary focus:outline-none focus:border-klever-gold-primary cursor-pointer transition-colors"
+                className="bg-klever-surface border border-klever-border/15 rounded-full px-4 py-1.5 text-xs text-klever-text-secondary focus:outline-none focus:border-klever-gold-primary cursor-pointer transition-colors"
               >
-                <option value="featured" className="bg-klever-surface text-white">
+                <option value="featured" className="bg-klever-surface text-klever-text-primary">
                   {t('shop.sort.featured')}
                 </option>
-                <option value="price-asc" className="bg-klever-surface text-white">
+                <option value="price-asc" className="bg-klever-surface text-klever-text-primary">
                   {t('shop.sort.priceAsc')}
                 </option>
-                <option value="price-desc" className="bg-klever-surface text-white">
+                <option value="price-desc" className="bg-klever-surface text-klever-text-primary">
                   {t('shop.sort.priceDesc')}
                 </option>
               </select>
@@ -208,13 +250,13 @@ export default function ShopIndex() {
           {loading ? (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
               {[...Array(4)].map((_, i) => (
-                <div key={i} className="aspect-[4/5] bg-white/5 animate-pulse rounded-sm" />
+                <div key={i} className="aspect-[4/5] bg-klever-surface animate-pulse rounded-sm" />
               ))}
             </div>
           ) : filteredProducts.length === 0 ? (
             <div className="py-20 text-center">
               <FunnelIcon className="w-10 h-10 text-klever-text-muted mx-auto mb-3" />
-              <p className="text-lg font-serif text-white mb-1">{t('shop.index.noResultsTitle')}</p>
+              <p className="text-lg font-serif text-klever-text-primary mb-1">{t('shop.index.noResultsTitle')}</p>
               <p className="text-xs text-klever-text-muted mb-4">{t('shop.index.noResultsDesc')}</p>
               <button
                 onClick={() => {

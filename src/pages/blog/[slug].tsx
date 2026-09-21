@@ -31,7 +31,7 @@ const portableTextComponents: PortableTextComponents = {
       const imageUrl = urlFor(value);
       if (!imageUrl) return null;
       return (
-        <figure className="my-10 border border-white/[0.04] bg-klever-surface/50 p-1">
+        <figure className="my-10 border border-klever-border/10 bg-klever-surface/50 p-1">
           <img
             src={imageUrl.width(900).auto('format').url()}
             alt={value.alt || ''}
@@ -320,9 +320,9 @@ export default function BlogPost() {
         {/* Article Wrapper */}
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_300px] gap-12 lg:gap-16">
           {/* Left Column: Post Header & Content */}
-          <article className="bg-klever-surface/20 backdrop-blur-md border border-white/[0.06] p-8 md:p-12 lg:p-16">
+          <article className="bg-klever-surface/40 backdrop-blur-md border border-klever-border/10 p-8 md:p-12 lg:p-16">
             {/* Breadcrumbs */}
-            <div className="pb-6 border-b border-white/5 mb-8 flex items-center gap-2 text-[10px] uppercase tracking-[0.15em] text-klever-text-muted">
+            <div className="pb-6 border-b border-klever-border/10 mb-8 flex items-center gap-2 text-[10px] uppercase tracking-[0.15em] text-klever-text-muted">
               <Link to="/" className="hover:text-klever-gold-primary transition-colors">
                 {isTr ? 'Ana Sayfa' : 'Home'}
               </Link>
@@ -358,13 +358,13 @@ export default function BlogPost() {
             </h1>
 
             {/* Author Meta */}
-            <div className="flex items-center gap-4 pb-8 border-b border-white/5 mb-10">
+            <div className="flex items-center gap-4 pb-8 border-b border-klever-border/10 mb-10">
               {post.authorImage && urlFor(post.authorImage) && (
                 <img
                   src={urlFor(post.authorImage)!.width(96).height(96).auto('format').url()}
                   alt={post.authorName}
                   loading="lazy"
-                  className="w-11 h-11 rounded-full object-cover border border-white/10"
+                  className="w-11 h-11 rounded-full object-cover border border-klever-border/15"
                 />
               )}
               <div>
@@ -389,12 +389,12 @@ export default function BlogPost() {
             </div>
 
             {/* Body */}
-            <div className="prose prose-invert max-w-none">
+            <div className="prose dark:prose-invert max-w-none">
               <PortableText value={post.body} components={portableTextComponents} />
             </div>
 
             {/* Footer */}
-            <div className="mt-16 pt-8 border-t border-white/5 flex items-center justify-between">
+            <div className="mt-16 pt-8 border-t border-klever-border/10 flex items-center justify-between">
               <Link
                 to="/blog"
                 className="group flex items-center gap-2 text-[10px] uppercase tracking-widest font-medium text-klever-gold-primary"
@@ -412,7 +412,7 @@ export default function BlogPost() {
           <aside className="space-y-8 lg:sticky lg:top-32 h-fit">
             {/* Table of Contents */}
             {toc.length > 0 && (
-              <div className="bg-klever-surface/30 border border-white/[0.04] p-6 lg:p-8">
+              <div className="bg-klever-surface border border-klever-border/10 p-6 lg:p-8">
                 <h4 className="text-[10px] uppercase tracking-[0.2em] text-klever-gold-primary mb-4 font-medium">
                   {isTr ? 'BU YAZIDA' : 'IN THIS ARTICLE'}
                 </h4>
@@ -437,14 +437,14 @@ export default function BlogPost() {
 
             {/* Author Profile */}
             {post.authorName && (
-              <div className="bg-klever-surface/30 border border-white/[0.04] p-6 lg:p-8">
+              <div className="bg-klever-surface border border-klever-border/10 p-6 lg:p-8">
                 <div className="flex items-center gap-4 mb-4">
                   {post.authorImage && urlFor(post.authorImage) && (
                     <img
                       src={urlFor(post.authorImage)!.width(80).height(80).auto('format').url()}
                       alt={post.authorName}
                       loading="lazy"
-                      className="w-10 h-10 rounded-full object-cover border border-white/15"
+                      className="w-10 h-10 rounded-full object-cover border border-klever-border/15"
                     />
                   )}
                   <div>
@@ -465,14 +465,14 @@ export default function BlogPost() {
             )}
 
             {/* Share / Tools */}
-            <div className="bg-klever-surface/30 border border-white/[0.04] p-6 lg:p-8">
+            <div className="bg-klever-surface border border-klever-border/10 p-6 lg:p-8">
               <h4 className="text-[10px] uppercase tracking-[0.2em] text-klever-gold-primary mb-4 font-medium">
                 {isTr ? 'PAYLAŞ' : 'SHARE'}
               </h4>
               <div className="flex flex-wrap gap-2.5">
                 <button
                   onClick={handleCopyLink}
-                  className="px-4 py-2 border border-white/10 text-[10px] uppercase tracking-wider hover:border-klever-gold-primary hover:text-klever-gold-primary transition-all duration-300 w-full text-center"
+                  className="px-4 py-2 border border-klever-border/15 text-klever-text-secondary text-[10px] uppercase tracking-wider hover:border-klever-gold-primary hover:text-klever-gold-primary transition-all duration-300 w-full text-center"
                 >
                   {copied ? (isTr ? 'Kopyalandı!' : 'Copied!') : (isTr ? 'Bağlantıyı Kopyala' : 'Copy Link')}
                 </button>
@@ -480,7 +480,7 @@ export default function BlogPost() {
                   href={`https://api.whatsapp.com/send?text=${encodeURIComponent(post.title + ' ' + window.location.href)}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-3 py-2 border border-white/10 text-[10px] uppercase tracking-wider hover:border-klever-gold-primary hover:text-klever-gold-primary transition-all duration-300 flex-1 text-center"
+                  className="px-3 py-2 border border-klever-border/15 text-klever-text-secondary text-[10px] uppercase tracking-wider hover:border-klever-gold-primary hover:text-klever-gold-primary transition-all duration-300 flex-1 text-center"
                 >
                   WhatsApp
                 </a>
@@ -488,7 +488,7 @@ export default function BlogPost() {
                   href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(window.location.href)}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-3 py-2 border border-white/10 text-[10px] uppercase tracking-wider hover:border-klever-gold-primary hover:text-klever-gold-primary transition-all duration-300 flex-1 text-center"
+                  className="px-3 py-2 border border-klever-border/15 text-klever-text-secondary text-[10px] uppercase tracking-wider hover:border-klever-gold-primary hover:text-klever-gold-primary transition-all duration-300 flex-1 text-center"
                 >
                   LinkedIn
                 </a>
@@ -496,7 +496,7 @@ export default function BlogPost() {
                   href={`https://twitter.com/intent/tweet?url=${encodeURIComponent(window.location.href)}&text=${encodeURIComponent(post.title)}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-3 py-2 border border-white/10 text-[10px] uppercase tracking-wider hover:border-klever-gold-primary hover:text-klever-gold-primary transition-all duration-300 flex-1 text-center"
+                  className="px-3 py-2 border border-klever-border/15 text-klever-text-secondary text-[10px] uppercase tracking-wider hover:border-klever-gold-primary hover:text-klever-gold-primary transition-all duration-300 flex-1 text-center"
                 >
                   X
                 </a>
@@ -507,7 +507,7 @@ export default function BlogPost() {
 
         {/* ── Related Posts Section ── */}
         {relatedPosts.length > 0 && (
-          <section className="mt-24 pt-16 border-t border-white/5">
+          <section className="mt-24 pt-16 border-t border-klever-border/10">
             <div className="flex items-end justify-between mb-12">
               <div>
                 <span className="eyebrow block mb-3">
@@ -538,7 +538,7 @@ export default function BlogPost() {
                 <Link
                   key={rPost._id}
                   to={`/blog/${rPost.slug?.current}`}
-                  className="group flex flex-col bg-klever-surface/40 border border-white/[0.04] hover:border-klever-gold-primary/20 transition-all duration-500 overflow-hidden"
+                  className="group flex flex-col bg-klever-surface border border-klever-border/10 hover:border-klever-gold-primary/20 transition-all duration-500 overflow-hidden"
                 >
                   <div className="relative h-56 overflow-hidden bg-klever-elevated">
                     {rPost.mainImage ? (
@@ -556,7 +556,7 @@ export default function BlogPost() {
                       </div>
                     )}
                     {rPost.categories && rPost.categories[0] && (
-                      <span className="absolute top-4 left-4 text-[9px] uppercase tracking-widest text-klever-text-primary bg-klever-void/90 px-2.5 py-1 font-medium border border-white/5">
+                      <span className="absolute top-4 left-4 text-[9px] uppercase tracking-widest text-klever-text-primary bg-klever-surface/90 px-2.5 py-1 font-medium border border-klever-border/15">
                         {rPost.categories[0].title}
                       </span>
                     )}
@@ -565,7 +565,7 @@ export default function BlogPost() {
                     <h4 className="text-lg font-serif font-light text-klever-text-primary mb-3 leading-snug group-hover:text-klever-gold-primary transition-colors duration-300">
                       {rPost.title}
                     </h4>
-                    <div className="mt-auto pt-4 border-t border-white/5 flex items-center justify-between text-[10px] text-klever-text-muted uppercase">
+                    <div className="mt-auto pt-4 border-t border-klever-border/10 flex items-center justify-between text-[10px] text-klever-text-muted uppercase">
                       <span>
                         {rPost.publishedAt
                           ? new Date(rPost.publishedAt).toLocaleDateString(

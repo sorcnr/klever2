@@ -37,7 +37,7 @@ function InspirationSection() {
     ];
 
     return (
-        <section ref={targetRef} className="relative h-[300vh] bg-[#111110]">
+        <section ref={targetRef} className="relative h-[300vh] bg-klever-void transition-colors duration-300">
             <div className="sticky top-0 h-screen flex items-center overflow-hidden">
                 <motion.div style={{ x }} className="flex w-[300vw]">
                     {slides.map((slide, index) => (
@@ -47,10 +47,10 @@ function InspirationSection() {
                                 <span className="text-[10px] uppercase tracking-[0.2em] text-klever-gold-primary block">
                                     {slide.subtitle}
                                 </span>
-                                <h2 className="text-4xl md:text-5xl lg:text-7xl font-serif text-[#F0EDE8] leading-tight">
+                                <h2 className="text-4xl md:text-5xl lg:text-7xl font-serif text-klever-text-primary leading-tight">
                                     {slide.title}
                                 </h2>
-                                <p className="text-[#B8B4AE] text-base md:text-lg leading-relaxed font-light">
+                                <p className="text-klever-text-secondary text-base md:text-lg leading-relaxed font-light">
                                     {slide.description}
                                 </p>
                                 <div className="w-16 h-[1px] bg-klever-gold-primary/50 mt-8"></div>
@@ -63,7 +63,7 @@ function InspirationSection() {
                                     alt={slide.title} 
                                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000" 
                                 />
-                                <div className="absolute inset-0 border border-white/10 m-4 md:m-6 pointer-events-none"></div>
+                                <div className="absolute inset-0 border border-klever-border/10 m-4 md:m-6 pointer-events-none"></div>
                                 <div className="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors duration-500"></div>
                             </div>
                         </div>
@@ -72,8 +72,8 @@ function InspirationSection() {
                 
                 {/* Fixed Progress indicator */}
                 <div className="absolute bottom-8 md:bottom-12 left-6 md:left-20 right-6 md:right-20 flex items-center gap-4">
-                    <span className="text-[10px] tracking-widest text-[#B8B4AE] uppercase">Scroll</span>
-                    <div className="flex-1 h-[1px] bg-white/10 relative">
+                    <span className="text-[10px] tracking-widest text-klever-text-secondary uppercase">Scroll</span>
+                    <div className="flex-1 h-[1px] bg-klever-border/15 relative">
                         <motion.div 
                             className="absolute inset-y-0 left-0 bg-klever-gold-primary origin-left"
                             style={{ right: 0, scaleX: scrollYProgress }}

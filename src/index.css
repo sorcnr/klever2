@@ -4,7 +4,36 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
+:root, html.dark {
+  color-scheme: dark;
+
+  /* RGB triplets for Tailwind opacity calculation: rgb(var(--token) / <alpha>) */
+  --klever-void: 17, 17, 16;           /* #111110 */
+  --klever-primary: 28, 28, 26;        /* #1C1C1A */
+  --klever-surface: 42, 42, 38;        /* #2A2A26 */
+  --klever-elevated: 58, 58, 52;       /* #3A3A34 */
+  --klever-cream: 245, 242, 237;       /* #F5F2ED */
+  --klever-cream-deep: 237, 233, 226;  /* #EDE9E2 */
+  --klever-product: 213, 207, 198;     /* #D5CFC6 */
+  --klever-border: 255, 255, 255;      /* white border on dark */
+
+  --klever-text-primary: 240, 237, 232;   /* #F0EDE8 */
+  --klever-text-secondary: 184, 180, 174; /* #B8B4AE */
+  --klever-text-muted: 102, 102, 96;      /* #666660 */
+  --klever-text-disabled: 58, 58, 52;     /* #3A3A34 */
+  --klever-text-dark: 28, 28, 26;         /* #1C1C1A */
+
+  --klever-gold-light: 240, 216, 152;  /* #F0D898 */
+  --klever-gold-primary: 196, 169, 106;/* #C4A96A */
+  --klever-gold-dark: 139, 115, 85;    /* #8B7355 */
+  --klever-gold-bronze: 92, 74, 50;    /* #5C4A32 */
+
+  --klever-status-success: 29, 158, 117;
+  --klever-status-error: 226, 75, 74;
+  --klever-status-warning: 239, 159, 39;
+  --klever-status-info: 55, 138, 221;
+
+  /* Legacy CSS Hex Variables */
   --color-bg-void: #111110;
   --color-bg-primary: #1C1C1A;
   --color-bg-surface: #2A2A26;
@@ -30,6 +59,56 @@
   --color-info: #378ADD;
 }
 
+html.light {
+  color-scheme: light;
+
+  /* Light Theme / Ivory Edge */
+  --klever-void: 237, 233, 225;         /* #EDE9E1 Warm neutral base for footer */
+  --klever-primary: 250, 248, 245;      /* #FAF8F5 Pure warm alabaster page background */
+  --klever-surface: 255, 255, 255;      /* #FFFFFF Crisp pure white card surface */
+  --klever-elevated: 232, 227, 216;     /* #E8E3D8 Elevated / subtle dropdown border */
+  --klever-cream: 245, 242, 237;        /* #F5F2ED Classic warm cream */
+  --klever-cream-deep: 237, 233, 226;   /* #EDE9E2 */
+  --klever-product: 226, 221, 212;      /* #E2DDD4 */
+  --klever-border: 28, 28, 26;          /* charcoal border on light */
+
+  --klever-text-primary: 28, 28, 26;       /* #1C1C1A Deep charcoal */
+  --klever-text-secondary: 84, 82, 77;     /* #54524D Refined warm slate */
+  --klever-text-muted: 130, 126, 119;      /* #827E77 Muted taupe gray */
+  --klever-text-disabled: 191, 185, 173;   /* #BFB9AD */
+  --klever-text-dark: 28, 28, 26;          /* #1C1C1A */
+
+  --klever-gold-light: 223, 192, 124;   /* #DFC07C */
+  --klever-gold-primary: 184, 147, 74;  /* #B8934A Rich antique gold with strong contrast */
+  --klever-gold-dark: 139, 115, 85;     /* #8B7355 */
+  --klever-gold-bronze: 92, 74, 50;     /* #5C4A32 */
+
+  --klever-status-success: 29, 158, 117;
+  --klever-status-error: 226, 75, 74;
+  --klever-status-warning: 239, 159, 39;
+  --klever-status-info: 55, 138, 221;
+
+  /* Legacy CSS Hex Variables for light */
+  --color-bg-void: #EDE9E1;
+  --color-bg-primary: #FAF8F5;
+  --color-bg-surface: #FFFFFF;
+  --color-bg-elevated: #E8E3D8;
+  --color-bg-cream: #F5F2ED;
+  --color-bg-cream-deep: #EDE9E2;
+  --color-bg-product: #E2DDD4;
+
+  --color-text-primary: #1C1C1A;
+  --color-text-secondary: #54524D;
+  --color-text-muted: #827E77;
+  --color-text-disabled: #BFB9AD;
+  --color-text-dark: #1C1C1A;
+
+  --color-gold-light: #DFC07C;
+  --color-gold-primary: #B8934A;
+  --color-gold-dark: #8B7355;
+  --color-gold-bronze: #5C4A32;
+}
+
 @layer base {
   html {
     font-family: "Inter", system-ui, sans-serif;
@@ -40,9 +119,10 @@
   }
 
   body {
-    background-color: var(--color-bg-primary);
-    color: var(--color-text-primary);
+    background-color: rgb(var(--klever-primary));
+    color: rgb(var(--klever-text-primary));
     overflow-x: hidden;
+    transition: background-color 0.3s cubic-bezier(0.4, 0, 0.2, 1), color 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   }
 
   h1, h2, h3, h4, h5, h6 {

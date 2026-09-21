@@ -7,12 +7,12 @@ function Footer() {
     const { t } = useTranslation();
 
     return (
-        <footer className="bg-klever-void py-12 lg:py-16 border-t border-white/5">
+        <footer className="bg-klever-void py-12 lg:py-16 border-t border-klever-border/10 transition-colors duration-300">
             <div className="container-max px-5 md:px-8 lg:px-20">
                 <div className="flex flex-col md:flex-row justify-between items-start gap-12 md:gap-8">
                     {/* Brand & Info */}
                     <div className="max-w-md">
-                        <div className="text-klever-elevated text-sm font-medium tracking-logo uppercase mb-8 select-none">
+                        <div className="text-klever-text-muted text-sm font-medium tracking-logo uppercase mb-8 select-none">
                             KLEVER
                         </div>
                         <div className="space-y-4 text-klever-text-muted text-[11px] leading-relaxed tracking-wide">
@@ -25,7 +25,7 @@ function Footer() {
                                 <span className="text-klever-text-disabled uppercase text-[9px] block mb-1">Atelier</span>
                                 Meriç Mah. 5745/1 Sok. NO:16/1 Bornova / İzmir / Türkiye
                             </p>
-                            <div className="pt-4 flex flex-col gap-2 border-t border-white/5">
+                            <div className="pt-4 flex flex-col gap-2 border-t border-klever-border/10">
                                 <a href='tel:+905332533204' className="hover:text-klever-gold-primary transition-colors flex items-center gap-2">
                                     +90 533 253 32 04
                                 </a>
@@ -78,7 +78,7 @@ function Footer() {
                 </div>
 
                 {/* Bottom Bar */}
-                <div className="mt-16 md:mt-24 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4">
+                <div className="mt-16 md:mt-24 pt-8 border-t border-klever-border/10 flex flex-col md:flex-row justify-between items-center gap-4">
                     <p className="text-[10px] text-klever-text-disabled tracking-widest uppercase">
                         &copy; {currentYear} KLEVER TEXTILE. ALL RIGHTS RESERVED.
                     </p>

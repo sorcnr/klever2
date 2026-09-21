@@ -16,7 +16,7 @@ export default function OrderCancelPage() {
           {t('shop.cancel.tagline')}
         </span>
 
-        <h1 className="text-2xl md:text-3xl font-serif text-white font-light mb-4">
+        <h1 className="text-2xl md:text-3xl font-serif text-klever-text-primary dark:text-white font-light mb-4">
           {t('shop.cancel.title')}
         </h1>
 

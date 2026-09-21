@@ -51,29 +51,29 @@ function RefSlider() {
     ];
 
     return (
-        <section className="bg-klever-primary section-padding border-t border-white/5" id="ref">
+        <section className="bg-klever-primary section-padding border-t border-klever-border/10 transition-colors duration-300" id="ref">
             <div className="container-max px-5 md:px-8 lg:px-20">
                 {/* Section Header */}
                 <div className="flex items-center gap-6 mb-16">
-                    <div className="h-[1px] flex-1 bg-white/10"></div>
+                    <div className="h-[1px] flex-1 bg-klever-border/10"></div>
                     <h2 className="text-[11px] uppercase tracking-[0.2em] text-klever-text-muted font-medium">
                         {t("ref.head")}
                     </h2>
-                    <div className="h-[1px] flex-1 bg-white/10"></div>
+                    <div className="h-[1px] flex-1 bg-klever-border/10"></div>
                 </div>
 
                 {/* Logo Grid */}
-                <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-[1px] bg-white/[0.03]">
+                <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-[1px] bg-klever-border/10">
                     {allLogos.map((logo, index) => (
                         <div
                             key={index}
-                            className="group bg-klever-primary hover:bg-white/[0.04] transition-all duration-500 flex items-center justify-center p-6 sm:p-5 lg:p-6 aspect-square"
+                            className="group bg-klever-surface/80 hover:bg-klever-surface transition-all duration-500 flex items-center justify-center p-6 sm:p-5 lg:p-6 aspect-square"
                         >
                             <img
                                 src={logo}
                                 alt=""
                                 role="presentation"
-                                className="max-h-14 sm:max-h-10 lg:max-h-12 w-auto object-contain grayscale opacity-50 sm:opacity-40 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-500 contrast-125"
+                                className="max-h-14 sm:max-h-10 lg:max-h-12 w-auto object-contain grayscale opacity-60 dark:opacity-40 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-500 contrast-125"
                             />
                         </div>
                     ))}

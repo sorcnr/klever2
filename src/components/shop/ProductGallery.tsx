@@ -89,7 +89,7 @@ export const ProductGallery: React.FC<ProductGalleryProps> = ({ product, classNa
         role="button"
         tabIndex={0}
         aria-label={t('shop.gallery.openFullscreen', 'Tam ekran büyüt')}
-        className="group relative aspect-[4/5] w-full bg-klever-void rounded-sm overflow-hidden border border-white/10 cursor-zoom-in"
+        className="group relative aspect-[4/5] w-full bg-klever-void rounded-sm overflow-hidden border border-klever-border/10 cursor-zoom-in"
         onMouseEnter={() => setIsZoomed(true)}
         onMouseLeave={() => setIsZoomed(false)}
         onMouseMove={handleMouseMove}
@@ -125,7 +125,7 @@ export const ProductGallery: React.FC<ProductGalleryProps> = ({ product, classNa
         {/* Badges Overlay */}
         <div className="absolute top-4 left-4 flex flex-col gap-2 z-10 pointer-events-none">
           {product.badge && (
-            <span className="text-xs uppercase tracking-widest font-mono bg-klever-gold-primary text-klever-void px-3 py-1 font-semibold rounded-sm shadow-md">
+            <span className="text-xs uppercase tracking-widest font-mono bg-klever-gold-primary text-klever-text-dark px-3 py-1 font-semibold rounded-sm shadow-md">
               {product.badge}
             </span>
           )}
@@ -143,7 +143,7 @@ export const ProductGallery: React.FC<ProductGalleryProps> = ({ product, classNa
             e.stopPropagation();
             setIsLightboxOpen(true);
           }}
-          className="absolute top-4 right-4 p-2 rounded-full bg-black/60 hover:bg-klever-gold-primary hover:text-klever-void text-white/80 backdrop-blur-md border border-white/10 opacity-0 group-hover:opacity-100 transition-all duration-300 z-10 shadow-md"
+          className="absolute top-4 right-4 p-2 rounded-full bg-black/60 hover:bg-klever-gold-primary hover:text-klever-text-dark text-white/80 backdrop-blur-md border border-white/10 opacity-0 group-hover:opacity-100 transition-all duration-300 z-10 shadow-md"
           title={t('shop.gallery.fullscreen', 'Tam Ekran Görüntüle')}
           aria-label={t('shop.gallery.fullscreen', 'Tam Ekran Görüntüle')}
         >
@@ -155,7 +155,7 @@ export const ProductGallery: React.FC<ProductGalleryProps> = ({ product, classNa
           <>
             <button
               onClick={handlePrev}
-              className="absolute left-3 top-1/2 -translate-y-1/2 p-2 rounded-full bg-black/50 hover:bg-klever-gold-primary hover:text-klever-void text-white backdrop-blur-md border border-white/10 opacity-0 group-hover:opacity-100 transition-all duration-200 z-10 shadow-lg"
+              className="absolute left-3 top-1/2 -translate-y-1/2 p-2 rounded-full bg-black/50 hover:bg-klever-gold-primary hover:text-klever-text-dark text-white backdrop-blur-md border border-white/10 opacity-0 group-hover:opacity-100 transition-all duration-200 z-10 shadow-lg"
               aria-label={t('shop.gallery.prev', 'Önceki Görsel')}
             >
               <ChevronLeftIcon className="w-5 h-5" />
@@ -163,7 +163,7 @@ export const ProductGallery: React.FC<ProductGalleryProps> = ({ product, classNa
 
             <button
               onClick={handleNext}
-              className="absolute right-3 top-1/2 -translate-y-1/2 p-2 rounded-full bg-black/50 hover:bg-klever-gold-primary hover:text-klever-void text-white backdrop-blur-md border border-white/10 opacity-0 group-hover:opacity-100 transition-all duration-200 z-10 shadow-lg"
+              className="absolute right-3 top-1/2 -translate-y-1/2 p-2 rounded-full bg-black/50 hover:bg-klever-gold-primary hover:text-klever-text-dark text-white backdrop-blur-md border border-white/10 opacity-0 group-hover:opacity-100 transition-all duration-200 z-10 shadow-lg"
               aria-label={t('shop.gallery.next', 'Sonraki Görsel')}
             >
               <ChevronRightIcon className="w-5 h-5" />
@@ -189,7 +189,7 @@ export const ProductGallery: React.FC<ProductGalleryProps> = ({ product, classNa
                 className={`relative flex-shrink-0 w-20 h-24 rounded-sm overflow-hidden border transition-all duration-200 bg-klever-void ${
                   isActive
                     ? 'border-klever-gold-primary ring-1 ring-klever-gold-primary/50 opacity-100 scale-[1.03]'
-                    : 'border-white/10 opacity-60 hover:opacity-100 hover:border-white/30'
+                    : 'border-klever-border/15 opacity-60 hover:opacity-100 hover:border-klever-gold-primary/40'
                 }`}
                 aria-label={`Görsel ${idx + 1}`}
               >
@@ -247,7 +247,7 @@ export const ProductGallery: React.FC<ProductGalleryProps> = ({ product, classNa
               {images.length > 1 && (
                 <button
                   onClick={handlePrev}
-                  className="absolute left-2 md:left-6 top-1/2 -translate-y-1/2 p-3 rounded-full bg-black/60 hover:bg-klever-gold-primary hover:text-klever-void text-white backdrop-blur-md border border-white/15 transition-all z-20 shadow-xl"
+                  className="absolute left-2 md:left-6 top-1/2 -translate-y-1/2 p-3 rounded-full bg-black/60 hover:bg-klever-gold-primary hover:text-klever-text-dark text-white backdrop-blur-md border border-white/15 transition-all z-20 shadow-xl"
                   aria-label={t('shop.gallery.prev', 'Önceki')}
                 >
                   <ChevronLeftIcon className="w-6 h-6" />
@@ -270,7 +270,7 @@ export const ProductGallery: React.FC<ProductGalleryProps> = ({ product, classNa
               {images.length > 1 && (
                 <button
                   onClick={handleNext}
-                  className="absolute right-2 md:right-6 top-1/2 -translate-y-1/2 p-3 rounded-full bg-black/60 hover:bg-klever-gold-primary hover:text-klever-void text-white backdrop-blur-md border border-white/15 transition-all z-20 shadow-xl"
+                  className="absolute right-2 md:right-6 top-1/2 -translate-y-1/2 p-3 rounded-full bg-black/60 hover:bg-klever-gold-primary hover:text-klever-text-dark text-white backdrop-blur-md border border-white/15 transition-all z-20 shadow-xl"
                   aria-label={t('shop.gallery.next', 'Sonraki')}
                 >
                   <ChevronRightIcon className="w-6 h-6" />

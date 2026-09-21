@@ -127,7 +127,7 @@ export default function BlogIndex() {
   return (
     <div className="bg-klever-primary min-h-screen text-klever-text-primary overflow-hidden">
       {/* ── Page Header ── */}
-      <section className="relative pt-24 pb-16 md:pt-32 md:pb-24 overflow-hidden border-b border-white/[0.06]">
+      <section className="relative pt-24 pb-16 md:pt-32 md:pb-24 overflow-hidden border-b border-klever-border/10">
         {/* Background Decorative Grid */}
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#8080800a_1px,transparent_1px),linear-gradient(to_bottom,#8080800a_1px,transparent_1px)] bg-[size:14px_24px] pointer-events-none" />
         <div className="absolute top-0 right-0 w-96 h-96 bg-klever-gold-primary/5 blur-[120px] rounded-full pointer-events-none" />
@@ -153,7 +153,7 @@ export default function BlogIndex() {
       </section>
 
       {/* ── Sticky Category Filter ── */}
-      <div className="sticky top-16 z-40 bg-klever-primary/95 backdrop-blur-md border-b border-white/[0.06]">
+      <div className="sticky top-16 z-40 bg-klever-primary/95 backdrop-blur-md border-b border-klever-border/10">
         <div className="container-max px-0 md:px-8 lg:px-20 py-2.5 md:py-3.5 flex items-center justify-between gap-4">
           <div className="relative w-full overflow-hidden">
             {/* Right Fade Mask for mobile scroll hint */}
@@ -175,8 +175,8 @@ export default function BlogIndex() {
                     }}
                     className={`px-4 py-2 rounded-full text-[10px] md:text-[11px] uppercase tracking-[0.14em] transition-all duration-300 flex-shrink-0 font-medium whitespace-nowrap active:scale-95 ${
                       isSelected
-                        ? 'bg-klever-gold-primary text-klever-void font-semibold shadow-[0_2px_12px_rgba(196,169,106,0.25)] ring-1 ring-klever-gold-light/40'
-                        : 'bg-white/[0.04] text-klever-text-secondary border border-white/[0.08] hover:border-klever-gold-primary/40 hover:text-klever-text-primary'
+                        ? 'bg-klever-gold-primary text-klever-text-dark font-semibold shadow-[0_2px_12px_rgba(196,169,106,0.25)] ring-1 ring-klever-gold-light/40'
+                        : 'bg-klever-surface text-klever-text-secondary border border-klever-border/15 hover:border-klever-gold-primary/40 hover:text-klever-text-primary'
                     }`}
                   >
                     {cat}
@@ -224,7 +224,7 @@ export default function BlogIndex() {
                 <motion.div variants={itemVariants}>
                   <Link
                     to={`/blog/${featured.slug?.current}`}
-                    className="group block relative overflow-hidden bg-klever-surface border border-white/[0.06] hover:border-klever-gold-primary/30 transition-all duration-700"
+                    className="group block relative overflow-hidden bg-klever-surface border border-klever-border/10 hover:border-klever-gold-primary/30 transition-all duration-700"
                   >
                     <div className="flex flex-col lg:flex-row min-h-[420px] lg:min-h-[500px]">
                       {/* Image Area */}
@@ -274,7 +274,7 @@ export default function BlogIndex() {
                           </p>
                         )}
 
-                        <div className="mt-auto pt-6 border-t border-white/5 flex items-center justify-between">
+                        <div className="mt-auto pt-6 border-t border-klever-border/10 flex items-center justify-between">
                           <div className="text-[10px] uppercase tracking-widest text-klever-text-muted flex items-center gap-2">
                             {featured.authorName && (
                               <span className="text-klever-text-secondary">{featured.authorName}</span>
@@ -318,7 +318,7 @@ export default function BlogIndex() {
                       >
                         <Link
                           to={`/blog/${post.slug?.current}`}
-                          className="group flex flex-col h-full bg-klever-surface border border-white/[0.04] hover:border-klever-gold-primary/20 transition-all duration-500 overflow-hidden"
+                          className="group flex flex-col h-full bg-klever-surface border border-klever-border/10 hover:border-klever-gold-primary/20 transition-all duration-500 overflow-hidden"
                         >
                           {/* Image */}
                           <div
@@ -344,11 +344,11 @@ export default function BlogIndex() {
                             {/* Tags */}
                             <div className="absolute top-4 left-4 flex flex-wrap gap-1.5 z-10">
                               {post.categories && post.categories[0] && (
-                                <span className="text-[9px] uppercase tracking-[0.15em] text-klever-text-primary bg-klever-void/90 px-3 py-1 font-medium backdrop-blur-sm border border-white/5">
+                                <span className="text-[9px] uppercase tracking-[0.15em] text-klever-text-primary bg-klever-surface/90 px-3 py-1 font-medium backdrop-blur-sm border border-klever-border/15">
                                   {post.categories[0].title}
                                 </span>
                               )}
-                              <span className="text-[9px] uppercase tracking-[0.15em] text-klever-text-primary bg-klever-gold-primary/95 text-klever-text-dark px-3 py-1 font-medium">
+                              <span className="text-[9px] uppercase tracking-[0.15em] bg-klever-gold-primary/95 text-klever-text-dark px-3 py-1 font-medium">
                                 {getReadingTime(post.body)}
                               </span>
                             </div>
@@ -366,7 +366,7 @@ export default function BlogIndex() {
                               </p>
                             )}
 
-                            <div className="mt-auto pt-5 border-t border-white/5 flex items-center justify-between">
+                            <div className="mt-auto pt-5 border-t border-klever-border/10 flex items-center justify-between">
                               <span className="text-[10px] text-klever-text-muted uppercase tracking-wider font-light">
                                 {post.publishedAt
                                   ? new Date(post.publishedAt).toLocaleDateString(
@@ -426,9 +426,9 @@ export default function BlogIndex() {
               type="email"
               aria-label={isTr ? 'E-posta Adresiniz' : 'Your Email Address'}
               placeholder={isTr ? 'E-posta Adresiniz' : 'Your Email Address'}
-              className="w-full px-5 py-3.5 bg-klever-void/90 text-klever-text-primary border border-transparent focus:border-klever-text-primary focus:outline-none text-xs placeholder-klever-text-muted"
+              className="w-full px-5 py-3.5 bg-klever-surface text-klever-text-primary border border-klever-border/20 focus:border-klever-text-dark focus:outline-none text-xs placeholder-klever-text-muted transition-colors"
             />
-            <button className="w-full sm:w-auto bg-klever-text-dark text-klever-gold-primary px-8 py-3.5 uppercase tracking-button text-[11px] font-medium hover:bg-klever-void hover:text-white transition-colors duration-300 whitespace-nowrap">
+            <button className="w-full sm:w-auto bg-klever-text-dark text-klever-gold-primary px-8 py-3.5 uppercase tracking-button text-[11px] font-medium hover:bg-klever-primary hover:text-klever-text-primary transition-colors duration-300 whitespace-nowrap">
               {isTr ? 'Abone Ol' : 'Subscribe'}
             </button>
           </div>

@@ -34,10 +34,10 @@ export default function CheckoutPage() {
   if (cart.length === 0) {
     return (
       <div className="min-h-screen bg-klever-primary text-klever-text-primary flex flex-col items-center justify-center p-5 text-center pt-28">
-        <div className="w-16 h-16 rounded-full bg-white/5 flex items-center justify-center mb-4 text-klever-text-muted">
+        <div className="w-16 h-16 rounded-full bg-klever-surface border border-klever-border/10 flex items-center justify-center mb-4 text-klever-text-muted">
           <ShoppingBagIcon className="w-8 h-8" />
         </div>
-        <h1 className="text-2xl font-serif text-white mb-2">{t('shop.checkout.emptyTitle')}</h1>
+        <h1 className="text-2xl font-serif text-klever-text-primary dark:text-white mb-2">{t('shop.checkout.emptyTitle')}</h1>
         <p className="text-sm text-klever-text-secondary max-w-sm mb-6">
           {t('shop.checkout.emptyDesc')}
         </p>
@@ -112,11 +112,11 @@ export default function CheckoutPage() {
       <div className="container-max px-5 md:px-8 lg:px-20">
         <div className="max-w-4xl mx-auto">
           {/* Header */}
-          <div className="pb-8 border-b border-white/10 mb-8">
+          <div className="pb-8 border-b border-klever-border/10 mb-8">
             <span className="text-xs uppercase tracking-widest text-klever-gold-primary font-mono block mb-1">
               {t('shop.checkout.tagline')}
             </span>
-            <h1 className="text-2xl md:text-3xl font-serif text-white font-light">
+            <h1 className="text-2xl md:text-3xl font-serif text-klever-text-primary dark:text-white font-light">
               {t('shop.checkout.title')}
             </h1>
             <p className="text-xs text-klever-text-secondary mt-1">
@@ -134,9 +134,9 @@ export default function CheckoutPage() {
               )}
 
               {/* Personal Info */}
-              <div className="bg-klever-surface/40 border border-white/10 p-5 rounded-sm space-y-4">
-                <h3 className="text-sm font-serif text-white flex items-center gap-2">
-                  <span className="w-5 h-5 rounded-full bg-klever-gold-primary text-klever-void text-[11px] font-mono flex items-center justify-center font-bold">1</span>
+              <div className="bg-klever-surface border border-klever-border/10 p-5 rounded-sm space-y-4">
+                <h3 className="text-sm font-serif text-klever-text-primary flex items-center gap-2">
+                  <span className="w-5 h-5 rounded-full bg-klever-gold-primary text-klever-text-dark text-[11px] font-mono flex items-center justify-center font-bold">1</span>
                   {t('shop.checkout.step1Title')}
                 </h3>
 
@@ -153,7 +153,7 @@ export default function CheckoutPage() {
                       value={buyer.firstName}
                       onChange={handleInputChange}
                       placeholder={t('shop.checkout.firstNamePlaceholder')}
-                      className="w-full bg-white/5 border border-white/10 rounded px-3 py-2 text-xs text-white placeholder-klever-text-muted focus:outline-none focus:border-klever-gold-primary"
+                      className="w-full bg-klever-primary/50 border border-klever-border/15 rounded px-3 py-2 text-xs text-klever-text-primary placeholder-klever-text-muted focus:outline-none focus:border-klever-gold-primary transition-colors"
                     />
                   </div>
                   <div>
@@ -168,7 +168,7 @@ export default function CheckoutPage() {
                       value={buyer.lastName}
                       onChange={handleInputChange}
                       placeholder={t('shop.checkout.lastNamePlaceholder')}
-                      className="w-full bg-white/5 border border-white/10 rounded px-3 py-2 text-xs text-white placeholder-klever-text-muted focus:outline-none focus:border-klever-gold-primary"
+                      className="w-full bg-klever-primary/50 border border-klever-border/15 rounded px-3 py-2 text-xs text-klever-text-primary placeholder-klever-text-muted focus:outline-none focus:border-klever-gold-primary transition-colors"
                     />
                   </div>
                 </div>
@@ -186,7 +186,7 @@ export default function CheckoutPage() {
                       value={buyer.email}
                       onChange={handleInputChange}
                       placeholder={t('shop.checkout.emailPlaceholder')}
-                      className="w-full bg-white/5 border border-white/10 rounded px-3 py-2 text-xs text-white placeholder-klever-text-muted focus:outline-none focus:border-klever-gold-primary"
+                      className="w-full bg-klever-primary/50 border border-klever-border/15 rounded px-3 py-2 text-xs text-klever-text-primary placeholder-klever-text-muted focus:outline-none focus:border-klever-gold-primary transition-colors"
                     />
                   </div>
                   <div>
@@ -201,7 +201,7 @@ export default function CheckoutPage() {
                       value={buyer.phone}
                       onChange={handleInputChange}
                       placeholder={t('shop.checkout.phonePlaceholder')}
-                      className="w-full bg-white/5 border border-white/10 rounded px-3 py-2 text-xs text-white placeholder-klever-text-muted focus:outline-none focus:border-klever-gold-primary"
+                      className="w-full bg-klever-primary/50 border border-klever-border/15 rounded px-3 py-2 text-xs text-klever-text-primary placeholder-klever-text-muted focus:outline-none focus:border-klever-gold-primary transition-colors"
                     />
                   </div>
                 </div>
@@ -217,15 +217,15 @@ export default function CheckoutPage() {
                     value={buyer.companyName}
                     onChange={handleInputChange}
                     placeholder={t('shop.checkout.companyPlaceholder')}
-                    className="w-full bg-white/5 border border-white/10 rounded px-3 py-2 text-xs text-white placeholder-klever-text-muted focus:outline-none focus:border-klever-gold-primary"
+                    className="w-full bg-klever-primary/50 border border-klever-border/15 rounded px-3 py-2 text-xs text-klever-text-primary placeholder-klever-text-muted focus:outline-none focus:border-klever-gold-primary transition-colors"
                   />
                 </div>
               </div>
 
               {/* Shipping Address */}
-              <div className="bg-klever-surface/40 border border-white/10 p-5 rounded-sm space-y-4">
-                <h3 className="text-sm font-serif text-white flex items-center gap-2">
-                  <span className="w-5 h-5 rounded-full bg-klever-gold-primary text-klever-void text-[11px] font-mono flex items-center justify-center font-bold">2</span>
+              <div className="bg-klever-surface border border-klever-border/10 p-5 rounded-sm space-y-4">
+                <h3 className="text-sm font-serif text-klever-text-primary flex items-center gap-2">
+                  <span className="w-5 h-5 rounded-full bg-klever-gold-primary text-klever-text-dark text-[11px] font-mono flex items-center justify-center font-bold">2</span>
                   {t('shop.checkout.step2Title')}
                 </h3>
 
@@ -242,7 +242,7 @@ export default function CheckoutPage() {
                       value={buyer.city}
                       onChange={handleInputChange}
                       placeholder={t('shop.checkout.cityPlaceholder')}
-                      className="w-full bg-white/5 border border-white/10 rounded px-3 py-2 text-xs text-white placeholder-klever-text-muted focus:outline-none focus:border-klever-gold-primary"
+                      className="w-full bg-klever-primary/50 border border-klever-border/15 rounded px-3 py-2 text-xs text-klever-text-primary placeholder-klever-text-muted focus:outline-none focus:border-klever-gold-primary transition-colors"
                     />
                   </div>
                   <div>
@@ -257,7 +257,7 @@ export default function CheckoutPage() {
                       value={buyer.district}
                       onChange={handleInputChange}
                       placeholder={t('shop.checkout.districtPlaceholder')}
-                      className="w-full bg-white/5 border border-white/10 rounded px-3 py-2 text-xs text-white placeholder-klever-text-muted focus:outline-none focus:border-klever-gold-primary"
+                      className="w-full bg-klever-primary/50 border border-klever-border/15 rounded px-3 py-2 text-xs text-klever-text-primary placeholder-klever-text-muted focus:outline-none focus:border-klever-gold-primary transition-colors"
                     />
                   </div>
                 </div>
@@ -274,7 +274,7 @@ export default function CheckoutPage() {
                     value={buyer.address}
                     onChange={handleInputChange}
                     placeholder={t('shop.checkout.addressPlaceholder')}
-                    className="w-full bg-white/5 border border-white/10 rounded px-3 py-2 text-xs text-white placeholder-klever-text-muted focus:outline-none focus:border-klever-gold-primary"
+                    className="w-full bg-klever-primary/50 border border-klever-border/15 rounded px-3 py-2 text-xs text-klever-text-primary placeholder-klever-text-muted focus:outline-none focus:border-klever-gold-primary transition-colors"
                   />
                 </div>
 
@@ -289,7 +289,7 @@ export default function CheckoutPage() {
                     value={buyer.orderNote}
                     onChange={handleInputChange}
                     placeholder={t('shop.checkout.orderNotePlaceholder')}
-                    className="w-full bg-white/5 border border-white/10 rounded px-3 py-2 text-xs text-white placeholder-klever-text-muted focus:outline-none focus:border-klever-gold-primary"
+                    className="w-full bg-klever-primary/50 border border-klever-border/15 rounded px-3 py-2 text-xs text-klever-text-primary placeholder-klever-text-muted focus:outline-none focus:border-klever-gold-primary transition-colors"
                   />
                 </div>
               </div>
@@ -297,27 +297,27 @@ export default function CheckoutPage() {
 
             {/* Right: Order Summary & Shopier Pay CTA */}
             <div className="lg:col-span-5 space-y-5">
-              <div className="bg-klever-surface/60 border border-white/10 p-5 rounded-sm sticky top-24">
-                <h3 className="text-sm font-serif text-white pb-3 border-b border-white/10 mb-4">
+              <div className="bg-klever-surface border border-klever-border/10 p-5 rounded-sm sticky top-24">
+                <h3 className="text-sm font-serif text-klever-text-primary pb-3 border-b border-klever-border/10 mb-4">
                   {t('shop.checkout.summaryTitle', { count: cart.length })}
                 </h3>
 
                 {/* Items preview */}
-                <div className="space-y-3 max-h-60 overflow-y-auto pr-1 pb-3 border-b border-white/10">
+                <div className="space-y-3 max-h-60 overflow-y-auto pr-1 pb-3 border-b border-klever-border/10">
                   {cart.map((item) => (
                     <div key={item.id} className="flex gap-3 text-xs">
                       <img
                         src={item.imageUrl}
                         alt={item.title}
-                        className="w-12 h-14 object-cover rounded bg-klever-void flex-shrink-0"
+                        className="w-12 h-14 object-cover rounded bg-klever-surface border border-klever-border/10 flex-shrink-0"
                       />
                       <div className="flex-1 min-w-0">
-                        <p className="font-serif text-white truncate">{item.title}</p>
+                        <p className="font-serif text-klever-text-primary truncate">{item.title}</p>
                         <p className="text-[11px] text-klever-text-muted">
                           {t('shop.checkout.itemQuantity', { count: item.quantity })}{' '}
                           {item.variant?.size && `• ${item.variant.size}`}
                         </p>
-                        <p className="font-mono text-white text-xs font-semibold mt-0.5">
+                        <p className="font-mono text-klever-text-primary text-xs font-semibold mt-0.5">
                           {(item.price * item.quantity).toLocaleString('tr-TR')} ₺
                         </p>
                       </div>
@@ -326,22 +326,22 @@ export default function CheckoutPage() {
                 </div>
 
                 {/* Costs */}
-                <div className="py-4 space-y-2 text-xs border-b border-white/10">
+                <div className="py-4 space-y-2 text-xs border-b border-klever-border/10">
                   <div className="flex justify-between text-klever-text-secondary">
                     <span>{t('shop.cart.subtotal')}</span>
-                    <span className="font-mono text-white">{subtotal.toLocaleString('tr-TR')} ₺</span>
+                    <span className="font-mono text-klever-text-primary">{subtotal.toLocaleString('tr-TR')} ₺</span>
                   </div>
                   <div className="flex justify-between text-klever-text-secondary">
                     <span>{t('shop.cart.shipping')}</span>
-                    <span className="font-mono text-white">
+                    <span className="font-mono text-klever-text-primary">
                       {shippingCost === 0 ? (
-                        <span className="text-emerald-400">{t('shop.cart.free')}</span>
+                        <span className="text-emerald-500 font-semibold">{t('shop.cart.free')}</span>
                       ) : (
                         `${shippingCost.toLocaleString('tr-TR')} ₺`
                       )}
                     </span>
                   </div>
-                  <div className="flex justify-between text-sm font-semibold text-white pt-2 border-t border-white/5">
+                  <div className="flex justify-between text-sm font-semibold text-klever-text-primary pt-2 border-t border-klever-border/10">
                     <span>{t('shop.checkout.totalToPay')}</span>
                     <span className="font-mono text-klever-gold-primary text-lg">
                       {totalAmount.toLocaleString('tr-TR')} ₺
@@ -351,7 +351,7 @@ export default function CheckoutPage() {
 
                 {/* Shopier Trust & Redirect Notice */}
                 <div className="py-4 space-y-3">
-                  <div className="flex items-start gap-2.5 p-3 rounded bg-white/[0.03] border border-white/5 text-[11px] text-klever-text-secondary">
+                  <div className="flex items-start gap-2.5 p-3 rounded bg-klever-primary/40 border border-klever-border/10 text-[11px] text-klever-text-secondary">
                     <LockClosedIcon className="w-4 h-4 text-klever-gold-primary flex-shrink-0 mt-0.5" />
                     <span>
                       <Trans
@@ -367,7 +367,7 @@ export default function CheckoutPage() {
                     className="btn-primary w-full !py-4 flex items-center justify-center gap-2 text-xs tracking-widest uppercase font-bold shadow-lg disabled:opacity-50"
                   >
                     {loading ? (
-                      <div className="w-4 h-4 border-2 border-klever-void border-t-transparent rounded-full animate-spin" />
+                      <div className="w-4 h-4 border-2 border-klever-text-dark border-t-transparent rounded-full animate-spin" />
                     ) : (
                       <>
                         <span>{t('shop.checkout.payButton')}</span>

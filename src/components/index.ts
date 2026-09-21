@@ -11,6 +11,7 @@ import AboutSection from './AboutSection';
 import NotFound from './NotFound';
 import InspirationSection from './InspirationSection';
 import ReadingProgress from './ReadingProgress';
+import ThemeToggle from './ThemeToggle';
 
 export {
     NavbarComponent,
@@ -25,5 +26,6 @@ export {
     RefSlider,
     AboutSection,
     NotFound,
-    ReadingProgress
+    ReadingProgress,
+    ThemeToggle
 }

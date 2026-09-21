@@ -13,7 +13,7 @@ function SectorsSection() {
     ];
 
     return (
-        <section className="bg-klever-primary section-padding relative overflow-hidden" id="sectors">
+        <section className="bg-klever-primary section-padding relative overflow-hidden transition-colors duration-300" id="sectors">
             <div className="container-max px-5 md:px-8 lg:px-20 relative z-10">
                 <div className="flex flex-col lg:flex-row gap-16 lg:gap-24">
                     {/* Sidebar Label */}
@@ -30,7 +30,7 @@ function SectorsSection() {
                     {/* Grid */}
                     <div className="lg:w-3/4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-1">
                         {sectors.map((sec) => (
-                            <div key={sec.id} className="group p-8 border border-white/5 bg-klever-surface hover:bg-white/5 transition-all duration-500 relative overflow-hidden">
+                            <div key={sec.id} className="group p-8 border border-klever-border/10 bg-klever-surface hover:border-klever-gold-primary/40 transition-all duration-500 relative overflow-hidden">
                                 <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 text-4xl grayscale transition-all">
                                     {sec.icon}
                                 </div>

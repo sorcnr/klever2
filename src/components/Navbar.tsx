@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Link, useNavigate } from 'react-router-dom';
 import { Bars3Icon, XMarkIcon, ShoppingBagIcon } from "@heroicons/react/24/outline";
 import { useCart } from '../context/CartContext';
+import ThemeToggle from './ThemeToggle';
 
 const LANGUAGES = [
     { code: 'en', label: 'EN' },
@@ -52,7 +53,7 @@ function NavbarComponent() {
 
     return (
         <nav 
-            className={`fixed top-0 left-0 w-full z-[100] transition-all duration-300 h-16 flex items-center border-b border-white/5 ${
+            className={`fixed top-0 left-0 w-full z-[100] transition-all duration-300 h-16 flex items-center border-b border-klever-border/10 ${
                 isMenuOpen 
                     ? 'bg-klever-void' 
                     : scrolled 
@@ -70,7 +71,7 @@ function NavbarComponent() {
                 </Link>
 
                 {/* Desktop Navigation */}
-                <div className="hidden lg:flex items-center gap-12">
+                <div className="hidden lg:flex items-center gap-10">
                     <ul className="flex items-center gap-8">
                         {navLinks.map((link) => (
                             <li key={link.id}>
@@ -95,7 +96,7 @@ function NavbarComponent() {
                     </ul>
 
                     {/* Language Switcher */}
-                    <div className="flex items-center gap-4 border-l border-white/10 pl-8">
+                    <div className="flex items-center gap-4 border-l border-klever-border/10 pl-6">
                         {LANGUAGES.map((lang) => (
                           <button
                             key={lang.code}
@@ -112,6 +113,11 @@ function NavbarComponent() {
                             {lang.label}
                           </button>
                         ))}
+                    </div>
+
+                    {/* Theme Switcher */}
+                    <div className="flex items-center border-l border-klever-border/10 pl-5">
+                        <ThemeToggle />
                     </div>
 
                     {/* Cart Trigger */}
@@ -138,7 +144,8 @@ function NavbarComponent() {
                 </div>
 
                 {/* Mobile Menu & Cart */}
-                <div className="flex items-center gap-2 lg:hidden">
+                <div className="flex items-center gap-1 lg:hidden">
+                    <ThemeToggle />
                     <button
                         onClick={() => setIsCartOpen(true)}
                         className="relative p-2 text-klever-text-primary hover:text-klever-gold-primary transition-colors"
@@ -188,26 +195,30 @@ function NavbarComponent() {
                         ))}
                     </ul>
                     
-                    <div className="flex flex-wrap gap-4 pt-4 border-t border-white/10">
-                        {LANGUAGES.map((lang) => (
-                          <button
-                            key={lang.code}
-                            type="button"
-                            aria-label={`Language: ${lang.label}`}
-                            aria-pressed={i18n.resolvedLanguage === lang.code}
-                            onClick={() => {
-                                i18n.changeLanguage(lang.code);
-                                setIsMenuOpen(false);
-                            }}
-                            className={`text-xs tracking-widest ${
-                              i18n.resolvedLanguage === lang.code 
-                                ? 'text-klever-gold-primary' 
-                                : 'text-klever-text-muted'
-                            }`}
-                          >
-                            {lang.label}
-                          </button>
-                        ))}
+                    <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-klever-border/10">
+                        <div className="flex flex-wrap gap-4">
+                            {LANGUAGES.map((lang) => (
+                              <button
+                                key={lang.code}
+                                type="button"
+                                aria-label={`Language: ${lang.label}`}
+                                aria-pressed={i18n.resolvedLanguage === lang.code}
+                                onClick={() => {
+                                    i18n.changeLanguage(lang.code);
+                                    setIsMenuOpen(false);
+                                }}
+                                className={`text-xs tracking-widest ${
+                                  i18n.resolvedLanguage === lang.code 
+                                    ? 'text-klever-gold-primary' 
+                                    : 'text-klever-text-muted'
+                                }`}
+                              >
+                                {lang.label}
+                              </button>
+                            ))}
+                        </div>
+
+                        <ThemeToggle showLabel className="border border-klever-border/15 px-3 py-1.5" />
                     </div>
 
                     <button 

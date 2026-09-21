@@ -102,7 +102,7 @@ export default function ProductDetailPage() {
   if (!product) {
     return (
       <div className="min-h-screen bg-klever-primary flex flex-col items-center justify-center p-5 text-center">
-        <h1 className="text-2xl font-serif text-white mb-2">{t('shop.detail.notFoundTitle')}</h1>
+        <h1 className="text-2xl font-serif text-klever-text-primary dark:text-white mb-2">{t('shop.detail.notFoundTitle')}</h1>
         <p className="text-sm text-klever-text-secondary mb-6">
           {t('shop.detail.notFoundDesc')}
         </p>
@@ -130,14 +130,14 @@ export default function ProductDetailPage() {
   const sizes = ['Standart', 'S', 'M', 'L', 'XL'];
 
   return (
-    <div className="min-h-screen bg-klever-primary text-klever-text-primary pt-24 pb-24">
+    <div className="min-h-screen bg-klever-primary text-klever-text-primary pt-24 pb-24 transition-colors duration-300">
       {/* Breadcrumb */}
       <div className="container-max px-5 md:px-8 lg:px-20 py-4 text-xs font-mono text-klever-text-muted flex items-center gap-2">
-        <Link to="/" className="hover:text-white transition-colors">
+        <Link to="/" className="hover:text-klever-text-primary transition-colors">
           {t('shop.nav.home')}
         </Link>
         <span>/</span>
-        <Link to="/shop" className="hover:text-white transition-colors">
+        <Link to="/shop" className="hover:text-klever-text-primary transition-colors">
           {t('Nav.shop')}
         </Link>
         <span>/</span>
@@ -153,7 +153,7 @@ export default function ProductDetailPage() {
 
           {/* Right Column - Product Info & Actions */}
           <div className="lg:col-span-6 flex flex-col">
-            <div className="pb-6 border-b border-white/10">
+            <div className="pb-6 border-b border-klever-border/10">
               <span className="text-xs uppercase tracking-widest text-klever-gold-primary font-mono block mb-2">
                 {product.category === 'kitchen' && t('shop.categories.kitchen')}
                 {product.category === 'hotel' && t('shop.categories.hotel')}
@@ -161,12 +161,12 @@ export default function ProductDetailPage() {
                 {product.category === 'corporate' && t('shop.categories.corporate')}
               </span>
 
-              <h1 className="text-2xl md:text-3xl font-serif text-white font-light tracking-tight leading-snug mb-3">
+              <h1 className="text-2xl md:text-3xl font-serif text-klever-text-primary dark:text-white font-light tracking-tight leading-snug mb-3">
                 {product.title}
               </h1>
 
               <div className="flex items-baseline gap-3">
-                <span className="text-2xl md:text-3xl font-mono font-semibold text-white">
+                <span className="text-2xl md:text-3xl font-mono font-semibold text-klever-text-primary dark:text-white">
                   {product.price.toLocaleString('tr-TR')} ₺
                 </span>
                 <span className="text-xs text-klever-text-muted font-mono">
@@ -180,7 +180,7 @@ export default function ProductDetailPage() {
             {/* Customization / Min Order Notice */}
             <div className="py-4 space-y-2">
               {product.customizable && (
-                <div className="p-3 bg-[#22211C] border border-klever-gold-primary/20 rounded text-xs text-amber-200/90 flex items-center gap-2">
+                <div className="p-3 bg-klever-surface border border-klever-gold-primary/30 rounded text-xs text-amber-500 flex items-center gap-2">
                   <SparklesIcon className="w-4 h-4 text-klever-gold-primary flex-shrink-0" />
                   <span>
                     <strong>{t('shop.detail.customizationTitle')}</strong>{' '}
@@ -190,7 +190,7 @@ export default function ProductDetailPage() {
               )}
 
               {minOrder > 1 && (
-                <div className="p-3 bg-white/5 border border-white/10 rounded text-xs text-klever-text-secondary flex items-center gap-2">
+                <div className="p-3 bg-klever-surface border border-klever-border/10 rounded text-xs text-klever-text-secondary flex items-center gap-2">
                   <ShieldCheckIcon className="w-4 h-4 text-klever-gold-primary flex-shrink-0" />
                   <span>
                     <Trans
@@ -204,7 +204,7 @@ export default function ProductDetailPage() {
             </div>
 
             {/* Variant Selector */}
-            <div className="py-4 border-t border-white/10">
+            <div className="py-4 border-t border-klever-border/10">
               <span id="size-selector-label" className="text-xs uppercase tracking-wider text-klever-text-muted font-mono block mb-2">
                 {t('shop.detail.sizeSelect')}
               </span>
@@ -221,8 +221,8 @@ export default function ProductDetailPage() {
                     onClick={() => setSelectedSize(s)}
                     className={`px-4 py-2 text-xs font-mono rounded border transition-all ${
                       selectedSize === s
-                        ? 'bg-klever-gold-primary text-klever-void border-klever-gold-primary font-semibold'
-                        : 'bg-white/5 text-klever-text-secondary border-white/10 hover:border-white/30'
+                        ? 'bg-klever-gold-primary text-klever-text-dark border-klever-gold-primary font-semibold'
+                        : 'bg-klever-surface text-klever-text-secondary border-klever-border/15 hover:border-klever-gold-primary/40'
                     }`}
                   >
                     {s === 'Standart' ? t('shop.detail.standardSize') : s}
@@ -232,29 +232,29 @@ export default function ProductDetailPage() {
             </div>
 
             {/* Quantity Stepper */}
-            <div className="py-4 border-t border-white/10">
+            <div className="py-4 border-t border-klever-border/10">
               <span id="quantity-stepper-label" className="text-xs uppercase tracking-wider text-klever-text-muted font-mono block mb-2">
                 {t('shop.detail.quantity')}
               </span>
               <div className="flex items-center gap-4">
-                <div className="flex items-center border border-white/20 rounded bg-white/5 overflow-hidden">
+                <div className="flex items-center border border-klever-border/20 rounded bg-klever-surface overflow-hidden">
                   <button
                     type="button"
                     aria-label={t('shop.detail.decreaseQuantity', 'Miktarı Azalt')}
                     onClick={() => setQuantity((q) => Math.max(minOrder, q - (minOrder > 1 ? minOrder : 1)))}
                     disabled={quantity <= minOrder}
-                    className="px-4 py-2 text-sm text-klever-text-secondary hover:text-white disabled:opacity-30 disabled:cursor-not-allowed hover:bg-white/10"
+                    className="px-4 py-2 text-sm text-klever-text-secondary hover:text-klever-text-primary disabled:opacity-30 disabled:cursor-not-allowed hover:bg-klever-elevated/40"
                   >
                     -
                   </button>
-                  <span className="px-4 py-2 text-sm font-mono font-medium text-white min-w-[50px] text-center">
+                  <span className="px-4 py-2 text-sm font-mono font-medium text-klever-text-primary min-w-[50px] text-center">
                     {quantity}
                   </span>
                   <button
                     type="button"
                     aria-label={t('shop.detail.increaseQuantity', 'Miktarı Artır')}
                     onClick={() => setQuantity((q) => q + (minOrder > 1 ? minOrder : 1))}
-                    className="px-4 py-2 text-sm text-klever-text-secondary hover:text-white hover:bg-white/10"
+                    className="px-4 py-2 text-sm text-klever-text-secondary hover:text-klever-text-primary hover:bg-klever-elevated/40"
                   >
                     +
                   </button>
@@ -262,7 +262,7 @@ export default function ProductDetailPage() {
 
                 <div className="text-xs text-klever-text-muted font-mono">
                   {t('shop.detail.total')}{' '}
-                  <strong className="text-white">
+                  <strong className="text-klever-text-primary">
                     {(product.price * (quantity / (minOrder > 1 ? minOrder : 1))).toLocaleString('tr-TR')} ₺
                   </strong>
                 </div>
@@ -270,7 +270,7 @@ export default function ProductDetailPage() {
             </div>
 
             {/* CTAs */}
-            <div className="pt-6 border-t border-white/10 flex flex-col sm:flex-row gap-3">
+            <div className="pt-6 border-t border-klever-border/10 flex flex-col sm:flex-row gap-3">
               <button
                 onClick={handleAddToCart}
                 className="flex-1 btn-primary !py-3.5 flex items-center justify-center gap-2 text-xs tracking-widest uppercase font-semibold"
@@ -297,25 +297,25 @@ export default function ProductDetailPage() {
             </div>
 
             {/* Trust Badges */}
-            <div className="grid grid-cols-3 gap-3 mt-8 pt-6 border-t border-white/5 text-[11px] text-klever-text-muted">
-              <div className="flex flex-col items-center text-center p-3 rounded bg-white/[0.02]">
+            <div className="grid grid-cols-3 gap-3 mt-8 pt-6 border-t border-klever-border/10 text-[11px] text-klever-text-muted">
+              <div className="flex flex-col items-center text-center p-3 rounded bg-klever-surface border border-klever-border/10">
                 <TruckIcon className="w-5 h-5 text-klever-gold-primary mb-1.5" />
                 <span>{t('shop.detail.trustShipping')}</span>
               </div>
-              <div className="flex flex-col items-center text-center p-3 rounded bg-white/[0.02]">
+              <div className="flex flex-col items-center text-center p-3 rounded bg-klever-surface border border-klever-border/10">
                 <ShieldCheckIcon className="w-5 h-5 text-klever-gold-primary mb-1.5" />
                 <span>{t('shop.detail.trustSecure')}</span>
               </div>
-              <div className="flex flex-col items-center text-center p-3 rounded bg-white/[0.02]">
+              <div className="flex flex-col items-center text-center p-3 rounded bg-klever-surface border border-klever-border/10">
                 <ArrowPathIcon className="w-5 h-5 text-klever-gold-primary mb-1.5" />
                 <span>{t('shop.detail.trustQuality')}</span>
               </div>
             </div>
 
             {/* Specs & Description Section */}
-            <div className="mt-8 pt-8 border-t border-white/10 space-y-6">
+            <div className="mt-8 pt-8 border-t border-klever-border/10 space-y-6">
               <div>
-                <h3 className="text-sm font-serif text-white mb-2">
+                <h3 className="text-sm font-serif text-klever-text-primary mb-2">
                   {t('shop.detail.descriptionTitle')}
                 </h3>
                 <p className="text-xs text-klever-text-secondary leading-relaxed whitespace-pre-line">
@@ -325,7 +325,7 @@ export default function ProductDetailPage() {
 
               {product.specs && product.specs.length > 0 && (
                 <div>
-                  <h3 className="text-sm font-serif text-white mb-2">
+                  <h3 className="text-sm font-serif text-klever-text-primary mb-2">
                     {t('shop.detail.specsTitle')}
                   </h3>
                   <ul className="space-y-1.5 text-xs text-klever-text-secondary">

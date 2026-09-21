@@ -13,7 +13,7 @@ function AboutSection() {
     ];
 
     return (
-        <section className="bg-klever-primary section-padding relative overflow-hidden" id="about">
+        <section className="bg-klever-primary section-padding relative overflow-hidden transition-colors duration-300" id="about">
             <div className="container-max px-5 md:px-8 lg:px-20">
                 {/* ── About Content ── */}
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-24 mb-24 lg:mb-32">
@@ -47,11 +47,11 @@ function AboutSection() {
                 {/* ── Team Grid ── */}
                 <div>
                     <div className="flex items-center gap-6 mb-16">
-                        <div className="h-[1px] flex-1 bg-white/10"></div>
+                        <div className="h-[1px] flex-1 bg-klever-border/10"></div>
                         <h3 className="text-[11px] uppercase tracking-[0.2em] text-klever-text-muted font-medium">
                             {t("about.team_title")}
                         </h3>
-                        <div className="h-[1px] flex-1 bg-white/10"></div>
+                        <div className="h-[1px] flex-1 bg-klever-border/10"></div>
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-12 lg:gap-16 max-w-3xl mx-auto">

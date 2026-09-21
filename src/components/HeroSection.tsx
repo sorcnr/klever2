@@ -5,7 +5,7 @@ function HeroSection() {
     const { t } = useTranslation();
 
     return (
-        <section className="relative min-h-[85vh] bg-klever-primary flex flex-col lg:flex-row overflow-hidden" id="hero">
+        <section className="relative min-h-[85vh] bg-klever-primary flex flex-col lg:flex-row overflow-hidden transition-colors duration-300" id="hero">
             {/* Left Content */}
             <div className="flex-1 flex flex-col justify-center px-5 md:px-8 lg:px-20 py-16 lg:py-0 z-10">
                 <div className="max-w-[540px] animate-in fade-in slide-in-from-left-8 duration-700">

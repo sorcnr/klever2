@@ -11,14 +11,14 @@ function StatBand() {
     ];
 
     return (
-        <section className="bg-klever-gold-primary py-5 lg:py-6 relative z-10">
+        <section className="bg-klever-gold-primary py-5 lg:py-6 relative z-10 transition-colors duration-300">
             <div className="container-max px-5 md:px-8 lg:px-20">
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-y-6 md:gap-y-0 text-klever-primary">
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-y-6 md:gap-y-0 text-klever-text-dark">
                     {stats.map((stat, index) => (
                         <div 
                             key={index} 
                             className={`flex flex-col items-center md:items-start px-4 ${
-                                index !== stats.length - 1 ? 'md:border-r border-klever-primary/20' : ''
+                                index !== stats.length - 1 ? 'md:border-r border-klever-text-dark/20' : ''
                             }`}
                         >
                             <span className="text-xl lg:text-2xl font-medium mb-1">

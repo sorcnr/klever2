@@ -56,7 +56,7 @@ function App() {
         <CartProvider>
             <ScrollRestoration />
             <ScrollToAnchor />
-            <div className="flex flex-col min-h-screen bg-klever-primary select-none selection:bg-klever-gold-primary selection:text-klever-primary">
+            <div className="flex flex-col min-h-screen bg-klever-primary text-klever-text-primary select-none selection:bg-klever-gold-primary selection:text-klever-primary transition-colors duration-300">
                 <NavbarComponent />
                 
                 <div className="flex-1 mt-16">

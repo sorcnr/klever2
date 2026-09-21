@@ -18,7 +18,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
   const secondaryImage = images[1];
 
   return (
-    <div className="group flex flex-col bg-klever-surface/40 border border-white/5 hover:border-klever-gold-primary/40 transition-all duration-300 rounded-sm overflow-hidden">
+    <div className="group flex flex-col bg-klever-surface border border-klever-border/10 hover:border-klever-gold-primary/40 transition-all duration-300 rounded-sm overflow-hidden shadow-sm">
       {/* Image Area with Secondary Image Crossfade */}
       <Link
         to={`/shop/${product.slug.current}`}
@@ -77,7 +77,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
       </Link>
 
       {/* Info Area */}
-      <div className="p-4 flex-1 flex flex-col justify-between bg-klever-surface/20">
+      <div className="p-4 flex-1 flex flex-col justify-between bg-klever-surface">
         <div>
           <span className="text-[10px] uppercase tracking-widest text-klever-gold-primary font-mono block mb-1">
             {product.category === 'kitchen' && t('shop.categories.kitchen')}
@@ -100,12 +100,12 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
         </div>
 
         {/* Price and CTA */}
-        <div className="mt-4 pt-3 border-t border-white/5 flex items-center justify-between gap-2">
+        <div className="mt-4 pt-3 border-t border-klever-border/10 flex items-center justify-between gap-2">
           <div>
             <span className="text-xs text-klever-text-muted block text-[10px] uppercase font-mono">
               {t('shop.product.price')}
             </span>
-            <span className="text-base font-semibold font-mono text-white">
+            <span className="text-base font-semibold font-mono text-klever-text-primary">
               {product.price.toLocaleString('tr-TR')} ₺
             </span>
           </div>
@@ -113,7 +113,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
           <button
             onClick={() => addItem(product, product.minOrder || 1)}
             aria-label={t('shop.product.addToCart')}
-            className="p-2.5 rounded bg-white/5 hover:bg-klever-gold-primary hover:text-klever-void text-klever-text-primary border border-white/10 hover:border-klever-gold-primary transition-all duration-200 flex items-center justify-center gap-1 text-xs font-medium"
+            className="p-2.5 rounded bg-klever-elevated/40 hover:bg-klever-gold-primary hover:text-klever-void text-klever-text-primary border border-klever-border/15 hover:border-klever-gold-primary transition-all duration-200 flex items-center justify-center gap-1 text-xs font-medium"
             title={t('shop.product.addToCart')}
           >
             <ShoppingBagIcon className="w-4 h-4" />
