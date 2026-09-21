@@ -154,12 +154,12 @@ export default function BlogIndex() {
 
       {/* ── Sticky Category Filter ── */}
       <div className="sticky top-16 z-40 bg-klever-primary/95 backdrop-blur-md border-b border-white/[0.06]">
-        <div className="container-max px-5 md:px-8 lg:px-20 py-3 md:py-3.5 flex items-center justify-between gap-4">
-          <div className="relative w-full lg:w-auto -mx-5 px-5 lg:mx-0 lg:px-0 overflow-hidden">
+        <div className="container-max px-0 md:px-8 lg:px-20 py-2.5 md:py-3.5 flex items-center justify-between gap-4">
+          <div className="relative w-full overflow-hidden">
             {/* Right Fade Mask for mobile scroll hint */}
-            <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-12 bg-gradient-to-l from-klever-primary via-klever-primary/80 to-transparent z-10 lg:hidden" />
+            <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-10 bg-gradient-to-l from-klever-primary via-klever-primary/80 to-transparent z-10 lg:hidden" />
 
-            <div className="flex items-center gap-2 overflow-x-auto no-scrollbar py-1 scroll-smooth">
+            <div className="flex items-center gap-2 overflow-x-auto no-scrollbar py-1 px-5 md:px-0 scroll-smooth">
               {categories.map((cat) => {
                 const isSelected = selectedCategory === cat;
                 return (
@@ -183,8 +183,8 @@ export default function BlogIndex() {
                   </button>
                 );
               })}
-              {/* Spacer so the last item isn't clipped against the fade mask */}
-              <div className="w-8 flex-shrink-0 lg:hidden" aria-hidden="true" />
+              {/* Spacer so the last item can be scrolled cleanly into view */}
+              <div className="w-6 flex-shrink-0 lg:hidden" aria-hidden="true" />
             </div>
           </div>
 
