@@ -3,13 +3,19 @@ import { urlFor } from './sanity';
 
 const SITE_URL = 'https://www.klevertextile.com';
 const SITE_NAME = 'Klever Textile';
-const SITE_LOGO = `${SITE_URL}/favicon-32x32.png`;
+const HIGH_RES_LOGO = `${SITE_URL}/android-chrome-512x512.png`;
 
-interface BlogSeoProps {
+const DEFAULT_TITLE = 'KLEVER - Luxury Staff Uniforms, Hospitality & Corporate Apparel';
+const DEFAULT_DESC =
+  'Klever specializes in bespoke hospitality uniforms, luxury hotel staff attire, and premium corporate clothing tailored with artisanal craftsmanship.';
+const DEFAULT_CANONICAL = `${SITE_URL}/`;
+const DEFAULT_IMAGE = `${SITE_URL}/og-image.png`;
+
+interface BlogListSeoProps {
   type: 'blog-list';
 }
 
-interface PostSeoProps {
+interface BlogPostSeoProps {
   type: 'blog-post';
   title: string;
   description?: string;
@@ -22,7 +28,7 @@ interface PostSeoProps {
   categories?: { title: string }[];
 }
 
-type SeoProps = BlogSeoProps | PostSeoProps;
+export type SeoProps = BlogListSeoProps | BlogPostSeoProps;
 
 function setMeta(name: string, content: string, isProperty = false) {
   const attr = isProperty ? 'property' : 'name';
@@ -59,13 +65,27 @@ function injectJsonLd(id: string, data: object) {
   document.head.appendChild(script);
 }
 
+/**
+ * Ensures title doesn't contain duplicated brand names like "Title - Klever — Klever Textile"
+ */
+function formatTitle(title: string): string {
+  const trimmed = title.trim();
+  if (trimmed.toLowerCase().includes('klever')) {
+    return trimmed;
+  }
+  return `${trimmed} — ${SITE_NAME}`;
+}
+
 export function useSeo(props: SeoProps) {
+  const serialized = JSON.stringify(props);
+
   useEffect(() => {
     if (props.type === 'blog-list') {
-      const title = `Blog — ${SITE_NAME}`;
-      const description = 'Klever Textile blogu: personel giyim, üniforma tasarımı ve kumaş dünyasından güncel içerikler.';
+      const title = formatTitle('Blog');
+      const description =
+        'Klever Textile Journal: insights into luxury hospitality uniforms, bespoke tailoring trends, and high-performance textile innovations.';
       const url = `${SITE_URL}/blog`;
-      const image = `${SITE_URL}/og-image.png`;
+      const image = DEFAULT_IMAGE;
 
       document.title = title;
       setMeta('description', description);
@@ -78,8 +98,11 @@ export function useSeo(props: SeoProps) {
       setMeta('og:description', description, true);
       setMeta('og:url', url, true);
       setMeta('og:image', image, true);
+      setMeta('og:image:width', '1200', true);
+      setMeta('og:image:height', '630', true);
       setMeta('og:site_name', SITE_NAME, true);
-      setMeta('og:locale', 'tr_TR', true);
+      setMeta('og:locale', 'en_US', true);
+      setMeta('og:locale:alternate', 'tr_TR', true);
 
       // Twitter Card
       setMeta('twitter:card', 'summary_large_image');
@@ -87,7 +110,7 @@ export function useSeo(props: SeoProps) {
       setMeta('twitter:description', description);
       setMeta('twitter:image', image);
 
-      // JSON-LD: Blog (CollectionPage)
+      // JSON-LD: CollectionPage
       injectJsonLd('json-ld-page', {
         '@context': 'https://schema.org',
         '@type': 'CollectionPage',
@@ -97,11 +120,14 @@ export function useSeo(props: SeoProps) {
         publisher: {
           '@type': 'Organization',
           name: SITE_NAME,
-          logo: { '@type': 'ImageObject', url: SITE_LOGO },
+          logo: { '@type': 'ImageObject', url: HIGH_RES_LOGO },
         },
       });
 
-      return () => removeScript('json-ld-page');
+      return () => {
+        removeScript('json-ld-page');
+        resetToDefaultSeo();
+      };
     }
 
     if (props.type === 'blog-post') {
@@ -117,12 +143,16 @@ export function useSeo(props: SeoProps) {
         categories = [],
       } = props;
 
-      const pageTitle = `${title} — ${SITE_NAME}`;
+      const pageTitle = formatTitle(title);
       const url = `${SITE_URL}/blog/${slug}`;
       const imageUrl =
         mainImage && urlFor(mainImage)
-          ? urlFor(mainImage)!.width(1200).height(630).fit('crop').url()
-          : `${SITE_URL}/og-image.png`;
+          ? urlFor(mainImage)!.width(1200).height(630).fit('crop').auto('format').url()
+          : DEFAULT_IMAGE;
+
+      // Detect language (existing Sanity blog posts are Turkish)
+      const isTurkish = /[çğıöşüÇĞİÖŞÜ]/.test(title + description);
+      const locale = isTurkish ? 'tr_TR' : 'en_US';
 
       // --- Core ---
       document.title = pageTitle;
@@ -134,14 +164,14 @@ export function useSeo(props: SeoProps) {
 
       // --- Open Graph (article) ---
       setMeta('og:type', 'article', true);
-      setMeta('og:title', title, true);
+      setMeta('og:title', pageTitle, true);
       setMeta('og:description', description, true);
       setMeta('og:url', url, true);
       setMeta('og:image', imageUrl, true);
       setMeta('og:image:width', '1200', true);
       setMeta('og:image:height', '630', true);
       setMeta('og:site_name', SITE_NAME, true);
-      setMeta('og:locale', 'tr_TR', true);
+      setMeta('og:locale', locale, true);
       if (publishedAt) setMeta('article:published_time', publishedAt, true);
       if (updatedAt) setMeta('article:modified_time', updatedAt, true);
       if (authorName) setMeta('article:author', authorName, true);
@@ -149,7 +179,7 @@ export function useSeo(props: SeoProps) {
 
       // --- Twitter Card ---
       setMeta('twitter:card', 'summary_large_image');
-      setMeta('twitter:title', title);
+      setMeta('twitter:title', pageTitle);
       setMeta('twitter:description', description);
       setMeta('twitter:image', imageUrl);
 
@@ -161,6 +191,7 @@ export function useSeo(props: SeoProps) {
         description,
         url,
         image: imageUrl,
+        inLanguage: isTurkish ? 'tr' : 'en',
         datePublished: publishedAt,
         dateModified: updatedAt || publishedAt,
         author: {
@@ -170,7 +201,7 @@ export function useSeo(props: SeoProps) {
         publisher: {
           '@type': 'Organization',
           name: SITE_NAME,
-          logo: { '@type': 'ImageObject', url: SITE_LOGO },
+          logo: { '@type': 'ImageObject', url: HIGH_RES_LOGO },
         },
         mainEntityOfPage: {
           '@type': 'WebPage',
@@ -185,7 +216,7 @@ export function useSeo(props: SeoProps) {
         '@context': 'https://schema.org',
         '@type': 'BreadcrumbList',
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Ana Sayfa', item: SITE_URL },
+          { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
           { '@type': 'ListItem', position: 2, name: 'Blog', item: `${SITE_URL}/blog` },
           { '@type': 'ListItem', position: 3, name: title, item: url },
         ],
@@ -194,7 +225,31 @@ export function useSeo(props: SeoProps) {
       return () => {
         removeScript('json-ld-page');
         removeScript('json-ld-breadcrumb');
+        resetToDefaultSeo();
       };
     }
-  }, [props]);
+  }, [serialized]);
+}
+
+/**
+ * Resets document title and primary meta tags back to the English default baseline
+ * when navigating away from subpages back to home.
+ */
+function resetToDefaultSeo() {
+  document.title = DEFAULT_TITLE;
+  setMeta('description', DEFAULT_DESC);
+  setMeta('robots', 'index, follow');
+  setLink('canonical', DEFAULT_CANONICAL);
+
+  setMeta('og:type', 'website', true);
+  setMeta('og:title', DEFAULT_TITLE, true);
+  setMeta('og:description', DEFAULT_DESC, true);
+  setMeta('og:url', DEFAULT_CANONICAL, true);
+  setMeta('og:image', DEFAULT_IMAGE, true);
+  setMeta('og:locale', 'en_US', true);
+
+  setMeta('twitter:card', 'summary_large_image');
+  setMeta('twitter:title', DEFAULT_TITLE);
+  setMeta('twitter:description', DEFAULT_DESC);
+  setMeta('twitter:image', DEFAULT_IMAGE);
 }

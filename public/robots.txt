@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /studio/
+Disallow: /shop/checkout
+Disallow: /shop/success
+Disallow: /shop/cancel
+
+Sitemap: https://www.klevertextile.com/sitemap.xml

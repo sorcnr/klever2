@@ -32,8 +32,9 @@ const portableTextComponents: PortableTextComponents = {
       return (
         <figure className="my-10 border border-white/[0.04] bg-klever-surface/50 p-1">
           <img
-            src={imageUrl.width(900).url()}
+            src={imageUrl.width(900).auto('format').url()}
             alt={value.alt || ''}
+            loading="lazy"
             className="w-full object-cover"
           />
           {value.caption && (
@@ -263,7 +264,7 @@ export default function BlogPost() {
       <section className="relative w-full h-[60vh] lg:h-[70vh] overflow-hidden bg-klever-elevated">
         {post.mainImage ? (
           <img
-            src={urlFor(post.mainImage)!.width(1600).height(900).url()}
+            src={urlFor(post.mainImage)!.width(1600).height(900).auto('format').url()}
             alt={post.title}
             className="absolute inset-0 w-full h-full object-cover"
           />
@@ -319,8 +320,9 @@ export default function BlogPost() {
             <div className="flex items-center gap-4 pb-8 border-b border-white/5 mb-10">
               {post.authorImage && urlFor(post.authorImage) && (
                 <img
-                  src={urlFor(post.authorImage)!.width(96).height(96).url()}
+                  src={urlFor(post.authorImage)!.width(96).height(96).auto('format').url()}
                   alt={post.authorName}
+                  loading="lazy"
                   className="w-11 h-11 rounded-full object-cover border border-white/10"
                 />
               )}
@@ -472,8 +474,9 @@ export default function BlogPost() {
                   <div className="relative h-56 overflow-hidden bg-klever-elevated">
                     {rPost.mainImage ? (
                       <img
-                        src={urlFor(rPost.mainImage)!.width(600).height(400).url()}
+                        src={urlFor(rPost.mainImage)!.width(600).height(400).auto('format').url()}
                         alt={rPost.title}
+                        loading="lazy"
                         className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                       />
                     ) : (

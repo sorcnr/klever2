@@ -184,7 +184,7 @@ export default function BlogIndex() {
                       <div className="lg:w-[60%] relative overflow-hidden min-h-[300px] lg:min-h-auto">
                         {featured.mainImage ? (
                           <img
-                            src={urlFor(featured.mainImage)!.width(1200).height(800).url()}
+                            src={urlFor(featured.mainImage)!.width(1200).height(800).auto('format').url()}
                             alt={featured.title}
                             className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-[1200ms] ease-out"
                           />
@@ -273,8 +273,9 @@ export default function BlogIndex() {
                           <div className={`relative overflow-hidden bg-klever-elevated ${isLargeCard ? 'h-64 lg:h-80' : 'h-60'}`}>
                             {post.mainImage ? (
                               <img
-                                src={urlFor(post.mainImage)!.width(800).height(500).url()}
+                                src={urlFor(post.mainImage)!.width(800).height(500).auto('format').url()}
                                 alt={post.title}
+                                loading="lazy"
                                 className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-[1000ms] ease-out"
                               />
                             ) : (
