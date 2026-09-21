@@ -315,6 +315,7 @@ export default function CheckoutPage() {
                         <p className="font-serif text-klever-text-primary truncate">{item.title}</p>
                         <p className="text-[11px] text-klever-text-muted">
                           {t('shop.checkout.itemQuantity', { count: item.quantity })}{' '}
+                          {item.variant?.style && <span className="text-klever-gold-primary">[{item.variant.style}] </span>}
                           {item.variant?.size && `• ${item.variant.size}`}
                         </p>
                         <p className="font-mono text-klever-text-primary text-xs font-semibold mt-0.5">

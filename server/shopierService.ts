@@ -80,7 +80,7 @@ export async function createShopierCheckoutSession(
 ): Promise<CheckoutSessionResult> {
   const pat = getEnv('SHOPIER_PAT');
   const shopSlug = getEnv('SHOPIER_SHOP_SLUG') || 'klevertextile';
-  const defaultProductUrl = `https://www.shopier.com/${shopSlug}/50889763`;
+  const defaultProductUrl = `https://www.shopier.com/${shopSlug}/51080291`;
 
   const firstItem = cart && cart[0];
   const directShopierUrl =
@@ -97,7 +97,11 @@ export async function createShopierCheckoutSession(
 
   try {
     const itemsDescription = (cart || [])
-      .map((item) => `${item.quantity}x ${item.title} (${item.variant?.size || 'Standart'})`)
+      .map((item) => {
+        const styleInfo = item.variant?.style ? ` [${item.variant.style}]` : '';
+        const sizeInfo = ` (${item.variant?.size || 'Standart'})`;
+        return `${item.quantity}x ${item.title}${styleInfo}${sizeInfo}`;
+      })
       .join(', ');
 
     const fullDescription = `Sipariş No: ${orderId}\nMüşteri: ${buyer.firstName} ${buyer.lastName} (${buyer.phone})\nAdres: ${buyer.address}, ${buyer.district}/${buyer.city}\nÜrünler: ${itemsDescription}\nNot: ${buyer.orderNote || '-'}`;

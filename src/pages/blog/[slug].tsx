@@ -31,12 +31,12 @@ const portableTextComponents: PortableTextComponents = {
       const imageUrl = urlFor(value);
       if (!imageUrl) return null;
       return (
-        <figure className="my-10 border border-klever-border/10 bg-klever-surface/50 p-1">
+        <figure className="my-10 border border-klever-border/10 bg-klever-surface/50 p-2 md:p-4 text-center">
           <img
-            src={imageUrl.width(900).auto('format').url()}
+            src={imageUrl.width(1000).auto('format').url()}
             alt={value.alt || ''}
             loading="lazy"
-            className="w-full object-cover"
+            className="w-full h-auto max-h-[850px] object-contain mx-auto"
           />
           {value.caption && (
             <figcaption className="mt-3 text-center text-[10px] uppercase tracking-[0.15em] text-klever-text-muted">

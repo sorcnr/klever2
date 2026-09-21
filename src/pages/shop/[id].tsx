@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { client } from '../../lib/sanity';
 import { fallbackProducts } from '../../data/shopProducts';
-import { Product } from '../../types/shop';
+import { Product, ProductVariation } from '../../types/shop';
 import { useCart } from '../../context/CartContext';
 import { useTranslation, Trans } from 'react-i18next';
 import { ProductGallery } from '../../components/shop/ProductGallery';
@@ -19,11 +19,12 @@ export default function ProductDetailPage() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const { addItem } = useCart();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
 
   const [product, setProduct] = useState<Product | null>(null);
   const [loading, setLoading] = useState(true);
   const [quantity, setQuantity] = useState<number>(1);
+  const [selectedVariation, setSelectedVariation] = useState<ProductVariation | null>(null);
   const [selectedSize, setSelectedSize] = useState<string>('Standart');
   const [added, setAdded] = useState(false);
   const addedTimerRef = useRef<NodeJS.Timeout | null>(null);
@@ -44,6 +45,9 @@ export default function ProductDetailPage() {
     if (foundLocal) {
       setProduct(foundLocal);
       setQuantity(foundLocal.minOrder || 1);
+      if (foundLocal.variations && foundLocal.variations.length > 0) {
+        setSelectedVariation(foundLocal.variations[0]);
+      }
     }
 
     // Try fetching from Sanity
@@ -67,7 +71,9 @@ export default function ProductDetailPage() {
           image,
           description,
           specs,
-          customizable
+          customizable,
+          variations,
+          seo
         }`,
         { id }
       )
@@ -76,6 +82,9 @@ export default function ProductDetailPage() {
         if (data) {
           setProduct(data);
           setQuantity(data.minOrder || 1);
+          if (data.variations && data.variations.length > 0) {
+            setSelectedVariation(data.variations[0]);
+          }
         }
       })
       .catch((err) => {
@@ -90,6 +99,98 @@ export default function ProductDetailPage() {
       isMounted = false;
     };
   }, [id]);
+
+  // Google SEO Optimization Effect: Dynamic Head Metadata & JSON-LD Structured Data
+  useEffect(() => {
+    if (!product) return;
+
+    const pageTitle = product.seo?.metaTitle || `${product.title} | Klever Textile`;
+    const metaDesc =
+      product.seo?.metaDescription ||
+      product.description.replace(/[\n\r]+/g, ' ').slice(0, 160);
+    const keywords =
+      product.seo?.metaKeywords?.join(', ') ||
+      'şef önlüğü, servis önlüğü, özel logo nakışlı önlük, klever textile, hospitality apron';
+    const pageUrl = `https://www.klevertextile.com/shop/${product.slug?.current || id}`;
+    const mainImg = product.imageUrl || '';
+
+    // Title
+    document.title = pageTitle;
+
+    // Helper to set meta tags
+    const setMeta = (name: string, content: string, isProp = false) => {
+      const attr = isProp ? 'property' : 'name';
+      let el = document.querySelector(`meta[${attr}="${name}"]`) as HTMLMetaElement | null;
+      if (!el) {
+        el = document.createElement('meta');
+        el.setAttribute(attr, name);
+        document.head.appendChild(el);
+      }
+      el.setAttribute('content', content);
+    };
+
+    setMeta('description', metaDesc);
+    setMeta('keywords', keywords);
+    setMeta('robots', 'index, follow');
+
+    // OpenGraph
+    setMeta('og:title', pageTitle, true);
+    setMeta('og:description', metaDesc, true);
+    setMeta('og:url', pageUrl, true);
+    setMeta('og:type', 'product', true);
+    if (mainImg) setMeta('og:image', mainImg, true);
+
+    // Canonical link
+    let canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
+    if (!canonical) {
+      canonical = document.createElement('link');
+      canonical.setAttribute('rel', 'canonical');
+      document.head.appendChild(canonical);
+    }
+    canonical.setAttribute('href', pageUrl);
+
+    // Google Product JSON-LD Structured Data
+    const scriptId = 'product-jsonld';
+    const existing = document.getElementById(scriptId);
+    if (existing) existing.remove();
+
+    const jsonLdData = {
+      '@context': 'https://schema.org',
+      '@type': 'Product',
+      name: product.title,
+      image: product.imageUrl ? [product.imageUrl] : [],
+      description: metaDesc,
+      sku: product.shopierId || product._id,
+      brand: {
+        '@type': 'Brand',
+        name: 'Klever Textile',
+      },
+      offers: {
+        '@type': 'Offer',
+        url: pageUrl,
+        priceCurrency: product.currency || 'TRY',
+        price: product.price,
+        availability: product.inStock !== false ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
+        priceValidUntil: '2027-12-31',
+        itemCondition: 'https://schema.org/NewCondition',
+        seller: {
+          '@type': 'Organization',
+          name: 'Klever Textile',
+        },
+      },
+    };
+
+    const script = document.createElement('script');
+    script.id = scriptId;
+    script.type = 'application/ld+json';
+    script.textContent = JSON.stringify(jsonLdData);
+    document.head.appendChild(script);
+
+    return () => {
+      const el = document.getElementById(scriptId);
+      if (el) el.remove();
+    };
+  }, [product, id]);
 
   if (loading && !product) {
     return (
@@ -116,14 +217,26 @@ export default function ProductDetailPage() {
   const minOrder = product.minOrder || 1;
 
   const handleAddToCart = () => {
-    addItem(product, quantity, { size: selectedSize });
+    const finalQty = Math.max(minOrder, quantity || minOrder);
+    addItem(
+      product,
+      finalQty,
+      { size: selectedSize, style: selectedVariation?.name },
+      selectedVariation || undefined
+    );
     setAdded(true);
     if (addedTimerRef.current) clearTimeout(addedTimerRef.current);
     addedTimerRef.current = setTimeout(() => setAdded(false), 2000);
   };
 
   const handleBuyNow = () => {
-    addItem(product, quantity, { size: selectedSize });
+    const finalQty = Math.max(minOrder, quantity || minOrder);
+    addItem(
+      product,
+      finalQty,
+      { size: selectedSize, style: selectedVariation?.name },
+      selectedVariation || undefined
+    );
     navigate('/shop/checkout');
   };
 
@@ -148,7 +261,7 @@ export default function ProductDetailPage() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
           {/* Left Column - Product Imagery Gallery */}
           <div className="lg:col-span-6">
-            <ProductGallery product={product} />
+            <ProductGallery product={product} activeImageUrl={selectedVariation?.imageUrl} />
           </div>
 
           {/* Right Column - Product Info & Actions */}
@@ -170,9 +283,7 @@ export default function ProductDetailPage() {
                   {product.price.toLocaleString('tr-TR')} ₺
                 </span>
                 <span className="text-xs text-klever-text-muted font-mono">
-                  {minOrder > 1
-                    ? t('shop.detail.packPrice', { count: minOrder })
-                    : t('shop.detail.unitPrice')}
+                  {t('shop.detail.unitPrice')}
                 </span>
               </div>
             </div>
@@ -202,6 +313,48 @@ export default function ProductDetailPage() {
                 </div>
               )}
             </div>
+
+            {/* Model / Style Variation Selector */}
+            {product.variations && product.variations.length > 0 && (
+              <div className="py-4 border-t border-klever-border/10">
+                <span id="variation-selector-label" className="text-xs uppercase tracking-wider text-klever-text-muted font-mono block mb-2">
+                  {t('shop.detail.variationSelect')}
+                </span>
+                <div
+                  role="radiogroup"
+                  aria-labelledby="variation-selector-label"
+                  className="flex flex-wrap gap-2.5"
+                >
+                  {product.variations.map((v) => {
+                    const isSelected = selectedVariation?.id === v.id;
+                    const label = i18n.language === 'tr' && v.nameTr ? v.nameTr : v.name;
+                    return (
+                      <button
+                        key={v.id}
+                        type="button"
+                        role="radio"
+                        aria-checked={isSelected}
+                        onClick={() => setSelectedVariation(v)}
+                        className={`px-3.5 py-2 text-xs font-mono rounded border transition-all flex items-center gap-2 ${
+                          isSelected
+                            ? 'bg-klever-gold-primary text-klever-text-dark border-klever-gold-primary font-semibold shadow-sm'
+                            : 'bg-klever-surface text-klever-text-secondary border-klever-border/15 hover:border-klever-gold-primary/40'
+                        }`}
+                      >
+                        {v.imageUrl && (
+                          <img
+                            src={v.imageUrl}
+                            alt={label}
+                            className="w-5 h-5 rounded-full object-cover border border-black/15 flex-shrink-0"
+                          />
+                        )}
+                        <span>{label}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
 
             {/* Variant Selector */}
             <div className="py-4 border-t border-klever-border/10">
@@ -241,20 +394,38 @@ export default function ProductDetailPage() {
                   <button
                     type="button"
                     aria-label={t('shop.detail.decreaseQuantity', 'Miktarı Azalt')}
-                    onClick={() => setQuantity((q) => Math.max(minOrder, q - (minOrder > 1 ? minOrder : 1)))}
+                    onClick={() => setQuantity((q) => Math.max(minOrder, (q || minOrder) - 1))}
                     disabled={quantity <= minOrder}
-                    className="px-4 py-2 text-sm text-klever-text-secondary hover:text-klever-text-primary disabled:opacity-30 disabled:cursor-not-allowed hover:bg-klever-elevated/40"
+                    className="px-3 py-2 text-sm text-klever-text-secondary hover:text-klever-text-primary disabled:opacity-30 disabled:cursor-not-allowed hover:bg-klever-elevated/40 transition-colors"
                   >
                     -
                   </button>
-                  <span className="px-4 py-2 text-sm font-mono font-medium text-klever-text-primary min-w-[50px] text-center">
-                    {quantity}
-                  </span>
+                  <input
+                    type="number"
+                    min={minOrder}
+                    value={quantity === 0 ? '' : quantity}
+                    onChange={(e) => {
+                      const val = e.target.value;
+                      if (val === '') {
+                        setQuantity(0);
+                      } else {
+                        const parsed = parseInt(val, 10);
+                        if (!isNaN(parsed)) setQuantity(parsed);
+                      }
+                    }}
+                    onBlur={() => {
+                      if (quantity < minOrder) {
+                        setQuantity(minOrder);
+                      }
+                    }}
+                    aria-label={t('shop.detail.quantity')}
+                    className="w-14 py-2 text-sm font-mono font-medium text-klever-text-primary bg-transparent text-center focus:outline-none focus:bg-klever-elevated/30 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                  />
                   <button
                     type="button"
                     aria-label={t('shop.detail.increaseQuantity', 'Miktarı Artır')}
-                    onClick={() => setQuantity((q) => q + (minOrder > 1 ? minOrder : 1))}
-                    className="px-4 py-2 text-sm text-klever-text-secondary hover:text-klever-text-primary hover:bg-klever-elevated/40"
+                    onClick={() => setQuantity((q) => (q || minOrder) + 1)}
+                    className="px-3 py-2 text-sm text-klever-text-secondary hover:text-klever-text-primary hover:bg-klever-elevated/40 transition-colors"
                   >
                     +
                   </button>
@@ -263,7 +434,7 @@ export default function ProductDetailPage() {
                 <div className="text-xs text-klever-text-muted font-mono">
                   {t('shop.detail.total')}{' '}
                   <strong className="text-klever-text-primary">
-                    {(product.price * (quantity / (minOrder > 1 ? minOrder : 1))).toLocaleString('tr-TR')} ₺
+                    {(product.price * (quantity < minOrder ? minOrder : quantity)).toLocaleString('tr-TR')} ₺
                   </strong>
                 </div>
               </div>

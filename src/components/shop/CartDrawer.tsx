@@ -145,10 +145,23 @@ export const CartDrawer: React.FC = () => {
                             {item.title}
                           </h4>
                           {item.variant && (
-                            <p className="text-[11px] text-klever-gold-primary mt-0.5">
-                              {item.variant.size && t('shop.cart.size', { size: item.variant.size })}
-                              {item.variant.color && ` • ${t('shop.cart.color', { color: item.variant.color })}`}
-                            </p>
+                            <div className="flex flex-wrap items-center gap-1.5 mt-1 text-[11px] text-klever-gold-primary">
+                              {item.variant.style && (
+                                <span className="bg-klever-gold-primary/10 border border-klever-gold-primary/30 px-1.5 py-0.5 rounded text-[10px] font-mono">
+                                  {item.variant.style}
+                                </span>
+                              )}
+                              {item.variant.size && (
+                                <span className="text-klever-text-secondary">
+                                  {t('shop.cart.size', { size: item.variant.size })}
+                                </span>
+                              )}
+                              {item.variant.color && (
+                                <span className="text-klever-text-secondary">
+                                  • {t('shop.cart.color', { color: item.variant.color })}
+                                </span>
+                              )}
+                            </div>
                           )}
                           {item.minOrder > 1 && (
                             <p className="text-[10px] text-amber-500 mt-0.5 font-medium">

@@ -1,10 +1,15 @@
 import React, { createContext, useContext, useState, useEffect, useCallback, useMemo } from 'react';
-import { CartItem, Product } from '../types/shop';
+import { CartItem, Product, ProductVariation } from '../types/shop';
 import { resolvePrimaryProductImage } from '../utils/productImages';
 
 interface CartContextType {
   cart: CartItem[];
-  addItem: (product: Product, quantity?: number, variant?: { size?: string; color?: string }) => void;
+  addItem: (
+    product: Product,
+    quantity?: number,
+    variant?: { size?: string; color?: string; style?: string },
+    variation?: ProductVariation
+  ) => void;
   removeItem: (cartItemId: string) => void;
   updateQuantity: (cartItemId: string, quantity: number) => void;
   clearCart: () => void;
@@ -43,12 +48,26 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
   }, [cart]);
 
   const addItem = useCallback(
-    (product: Product, quantity = 1, variant?: { size?: string; color?: string }) => {
+    (
+      product: Product,
+      quantity = 1,
+      variant?: { size?: string; color?: string; style?: string },
+      variation?: ProductVariation
+    ) => {
       const minOrder = product.minOrder || 1;
       const addQty = Math.max(quantity, minOrder);
 
-      const variantKey = variant ? `${variant.size || ''}-${variant.color || ''}` : 'standard';
-      const compositeId = `${product._id}-${variantKey}`;
+      const styleKey = variation?.id || variant?.style || '';
+      const sizeKey = variant?.size || 'standard';
+      const colorKey = variant?.color || '';
+      const compositeId = `${product._id}-${styleKey}-${sizeKey}-${colorKey}`;
+
+      const itemPrice = variation?.price ?? product.price;
+      const itemImage = variation?.imageUrl || resolvePrimaryProductImage(product);
+      const combinedVariant = {
+        ...variant,
+        style: variation?.name || variant?.style,
+      };
 
       setCart((prev) => {
         const existing = prev.find((item) => item.id === compositeId);
@@ -65,12 +84,13 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
             id: compositeId,
             productId: product._id,
             title: product.title,
-            price: product.price,
+            price: itemPrice,
             currency: product.currency || 'TRY',
-            imageUrl: resolvePrimaryProductImage(product),
+            imageUrl: itemImage,
             quantity: addQty,
             minOrder: product.minOrder || 1,
-            variant,
+            variation,
+            variant: combinedVariant,
             shopierUrl: product.shopierUrl,
             shopierId: product.shopierId,
           },

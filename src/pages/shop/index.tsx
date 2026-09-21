@@ -37,7 +37,8 @@ export default function ShopIndex() {
           image,
           description,
           specs,
-          customizable
+          customizable,
+          seo
         }`
       )
       .then((data) => {

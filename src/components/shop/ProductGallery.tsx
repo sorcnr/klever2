@@ -13,10 +13,11 @@ import { useTranslation } from 'react-i18next';
 
 interface ProductGalleryProps {
   product: Product;
+  activeImageUrl?: string;
   className?: string;
 }
 
-export const ProductGallery: React.FC<ProductGalleryProps> = ({ product, className = '' }) => {
+export const ProductGallery: React.FC<ProductGalleryProps> = ({ product, activeImageUrl, className = '' }) => {
   const { t } = useTranslation();
   const images = resolveProductImages(product);
 
@@ -25,10 +26,17 @@ export const ProductGallery: React.FC<ProductGalleryProps> = ({ product, classNa
   const [isZoomed, setIsZoomed] = useState(false);
   const [mousePosition, setMousePosition] = useState({ x: 50, y: 50 });
 
-  // Reset active index if product changes
+  // Reset or switch active index if product or activeImageUrl changes
   useEffect(() => {
+    if (activeImageUrl) {
+      const idx = images.findIndex((img) => img === activeImageUrl || img.includes(activeImageUrl));
+      if (idx !== -1) {
+        setActiveIndex(idx);
+        return;
+      }
+    }
     setActiveIndex(0);
-  }, [product._id]);
+  }, [product._id, activeImageUrl, images]);
 
   const handlePrev = useCallback(
     (e?: React.MouseEvent) => {

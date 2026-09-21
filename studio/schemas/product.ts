@@ -128,6 +128,31 @@ export const product = defineType({
       type: 'boolean',
       initialValue: true,
     }),
+    defineField({
+      name: 'variations',
+      title: 'Variations / Silhouettes',
+      type: 'array' as const,
+      description: 'Product style variations (e.g. Full Bib Apron vs Waist Apron)',
+      of: [
+        defineArrayMember({
+          type: 'object',
+          name: 'variation',
+          title: 'Variation',
+          fields: [
+            {name: 'id', title: 'Variation ID', type: 'string'},
+            {name: 'name', title: 'Name (EN)', type: 'string'},
+            {name: 'nameTr', title: 'Name (TR)', type: 'string'},
+            {name: 'price', title: 'Price (Optional Override)', type: 'number'},
+            {name: 'imageUrl', title: 'Preview Image URL', type: 'url'},
+          ],
+        }),
+      ],
+    }),
+    defineField({
+      name: 'seo',
+      title: 'SEO Settings',
+      type: 'seo',
+    }),
   ],
   preview: {
     select: {
