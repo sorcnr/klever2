@@ -133,20 +133,37 @@ export default function ShopIndex() {
         {/* Filters & Search Bar */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-8 border-b border-white/5">
           {/* Category Tabs */}
-          <div className="flex items-center gap-2 overflow-x-auto pb-2 md:pb-0 scrollbar-none">
-            {categories.map((cat) => (
-              <button
-                key={cat.id}
-                onClick={() => setSelectedCategory(cat.id)}
-                className={`px-4 py-2 text-xs rounded-full font-medium whitespace-nowrap transition-all ${
-                  selectedCategory === cat.id
-                    ? 'bg-klever-gold-primary text-klever-void shadow-md'
-                    : 'bg-white/5 text-klever-text-secondary hover:text-white hover:bg-white/10'
-                }`}
-              >
-                {cat.label}
-              </button>
-            ))}
+          <div className="relative -mx-5 w-[calc(100%+2.5rem)] md:mx-0 md:w-auto overflow-hidden">
+            {/* Right Fade Mask for mobile scroll hint */}
+            <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-10 bg-gradient-to-l from-klever-primary via-klever-primary/80 to-transparent z-10 md:hidden" />
+
+            <div className="flex items-center gap-2 overflow-x-auto no-scrollbar py-1 px-5 md:px-0 scroll-smooth">
+              {categories.map((cat) => {
+                const isSelected = selectedCategory === cat.id;
+                return (
+                  <button
+                    key={cat.id}
+                    onClick={(e) => {
+                      setSelectedCategory(cat.id);
+                      e.currentTarget.scrollIntoView({
+                        behavior: 'smooth',
+                        inline: 'center',
+                        block: 'nearest',
+                      });
+                    }}
+                    className={`px-4 py-2 rounded-full text-[10px] md:text-[11px] uppercase tracking-[0.14em] transition-all duration-300 flex-shrink-0 font-medium whitespace-nowrap active:scale-95 ${
+                      isSelected
+                        ? 'bg-klever-gold-primary text-klever-void font-semibold shadow-[0_2px_12px_rgba(196,169,106,0.25)] ring-1 ring-klever-gold-light/40'
+                        : 'bg-white/[0.04] text-klever-text-secondary border border-white/[0.08] hover:border-klever-gold-primary/40 hover:text-klever-text-primary'
+                    }`}
+                  >
+                    {cat.label}
+                  </button>
+                );
+              })}
+              {/* Spacer so the last item can be scrolled cleanly into view */}
+              <div className="w-6 flex-shrink-0 md:hidden" aria-hidden="true" />
+            </div>
           </div>
 
           {/* Search & Sort Controls */}
