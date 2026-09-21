@@ -153,24 +153,42 @@ export default function BlogIndex() {
       </section>
 
       {/* ── Sticky Category Filter ── */}
-      <div className="sticky top-16 z-40 bg-klever-primary/90 backdrop-blur-md border-b border-white/[0.06]">
-        <div className="container-max px-5 md:px-8 lg:px-20 py-4 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-2 overflow-x-auto no-scrollbar py-1 w-full lg:w-auto -mx-5 px-5 lg:mx-0 lg:px-0">
-            {categories.map((cat) => (
-              <button
-                key={cat}
-                onClick={() => setSelectedCategory(cat)}
-                className={`px-5 py-2 text-[10px] uppercase tracking-widest transition-all duration-300 flex-shrink-0 font-medium ${
-                  selectedCategory === cat
-                    ? 'bg-klever-gold-primary text-klever-text-dark'
-                    : 'bg-transparent text-klever-text-muted border border-white/10 hover:border-klever-gold-primary hover:text-klever-text-primary'
-                }`}
-              >
-                {cat}
-              </button>
-            ))}
+      <div className="sticky top-16 z-40 bg-klever-primary/95 backdrop-blur-md border-b border-white/[0.06]">
+        <div className="container-max px-5 md:px-8 lg:px-20 py-3 md:py-3.5 flex items-center justify-between gap-4">
+          <div className="relative w-full lg:w-auto -mx-5 px-5 lg:mx-0 lg:px-0 overflow-hidden">
+            {/* Right Fade Mask for mobile scroll hint */}
+            <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-12 bg-gradient-to-l from-klever-primary via-klever-primary/80 to-transparent z-10 lg:hidden" />
+
+            <div className="flex items-center gap-2 overflow-x-auto no-scrollbar py-1 scroll-smooth">
+              {categories.map((cat) => {
+                const isSelected = selectedCategory === cat;
+                return (
+                  <button
+                    key={cat}
+                    onClick={(e) => {
+                      setSelectedCategory(cat);
+                      e.currentTarget.scrollIntoView({
+                        behavior: 'smooth',
+                        inline: 'center',
+                        block: 'nearest',
+                      });
+                    }}
+                    className={`px-4 py-2 rounded-full text-[10px] md:text-[11px] uppercase tracking-[0.14em] transition-all duration-300 flex-shrink-0 font-medium whitespace-nowrap active:scale-95 ${
+                      isSelected
+                        ? 'bg-klever-gold-primary text-klever-void font-semibold shadow-[0_2px_12px_rgba(196,169,106,0.25)] ring-1 ring-klever-gold-light/40'
+                        : 'bg-white/[0.04] text-klever-text-secondary border border-white/[0.08] hover:border-klever-gold-primary/40 hover:text-klever-text-primary'
+                    }`}
+                  >
+                    {cat}
+                  </button>
+                );
+              })}
+              {/* Spacer so the last item isn't clipped against the fade mask */}
+              <div className="w-8 flex-shrink-0 lg:hidden" aria-hidden="true" />
+            </div>
           </div>
-          <span className="hidden lg:inline text-[11px] text-klever-text-muted font-light uppercase tracking-wider">
+
+          <span className="hidden lg:inline text-[11px] text-klever-text-muted font-light uppercase tracking-wider whitespace-nowrap">
             {isTr
               ? `${filteredPosts.length} içerik bulundu`
               : `${filteredPosts.length} articles published`}
