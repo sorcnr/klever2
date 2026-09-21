@@ -8,5 +8,27 @@
       "source": "/((?!api/).*)",
       "destination": "/index.html"
     }
+  ],
+  "redirects": [
+    {
+      "source": "/blog/kumas-seciminde-kaliteyi-belirleyen-faktorler",
+      "destination": "/blog/key-factors-defining-fabric-quality-workwear",
+      "permanent": true
+    },
+    {
+      "source": "/blog/otel-uniformalarinda-konfor-ve-siklik-dengesi",
+      "destination": "/blog/luxury-hotel-uniforms-elegance-comfort-balance",
+      "permanent": true
+    },
+    {
+      "source": "/blog/okul-uniformasi-tasariminda-yeni-nesil-yaklasimlar",
+      "destination": "/blog/next-generation-school-uniform-design",
+      "permanent": true
+    },
+    {
+      "source": "/blog/kurumsal-personel-giyiminde-2026-trendleri",
+      "destination": "/blog/corporate-staff-apparel-trends-2026",
+      "permanent": true
+    }
   ]
 }

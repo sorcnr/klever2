@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { client, urlFor } from '../../lib/sanity';
 import { useSeo } from '../../lib/useSeo';
 import { PortableText, PortableTextComponents } from '@portabletext/react';
@@ -48,7 +49,9 @@ const portableTextComponents: PortableTextComponents = {
   },
   block: {
     normal: ({ children }) => (
-      <p className="text-[15px] md:text-[16px] text-klever-text-secondary leading-[1.85] mb-6 font-light font-sans">{children}</p>
+      <p className="text-[15px] md:text-[16px] text-klever-text-secondary leading-[1.85] mb-6 font-light font-sans">
+        {children}
+      </p>
     ),
     h2: ({ children }) => {
       const text = Array.isArray(children)
@@ -67,7 +70,9 @@ const portableTextComponents: PortableTextComponents = {
       );
     },
     h3: ({ children }) => (
-      <h3 className="text-xl font-serif font-light text-klever-text-primary mt-10 mb-4">{children}</h3>
+      <h3 className="text-xl font-serif font-light text-klever-text-primary mt-10 mb-4">
+        {children}
+      </h3>
     ),
     blockquote: ({ children }) => (
       <blockquote className="border-l-2 border-klever-gold-primary bg-gradient-to-r from-klever-surface/50 to-transparent pl-6 pr-4 py-5 my-8 italic text-klever-text-secondary text-lg leading-relaxed font-light">
@@ -95,7 +100,9 @@ const portableTextComponents: PortableTextComponents = {
       <ul className="list-none space-y-3 my-6 pl-0">{children}</ul>
     ),
     number: ({ children }) => (
-      <ol className="list-decimal list-inside space-y-3 my-6 text-klever-text-secondary text-[15px]">{children}</ol>
+      <ol className="list-decimal list-inside space-y-3 my-6 text-klever-text-secondary text-[15px]">
+        {children}
+      </ol>
     ),
   },
   listItem: {
@@ -110,6 +117,9 @@ const portableTextComponents: PortableTextComponents = {
 
 export default function BlogPost() {
   const { slug } = useParams<{ slug: string }>();
+  const { i18n } = useTranslation();
+  const isTr = i18n.language === 'tr';
+
   const [post, setPost] = useState<Post | null>(null);
   const [relatedPosts, setRelatedPosts] = useState<Post[]>([]);
   const [loading, setLoading] = useState(true);
@@ -212,7 +222,7 @@ export default function BlogPost() {
 
   // Helper to calculate reading time
   const getReadingTime = (body: Array<Record<string, unknown>> | undefined) => {
-    if (!body) return '3 dk okuma';
+    if (!body) return isTr ? '3 dk okuma' : '3 min read';
     const text = body
       .map((block) => {
         const b = block as { _type?: string; children?: Array<{ text?: string }> };
@@ -222,7 +232,7 @@ export default function BlogPost() {
       .join(' ');
     const words = text.split(/\s+/).length;
     const minutes = Math.max(1, Math.ceil(words / 200));
-    return `${minutes} dk okuma`;
+    return isTr ? `${minutes} dk okuma` : `${minutes} min read`;
   };
 
   const handleCopyLink = () => {
@@ -246,9 +256,11 @@ export default function BlogPost() {
     return (
       <div className="flex items-center justify-center min-h-screen bg-klever-primary">
         <div className="text-center">
-          <p className="text-klever-text-muted text-[11px] uppercase tracking-[0.2em] mb-6">Yazı Bulunamadı</p>
+          <p className="text-klever-text-muted text-[11px] uppercase tracking-[0.2em] mb-6">
+            {isTr ? 'Yazı Bulunamadı' : 'Article Not Found'}
+          </p>
           <Link to="/blog" className="btn-secondary">
-            Bloga Dön
+            {isTr ? 'Bloga Dön' : 'Back to Journal'}
           </Link>
         </div>
       </div>
@@ -283,11 +295,11 @@ export default function BlogPost() {
             {/* Breadcrumbs */}
             <div className="pb-6 border-b border-white/5 mb-8 flex items-center gap-2 text-[10px] uppercase tracking-[0.15em] text-klever-text-muted">
               <Link to="/" className="hover:text-klever-gold-primary transition-colors">
-                Ana Sayfa
+                {isTr ? 'Ana Sayfa' : 'Home'}
               </Link>
               <span>›</span>
               <Link to="/blog" className="hover:text-klever-gold-primary transition-colors">
-                Blog
+                Journal
               </Link>
               <span>›</span>
               <span className="text-klever-text-disabled truncate max-w-[150px] md:max-w-[300px]">
@@ -312,7 +324,7 @@ export default function BlogPost() {
             </div>
 
             {/* Title */}
-            <h1 className="text-3xl md:text-4xl lg:text-[46px] font-serif font-light leading-[1.1] text-klever-text-primary mb-8">
+            <h1 className="text-3xl md:text-4xl lg:text-[44px] font-serif font-light leading-[1.15] text-klever-text-primary mb-8">
               {post.title}
             </h1>
 
@@ -334,11 +346,14 @@ export default function BlogPost() {
                 )}
                 {post.publishedAt && (
                   <p className="text-[10px] text-klever-text-muted tracking-wider">
-                    {new Date(post.publishedAt).toLocaleDateString('tr-TR', {
-                      year: 'numeric',
-                      month: 'long',
-                      day: 'numeric',
-                    })}
+                    {new Date(post.publishedAt).toLocaleDateString(
+                      isTr ? 'tr-TR' : 'en-US',
+                      {
+                        year: 'numeric',
+                        month: 'long',
+                        day: 'numeric',
+                      }
+                    )}
                   </p>
                 )}
               </div>
@@ -351,8 +366,12 @@ export default function BlogPost() {
 
             {/* Footer */}
             <div className="mt-16 pt-8 border-t border-white/5 flex items-center justify-between">
-              <Link to="/blog" className="group flex items-center gap-2 text-[10px] uppercase tracking-widest font-medium text-klever-gold-primary">
-                <span className="group-hover:-translate-x-1 transition-transform">←</span> Tüm Yazılar
+              <Link
+                to="/blog"
+                className="group flex items-center gap-2 text-[10px] uppercase tracking-widest font-medium text-klever-gold-primary"
+              >
+                <span className="group-hover:-translate-x-1 transition-transform">←</span>{' '}
+                {isTr ? 'Tüm Yazılar' : 'All Articles'}
               </Link>
               <span className="text-[10px] uppercase tracking-widest text-klever-text-disabled">
                 Klever Journal
@@ -366,7 +385,7 @@ export default function BlogPost() {
             {toc.length > 0 && (
               <div className="bg-klever-surface/30 border border-white/[0.04] p-6 lg:p-8">
                 <h4 className="text-[10px] uppercase tracking-[0.2em] text-klever-gold-primary mb-4 font-medium">
-                  BU YAZIDA
+                  {isTr ? 'BU YAZIDA' : 'IN THIS ARTICLE'}
                 </h4>
                 <ul className="space-y-3">
                   {toc.map((item) => (
@@ -393,22 +412,25 @@ export default function BlogPost() {
                 <div className="flex items-center gap-4 mb-4">
                   {post.authorImage && urlFor(post.authorImage) && (
                     <img
-                      src={urlFor(post.authorImage)!.width(80).height(80).url()}
+                      src={urlFor(post.authorImage)!.width(80).height(80).auto('format').url()}
                       alt={post.authorName}
+                      loading="lazy"
                       className="w-10 h-10 rounded-full object-cover border border-white/15"
                     />
                   )}
                   <div>
                     <span className="text-[9px] uppercase tracking-widest text-klever-gold-primary block">
-                      YAZAR
+                      {isTr ? 'YAZAR' : 'AUTHOR'}
                     </span>
-                    <h4 className="text-xs font-medium text-klever-text-primary">
+                    <h5 className="text-sm font-medium text-klever-text-primary">
                       {post.authorName}
-                    </h4>
+                    </h5>
                   </div>
                 </div>
-                <p className="text-[11px] text-klever-text-secondary leading-relaxed font-light">
-                  Klever Journal editör kadrosu üyesi. Premium hospitality tasarımı ve tekstil dünyasına dair makaleler kaleme alıyor.
+                <p className="text-xs text-klever-text-secondary font-light leading-relaxed">
+                  {isTr
+                    ? 'Klever Textile tasarım atölyesi, tekstil mühendisliği ve lüks personel giyim uzmanları.'
+                    : 'The master tailors, textile engineers, and styling directors at Klever Atelier.'}
                 </p>
               </div>
             )}
@@ -416,30 +438,38 @@ export default function BlogPost() {
             {/* Share / Tools */}
             <div className="bg-klever-surface/30 border border-white/[0.04] p-6 lg:p-8">
               <h4 className="text-[10px] uppercase tracking-[0.2em] text-klever-gold-primary mb-4 font-medium">
-                PAYLAŞ
+                {isTr ? 'PAYLAŞ' : 'SHARE'}
               </h4>
-              <div className="flex flex-wrap gap-3">
+              <div className="flex flex-wrap gap-2.5">
                 <button
                   onClick={handleCopyLink}
                   className="px-4 py-2 border border-white/10 text-[10px] uppercase tracking-wider hover:border-klever-gold-primary hover:text-klever-gold-primary transition-all duration-300 w-full text-center"
                 >
-                  {copied ? 'Kopyalandı' : 'Bağlantıyı Kopyala'}
+                  {copied ? (isTr ? 'Kopyalandı!' : 'Copied!') : (isTr ? 'Bağlantıyı Kopyala' : 'Copy Link')}
                 </button>
                 <a
-                  href={`https://twitter.com/intent/tweet?url=${encodeURIComponent(window.location.href)}&text=${encodeURIComponent(post.title)}`}
+                  href={`https://api.whatsapp.com/send?text=${encodeURIComponent(post.title + ' ' + window.location.href)}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-4 py-2 border border-white/10 text-[10px] uppercase tracking-wider hover:border-klever-gold-primary hover:text-klever-gold-primary transition-all duration-300 flex-1 text-center"
+                  className="px-3 py-2 border border-white/10 text-[10px] uppercase tracking-wider hover:border-klever-gold-primary hover:text-klever-gold-primary transition-all duration-300 flex-1 text-center"
                 >
-                  X
+                  WhatsApp
                 </a>
                 <a
                   href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(window.location.href)}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-4 py-2 border border-white/10 text-[10px] uppercase tracking-wider hover:border-klever-gold-primary hover:text-klever-gold-primary transition-all duration-300 flex-1 text-center"
+                  className="px-3 py-2 border border-white/10 text-[10px] uppercase tracking-wider hover:border-klever-gold-primary hover:text-klever-gold-primary transition-all duration-300 flex-1 text-center"
                 >
                   LinkedIn
+                </a>
+                <a
+                  href={`https://twitter.com/intent/tweet?url=${encodeURIComponent(window.location.href)}&text=${encodeURIComponent(post.title)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-3 py-2 border border-white/10 text-[10px] uppercase tracking-wider hover:border-klever-gold-primary hover:text-klever-gold-primary transition-all duration-300 flex-1 text-center"
+                >
+                  X
                 </a>
               </div>
             </div>
@@ -451,16 +481,26 @@ export default function BlogPost() {
           <section className="mt-24 pt-16 border-t border-white/5">
             <div className="flex items-end justify-between mb-12">
               <div>
-                <span className="eyebrow block mb-3">DEVAMINI OKUYUN</span>
+                <span className="eyebrow block mb-3">
+                  {isTr ? 'DEVAMINI OKUYUN' : 'CONTINUE READING'}
+                </span>
                 <h3 className="text-2xl md:text-3xl font-serif font-light text-klever-text-primary">
-                  İlgili <span className="italic text-klever-gold-primary">Yazılar</span>
+                  {isTr ? (
+                    <>
+                      İlgili <span className="italic text-klever-gold-primary">Yazılar</span>
+                    </>
+                  ) : (
+                    <>
+                      Related <span className="italic text-klever-gold-primary">Articles</span>
+                    </>
+                  )}
                 </h3>
               </div>
               <Link
                 to="/blog"
                 className="text-[11px] uppercase tracking-widest text-klever-gold-primary font-medium hover:tracking-[0.18em] transition-all duration-300"
               >
-                Tüm Blog →
+                {isTr ? 'Tüm Blog →' : 'Explore All →'}
               </Link>
             </div>
 
@@ -482,7 +522,7 @@ export default function BlogPost() {
                     ) : (
                       <div className="absolute inset-0 flex items-center justify-center">
                         <span className="text-klever-text-disabled text-[10px] uppercase tracking-widest">
-                          Görsel Yok
+                          {isTr ? 'Görsel Yok' : 'No Image'}
                         </span>
                       </div>
                     )}
@@ -498,13 +538,20 @@ export default function BlogPost() {
                     </h4>
                     <div className="mt-auto pt-4 border-t border-white/5 flex items-center justify-between text-[10px] text-klever-text-muted uppercase">
                       <span>
-                        {new Date(rPost.publishedAt).toLocaleDateString('tr-TR', {
-                          month: 'short',
-                          day: 'numeric',
-                          year: 'numeric',
-                        })}
+                        {rPost.publishedAt
+                          ? new Date(rPost.publishedAt).toLocaleDateString(
+                              isTr ? 'tr-TR' : 'en-US',
+                              {
+                                month: 'short',
+                                day: 'numeric',
+                                year: 'numeric',
+                              }
+                            )
+                          : ''}
                       </span>
-                      <span className="text-klever-gold-primary font-medium">Oku →</span>
+                      <span className="text-klever-gold-primary font-medium group-hover:translate-x-1 transition-transform">
+                        →
+                      </span>
                     </div>
                   </div>
                 </Link>

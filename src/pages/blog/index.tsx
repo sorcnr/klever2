@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
 import { client, urlFor } from '../../lib/sanity';
 import { useSeo } from '../../lib/useSeo';
 
@@ -17,9 +18,12 @@ interface Post {
 }
 
 export default function BlogIndex() {
+  const { i18n } = useTranslation();
+  const isTr = i18n.language === 'tr';
+
   const [posts, setPosts] = useState<Post[]>([]);
   const [loading, setLoading] = useState(true);
-  const [selectedCategory, setSelectedCategory] = useState('Tümü');
+  const [selectedCategory, setSelectedCategory] = useState('All');
 
   useSeo({ type: 'blog-list' });
 
@@ -44,9 +48,11 @@ export default function BlogIndex() {
       });
   }, []);
 
+  const allLabel = isTr ? 'Tümü' : 'All';
+
   // Extract unique categories
   const categories = [
-    'Tümü',
+    allLabel,
     ...Array.from(
       new Set(
         posts.flatMap((p) => p.categories?.map((c) => c.title) || []).filter(Boolean)
@@ -56,7 +62,13 @@ export default function BlogIndex() {
 
   // Filter posts
   const filteredPosts = posts.filter((post) => {
-    if (selectedCategory === 'Tümü') return true;
+    if (
+      selectedCategory === allLabel ||
+      selectedCategory === 'All' ||
+      selectedCategory === 'Tümü'
+    ) {
+      return true;
+    }
     return post.categories?.some((c) => c.title === selectedCategory);
   });
 
@@ -65,7 +77,7 @@ export default function BlogIndex() {
 
   // Helper to calculate reading time
   const getReadingTime = (body: Array<Record<string, unknown>> | undefined) => {
-    if (!body) return '3 dk okuma';
+    if (!body) return isTr ? '3 dk okuma' : '3 min read';
     const text = body
       .map((block) => {
         const b = block as { _type?: string; children?: Array<{ text?: string }> };
@@ -75,7 +87,7 @@ export default function BlogIndex() {
       .join(' ');
     const words = text.split(/\s+/).length;
     const minutes = Math.max(1, Math.ceil(words / 200));
-    return `${minutes} dk okuma`;
+    return isTr ? `${minutes} dk okuma` : `${minutes} min read`;
   };
 
   // Animation variants
@@ -121,7 +133,9 @@ export default function BlogIndex() {
               Klever <span className="italic text-klever-gold-primary">Journal</span>
             </h1>
             <p className="text-klever-text-secondary text-sm md:text-base leading-relaxed font-light max-w-lg">
-              Hospitality tekstili, tasarım trendleri ve lüks otel konseptlerine dair derinlemesine incelemeler.
+              {isTr
+                ? 'Hospitality tekstili, tasarım trendleri ve lüks otel konseptlerine dair derinlemesine incelemeler.'
+                : 'Deep dives into luxury hospitality textiles, bespoke tailoring trends, and high-performance material innovations.'}
             </p>
           </motion.div>
         </div>
@@ -146,7 +160,9 @@ export default function BlogIndex() {
             ))}
           </div>
           <span className="hidden lg:inline text-[11px] text-klever-text-muted font-light uppercase tracking-wider">
-            {filteredPosts.length} içerik bulundu
+            {isTr
+              ? `${filteredPosts.length} içerik bulundu`
+              : `${filteredPosts.length} articles published`}
           </span>
         </div>
       </div>
@@ -160,7 +176,9 @@ export default function BlogIndex() {
         </div>
       ) : filteredPosts.length === 0 ? (
         <div className="container-max px-5 md:px-8 lg:px-20 py-32 text-center">
-          <p className="text-klever-text-muted text-xs uppercase tracking-[0.2em]">Henüz bu kategoride yazı eklenmedi</p>
+          <p className="text-klever-text-muted text-xs uppercase tracking-[0.2em]">
+            {isTr ? 'Henüz bu kategoride yazı eklenmedi' : 'No articles in this category yet'}
+          </p>
         </div>
       ) : (
         <div className="container-max px-5 md:px-8 lg:px-20 py-16 lg:py-24">
@@ -197,7 +215,7 @@ export default function BlogIndex() {
                       {/* Content Area */}
                       <div className="lg:w-[40%] p-8 lg:p-16 flex flex-col justify-center relative z-10 bg-klever-surface/40 backdrop-blur-sm">
                         <div className="flex items-center gap-3 mb-6">
-                          <span className="eyebrow">Öne Çıkan</span>
+                          <span className="eyebrow">{isTr ? 'Öne Çıkan' : 'Featured'}</span>
                           <span className="w-1.5 h-1.5 bg-klever-gold-primary rounded-full" />
                           <span className="text-[10px] uppercase tracking-widest text-klever-text-muted">
                             {getReadingTime(featured.body)}
@@ -229,22 +247,27 @@ export default function BlogIndex() {
 
                         <div className="mt-auto pt-6 border-t border-white/5 flex items-center justify-between">
                           <div className="text-[10px] uppercase tracking-widest text-klever-text-muted flex items-center gap-2">
-                            {featured.authorName && <span className="text-klever-text-secondary">{featured.authorName}</span>}
+                            {featured.authorName && (
+                              <span className="text-klever-text-secondary">{featured.authorName}</span>
+                            )}
                             {featured.publishedAt && (
                               <>
                                 <span className="opacity-40">•</span>
                                 <span>
-                                  {new Date(featured.publishedAt).toLocaleDateString('tr-TR', {
-                                    year: 'numeric',
-                                    month: 'long',
-                                    day: 'numeric',
-                                  })}
+                                  {new Date(featured.publishedAt).toLocaleDateString(
+                                    isTr ? 'tr-TR' : 'en-US',
+                                    {
+                                      year: 'numeric',
+                                      month: 'long',
+                                      day: 'numeric',
+                                    }
+                                  )}
                                 </span>
                               </>
                             )}
                           </div>
                           <span className="text-klever-gold-primary text-[10px] uppercase tracking-widest font-medium group-hover:tracking-[0.2em] transition-all duration-300">
-                            Yazıyı Oku →
+                            {isTr ? 'Yazıyı Oku →' : 'Read Article →'}
                           </span>
                         </div>
                       </div>
@@ -257,7 +280,6 @@ export default function BlogIndex() {
               {remaining.length > 0 && (
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                   {remaining.map((post, index) => {
-                    // Create an alternating layout effect (e.g. column spans)
                     const isLargeCard = index % 5 === 0 || index % 5 === 3;
                     return (
                       <motion.div
@@ -270,7 +292,11 @@ export default function BlogIndex() {
                           className="group flex flex-col h-full bg-klever-surface border border-white/[0.04] hover:border-klever-gold-primary/20 transition-all duration-500 overflow-hidden"
                         >
                           {/* Image */}
-                          <div className={`relative overflow-hidden bg-klever-elevated ${isLargeCard ? 'h-64 lg:h-80' : 'h-60'}`}>
+                          <div
+                            className={`relative overflow-hidden bg-klever-elevated ${
+                              isLargeCard ? 'h-64 lg:h-80' : 'h-60'
+                            }`}
+                          >
                             {post.mainImage ? (
                               <img
                                 src={urlFor(post.mainImage)!.width(800).height(500).auto('format').url()}
@@ -281,7 +307,7 @@ export default function BlogIndex() {
                             ) : (
                               <div className="absolute inset-0 flex items-center justify-center">
                                 <span className="text-klever-text-disabled text-[10px] uppercase tracking-widest">
-                                  Görsel Yok
+                                  {isTr ? 'Görsel Yok' : 'No Image'}
                                 </span>
                               </div>
                             )}
@@ -314,15 +340,18 @@ export default function BlogIndex() {
                             <div className="mt-auto pt-5 border-t border-white/5 flex items-center justify-between">
                               <span className="text-[10px] text-klever-text-muted uppercase tracking-wider font-light">
                                 {post.publishedAt
-                                  ? new Date(post.publishedAt).toLocaleDateString('tr-TR', {
-                                      month: 'long',
-                                      day: 'numeric',
-                                      year: 'numeric',
-                                    })
+                                  ? new Date(post.publishedAt).toLocaleDateString(
+                                      isTr ? 'tr-TR' : 'en-US',
+                                      {
+                                        month: 'long',
+                                        day: 'numeric',
+                                        year: 'numeric',
+                                      }
+                                    )
                                   : ''}
                               </span>
                               <span className="text-klever-gold-primary text-[10px] uppercase tracking-widest font-medium group-hover:tracking-[0.18em] transition-all duration-300">
-                                Oku →
+                                {isTr ? 'Oku →' : 'Read →'}
                               </span>
                             </div>
                           </div>
@@ -341,22 +370,36 @@ export default function BlogIndex() {
       <section className="bg-klever-gold-primary text-klever-text-dark relative overflow-hidden py-20 lg:py-28">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-white/10 via-transparent to-transparent pointer-events-none" />
         <div className="container-max px-5 md:px-8 lg:px-20 text-center relative z-10">
-          <span className="text-[10px] uppercase tracking-[0.2em] text-klever-text-dark/80 block mb-4">İLETİŞİMDE KALIN</span>
+          <span className="text-[10px] uppercase tracking-[0.2em] text-klever-text-dark/80 block mb-4">
+            {isTr ? 'İLETİŞİMDE KALIN' : 'STAY INFORMED'}
+          </span>
           <h2 className="text-3xl md:text-5xl font-serif font-light leading-tight mb-6 max-w-2xl mx-auto">
-            Gelişmelerden ve Yeni Koleksiyonlardan <span className="italic font-serif">İlk Siz Haberdar Olun</span>
+            {isTr ? (
+              <>
+                Gelişmelerden ve Yeni Koleksiyonlardan{' '}
+                <span className="italic font-serif">İlk Siz Haberdar Olun</span>
+              </>
+            ) : (
+              <>
+                Be the First to Discover{' '}
+                <span className="italic font-serif">New Collections &amp; Insights</span>
+              </>
+            )}
           </h2>
           <p className="text-sm text-klever-text-dark/70 max-w-md mx-auto mb-10 font-light leading-relaxed">
-            Klever Textile tasarım atölyesinden en son haberler, yenilikçi kumaş teknolojileri ve özel yayınlar.
+            {isTr
+              ? 'Klever Textile tasarım atölyesinden en son haberler, yenilikçi kumaş teknolojileri ve özel yayınlar.'
+              : 'The latest insights from the Klever Textile design studio, innovative fabric technologies, and exclusive releases.'}
           </p>
 
           <div className="flex flex-col sm:flex-row justify-center items-center gap-4 max-w-md mx-auto">
             <input
               type="email"
-              placeholder="E-posta Adresiniz"
+              placeholder={isTr ? 'E-posta Adresiniz' : 'Your Email Address'}
               className="w-full px-5 py-3.5 bg-klever-void/90 text-klever-text-primary border border-transparent focus:border-klever-text-primary focus:outline-none text-xs placeholder-klever-text-muted"
             />
             <button className="w-full sm:w-auto bg-klever-text-dark text-klever-gold-primary px-8 py-3.5 uppercase tracking-button text-[11px] font-medium hover:bg-klever-void hover:text-white transition-colors duration-300 whitespace-nowrap">
-              Abone Ol
+              {isTr ? 'Abone Ol' : 'Subscribe'}
             </button>
           </div>
         </div>
