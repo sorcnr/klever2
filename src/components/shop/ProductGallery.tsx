@@ -17,19 +17,57 @@ interface ProductGalleryProps {
   className?: string;
 }
 
+// Directional slide transition variants
+const slideVariants = {
+  enter: (direction: number) => ({
+    x: direction > 0 ? '100%' : direction < 0 ? '-100%' : 0,
+    opacity: 0,
+  }),
+  center: {
+    x: 0,
+    opacity: 1,
+    transition: {
+      x: { type: 'spring', stiffness: 320, damping: 32 },
+      opacity: { duration: 0.2 },
+    },
+  },
+  exit: (direction: number) => ({
+    x: direction < 0 ? '100%' : direction > 0 ? '-100%' : 0,
+    opacity: 0,
+    transition: {
+      x: { type: 'spring', stiffness: 320, damping: 32 },
+      opacity: { duration: 0.2 },
+    },
+  }),
+};
+
 export const ProductGallery: React.FC<ProductGalleryProps> = ({ product, activeImageUrl, className = '' }) => {
   const { t } = useTranslation();
   const images = useMemo(() => resolveProductImages(product), [product]);
 
   const [activeIndex, setActiveIndex] = useState(0);
+  const [direction, setDirection] = useState<1 | -1>(1);
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
   const [isZoomed, setIsZoomed] = useState(false);
   const [mousePosition, setMousePosition] = useState({ x: 50, y: 50 });
   const prevActiveImageRef = useRef<string | undefined>(undefined);
 
+  // Touch tracking refs for main gallery swipe
+  const touchStartX = useRef<number | null>(null);
+  const touchStartY = useRef<number | null>(null);
+  const touchDeltaX = useRef<number>(0);
+  const isSwiping = useRef<boolean>(false);
+
+  // Touch tracking refs for lightbox swipe
+  const lbTouchStartX = useRef<number | null>(null);
+  const lbTouchStartY = useRef<number | null>(null);
+  const lbTouchDeltaX = useRef<number>(0);
+  const lbIsSwiping = useRef<boolean>(false);
+
   // Reset active index when product changes
   useEffect(() => {
     setActiveIndex(0);
+    setDirection(1);
     prevActiveImageRef.current = undefined;
   }, [product._id]);
 
@@ -41,26 +79,128 @@ export const ProductGallery: React.FC<ProductGalleryProps> = ({ product, activeI
       prevActiveImageRef.current = activeImageUrl;
       const idx = images.findIndex((img) => img === activeImageUrl || img.includes(activeImageUrl));
       if (idx !== -1) {
+        setDirection(idx >= activeIndex ? 1 : -1);
         setActiveIndex(idx);
       }
     }
-  }, [activeImageUrl, images]);
+  }, [activeImageUrl, images, activeIndex]);
+
+  const paginate = useCallback(
+    (newDirection: 1 | -1) => {
+      if (images.length <= 1) return;
+      setDirection(newDirection);
+      setActiveIndex((prev) => {
+        if (newDirection === 1) {
+          return prev === images.length - 1 ? 0 : prev + 1;
+        } else {
+          return prev === 0 ? images.length - 1 : prev - 1;
+        }
+      });
+    },
+    [images.length]
+  );
 
   const handlePrev = useCallback(
     (e?: React.MouseEvent) => {
       e?.stopPropagation();
-      setActiveIndex((prev) => (prev === 0 ? images.length - 1 : prev - 1));
+      paginate(-1);
     },
-    [images.length]
+    [paginate]
   );
 
   const handleNext = useCallback(
     (e?: React.MouseEvent) => {
       e?.stopPropagation();
-      setActiveIndex((prev) => (prev === images.length - 1 ? 0 : prev + 1));
+      paginate(1);
     },
-    [images.length]
+    [paginate]
   );
+
+  // Main gallery mobile touch swipe handlers
+  const handleTouchStart = (e: React.TouchEvent) => {
+    if (images.length <= 1) return;
+    touchStartX.current = e.touches[0].clientX;
+    touchStartY.current = e.touches[0].clientY;
+    touchDeltaX.current = 0;
+    isSwiping.current = false;
+  };
+
+  const handleTouchMove = (e: React.TouchEvent) => {
+    if (touchStartX.current === null || touchStartY.current === null) return;
+    const currentX = e.touches[0].clientX;
+    const currentY = e.touches[0].clientY;
+    const diffX = touchStartX.current - currentX;
+    const diffY = touchStartY.current - currentY;
+    touchDeltaX.current = diffX;
+
+    // Detect horizontal swipe gesture
+    if (Math.abs(diffX) > 10 && Math.abs(diffX) > Math.abs(diffY)) {
+      isSwiping.current = true;
+    }
+  };
+
+  const handleTouchEnd = () => {
+    if (touchStartX.current === null) return;
+    const minSwipeDistance = 40;
+
+    if (Math.abs(touchDeltaX.current) >= minSwipeDistance && isSwiping.current) {
+      if (touchDeltaX.current > 0) {
+        // Swiped left -> next
+        paginate(1);
+      } else {
+        // Swiped right -> prev
+        paginate(-1);
+      }
+    }
+
+    // Delay reset so onClick can check if a swipe occurred
+    setTimeout(() => {
+      isSwiping.current = false;
+    }, 60);
+
+    touchStartX.current = null;
+    touchStartY.current = null;
+    touchDeltaX.current = 0;
+  };
+
+  // Lightbox mobile touch swipe handlers
+  const handleLbTouchStart = (e: React.TouchEvent) => {
+    if (images.length <= 1) return;
+    lbTouchStartX.current = e.touches[0].clientX;
+    lbTouchStartY.current = e.touches[0].clientY;
+    lbTouchDeltaX.current = 0;
+    lbIsSwiping.current = false;
+  };
+
+  const handleLbTouchMove = (e: React.TouchEvent) => {
+    if (lbTouchStartX.current === null || lbTouchStartY.current === null) return;
+    const currentX = e.touches[0].clientX;
+    const currentY = e.touches[0].clientY;
+    const diffX = lbTouchStartX.current - currentX;
+    const diffY = lbTouchStartY.current - currentY;
+    lbTouchDeltaX.current = diffX;
+
+    if (Math.abs(diffX) > 10 && Math.abs(diffX) > Math.abs(diffY)) {
+      lbIsSwiping.current = true;
+    }
+  };
+
+  const handleLbTouchEnd = () => {
+    if (lbTouchStartX.current === null) return;
+    const minSwipeDistance = 40;
+
+    if (Math.abs(lbTouchDeltaX.current) >= minSwipeDistance && lbIsSwiping.current) {
+      if (lbTouchDeltaX.current > 0) {
+        paginate(1);
+      } else {
+        paginate(-1);
+      }
+    }
+
+    lbTouchStartX.current = null;
+    lbTouchStartY.current = null;
+    lbTouchDeltaX.current = 0;
+  };
 
   // Keyboard navigation for Lightbox
   useEffect(() => {
@@ -68,13 +208,13 @@ export const ProductGallery: React.FC<ProductGalleryProps> = ({ product, activeI
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setIsLightboxOpen(false);
-      if (e.key === 'ArrowLeft') handlePrev();
-      if (e.key === 'ArrowRight') handleNext();
+      if (e.key === 'ArrowLeft') paginate(-1);
+      if (e.key === 'ArrowRight') paginate(1);
     };
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isLightboxOpen, handlePrev, handleNext]);
+  }, [isLightboxOpen, paginate]);
 
   // Lock body scroll when lightbox is open
   useEffect(() => {
@@ -88,7 +228,7 @@ export const ProductGallery: React.FC<ProductGalleryProps> = ({ product, activeI
     };
   }, [isLightboxOpen]);
 
-  // Handle subtle lens zoom positioning
+  // Handle subtle lens zoom positioning on desktop hover
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
     const x = ((e.clientX - rect.left) / rect.width) * 100;
@@ -105,11 +245,17 @@ export const ProductGallery: React.FC<ProductGalleryProps> = ({ product, activeI
         role="button"
         tabIndex={0}
         aria-label={t('shop.gallery.openFullscreen', 'Tam ekran büyüt')}
-        className="group relative aspect-[4/5] w-full bg-klever-void rounded-sm overflow-hidden border border-klever-border/10 cursor-zoom-in"
+        className="group relative aspect-[4/5] w-full bg-klever-void rounded-sm overflow-hidden border border-klever-border/10 cursor-zoom-in touch-pan-y"
         onMouseEnter={() => setIsZoomed(true)}
         onMouseLeave={() => setIsZoomed(false)}
         onMouseMove={handleMouseMove}
-        onClick={() => setIsLightboxOpen(true)}
+        onTouchStart={handleTouchStart}
+        onTouchMove={handleTouchMove}
+        onTouchEnd={handleTouchEnd}
+        onClick={() => {
+          if (isSwiping.current) return;
+          setIsLightboxOpen(true);
+        }}
         onKeyDown={(e) => {
           if (e.key === 'Enter' || e.key === ' ') {
             e.preventDefault();
@@ -117,22 +263,28 @@ export const ProductGallery: React.FC<ProductGalleryProps> = ({ product, activeI
           }
         }}
       >
-        {/* Animated Image View */}
-        <AnimatePresence mode="wait">
-          <motion.img
+        {/* Animated Directional Image View */}
+        <AnimatePresence initial={false} custom={direction}>
+          <motion.div
             key={activeImage}
-            src={activeImage}
-            alt={`${product.title} - Görsel ${activeIndex + 1}`}
-            initial={{ opacity: 0, scale: 1.01 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.35, ease: 'easeOut' }}
-            className="w-full h-full object-cover transition-transform duration-200"
-            style={{
-              transform: isZoomed ? 'scale(1.8)' : 'scale(1)',
-              transformOrigin: `${mousePosition.x}% ${mousePosition.y}%`,
-            }}
-          />
+            custom={direction}
+            variants={slideVariants}
+            initial="enter"
+            animate="center"
+            exit="exit"
+            className="absolute inset-0 w-full h-full overflow-hidden flex items-center justify-center"
+          >
+            <img
+              src={activeImage}
+              alt={`${product.title} - Görsel ${activeIndex + 1}`}
+              loading={activeIndex === 0 ? 'eager' : 'lazy'}
+              className="w-full h-full object-cover transition-transform duration-200 pointer-events-none"
+              style={{
+                transform: isZoomed ? 'scale(1.8)' : 'scale(1)',
+                transformOrigin: `${mousePosition.x}% ${mousePosition.y}%`,
+              }}
+            />
+          </motion.div>
         </AnimatePresence>
 
         {/* Subtle Luxury Gradient Vignette */}
@@ -159,19 +311,19 @@ export const ProductGallery: React.FC<ProductGalleryProps> = ({ product, activeI
             e.stopPropagation();
             setIsLightboxOpen(true);
           }}
-          className="absolute top-4 right-4 p-2 rounded-full bg-black/60 hover:bg-klever-gold-primary hover:text-klever-text-dark text-white/80 backdrop-blur-md border border-white/10 opacity-0 group-hover:opacity-100 transition-all duration-300 z-10 shadow-md"
+          className="absolute top-4 right-4 p-2 rounded-full bg-black/60 hover:bg-klever-gold-primary hover:text-klever-text-dark text-white/80 backdrop-blur-md border border-white/10 opacity-70 md:opacity-0 md:group-hover:opacity-100 transition-all duration-300 z-10 shadow-md"
           title={t('shop.gallery.fullscreen', 'Tam Ekran Görüntüle')}
           aria-label={t('shop.gallery.fullscreen', 'Tam Ekran Görüntüle')}
         >
           <ArrowsPointingOutIcon className="w-4 h-4" />
         </button>
 
-        {/* Next / Previous Controls (Only if > 1 image) */}
+        {/* Next / Previous Controls (Touch-ready & visible on mobile) */}
         {images.length > 1 && (
           <>
             <button
               onClick={handlePrev}
-              className="absolute left-3 top-1/2 -translate-y-1/2 p-2 rounded-full bg-black/50 hover:bg-klever-gold-primary hover:text-klever-text-dark text-white backdrop-blur-md border border-white/10 opacity-0 group-hover:opacity-100 transition-all duration-200 z-10 shadow-lg"
+              className="absolute left-2.5 md:left-3 top-1/2 -translate-y-1/2 p-2 rounded-full bg-black/50 hover:bg-klever-gold-primary hover:text-klever-text-dark text-white backdrop-blur-md border border-white/10 opacity-70 md:opacity-0 md:group-hover:opacity-100 transition-all duration-200 z-10 shadow-lg"
               aria-label={t('shop.gallery.prev', 'Önceki Görsel')}
             >
               <ChevronLeftIcon className="w-5 h-5" />
@@ -179,15 +331,35 @@ export const ProductGallery: React.FC<ProductGalleryProps> = ({ product, activeI
 
             <button
               onClick={handleNext}
-              className="absolute right-3 top-1/2 -translate-y-1/2 p-2 rounded-full bg-black/50 hover:bg-klever-gold-primary hover:text-klever-text-dark text-white backdrop-blur-md border border-white/10 opacity-0 group-hover:opacity-100 transition-all duration-200 z-10 shadow-lg"
+              className="absolute right-2.5 md:right-3 top-1/2 -translate-y-1/2 p-2 rounded-full bg-black/50 hover:bg-klever-gold-primary hover:text-klever-text-dark text-white backdrop-blur-md border border-white/10 opacity-70 md:opacity-0 md:group-hover:opacity-100 transition-all duration-200 z-10 shadow-lg"
               aria-label={t('shop.gallery.next', 'Sonraki Görsel')}
             >
               <ChevronRightIcon className="w-5 h-5" />
             </button>
 
-            {/* Counter Badge */}
-            <div className="absolute bottom-4 right-4 font-mono text-[11px] text-klever-gold-primary bg-black/75 backdrop-blur-md px-2.5 py-1 rounded-sm border border-white/10 pointer-events-none z-10">
+            {/* Desktop Counter Badge */}
+            <div className="hidden md:block absolute bottom-4 right-4 font-mono text-[11px] text-klever-gold-primary bg-black/75 backdrop-blur-md px-2.5 py-1 rounded-sm border border-white/10 pointer-events-none z-10">
               {activeIndex + 1} / {images.length}
+            </div>
+
+            {/* Mobile Swipe Pagination Indicator Dots */}
+            <div className="md:hidden absolute bottom-3.5 left-1/2 -translate-x-1/2 flex items-center gap-1.5 py-1 px-2.5 rounded-full bg-black/60 backdrop-blur-md border border-white/10 z-10 pointer-events-auto">
+              {images.map((_, dotIdx) => (
+                <button
+                  key={`dot-${dotIdx}`}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setDirection(dotIdx >= activeIndex ? 1 : -1);
+                    setActiveIndex(dotIdx);
+                  }}
+                  aria-label={`Görsel ${dotIdx + 1}`}
+                  className={`transition-all duration-300 rounded-full ${
+                    dotIdx === activeIndex
+                      ? 'w-4 h-1.5 bg-klever-gold-primary'
+                      : 'w-1.5 h-1.5 bg-white/40 hover:bg-white/70'
+                  }`}
+                />
+              ))}
             </div>
           </>
         )}
@@ -201,7 +373,10 @@ export const ProductGallery: React.FC<ProductGalleryProps> = ({ product, activeI
             return (
               <button
                 key={`${imgUrl}-${idx}`}
-                onClick={() => setActiveIndex(idx)}
+                onClick={() => {
+                  setDirection(idx >= activeIndex ? 1 : -1);
+                  setActiveIndex(idx);
+                }}
                 className={`relative flex-shrink-0 w-20 h-24 rounded-sm overflow-hidden border transition-all duration-200 bg-klever-void ${
                   isActive
                     ? 'border-klever-gold-primary ring-1 ring-klever-gold-primary/50 opacity-100 scale-[1.03]'
@@ -223,7 +398,7 @@ export const ProductGallery: React.FC<ProductGalleryProps> = ({ product, activeI
         </div>
       )}
 
-      {/* Fullscreen Lightbox Modal */}
+      {/* Fullscreen Lightbox Modal (Supports Touch Swipe on Mobile) */}
       <AnimatePresence>
         {isLightboxOpen && (
           <motion.div
@@ -234,9 +409,11 @@ export const ProductGallery: React.FC<ProductGalleryProps> = ({ product, activeI
             role="dialog"
             aria-modal="true"
             aria-label={product.title}
-            className="fixed inset-0 z-50 bg-black/95 backdrop-blur-xl flex flex-col justify-between p-4 md:p-8 select-none"
+            className="fixed inset-0 z-50 bg-black/95 backdrop-blur-xl flex flex-col justify-between p-4 md:p-8 select-none touch-pan-y"
             onClick={(e) => {
-              if (e.target === e.currentTarget) setIsLightboxOpen(false);
+              if (e.target === e.currentTarget && !lbIsSwiping.current) {
+                setIsLightboxOpen(false);
+              }
             }}
           >
             {/* Top Bar: Title & Close Button */}
@@ -258,8 +435,13 @@ export const ProductGallery: React.FC<ProductGalleryProps> = ({ product, activeI
               </button>
             </div>
 
-            {/* Central Lightbox Image View */}
-            <div className="relative flex-1 flex items-center justify-center my-4 overflow-hidden">
+            {/* Central Lightbox Image View with Touch Gestures */}
+            <div
+              className="relative flex-1 flex items-center justify-center my-4 overflow-hidden touch-pan-y"
+              onTouchStart={handleLbTouchStart}
+              onTouchMove={handleLbTouchMove}
+              onTouchEnd={handleLbTouchEnd}
+            >
               {images.length > 1 && (
                 <button
                   onClick={handlePrev}
@@ -270,17 +452,22 @@ export const ProductGallery: React.FC<ProductGalleryProps> = ({ product, activeI
                 </button>
               )}
 
-              <AnimatePresence mode="wait">
-                <motion.img
+              <AnimatePresence initial={false} custom={direction}>
+                <motion.div
                   key={activeImage}
-                  src={activeImage}
-                  alt={product.title}
-                  initial={{ opacity: 0, scale: 0.96 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.96 }}
-                  transition={{ duration: 0.25 }}
-                  className="max-h-[82vh] max-w-[92vw] object-contain rounded-sm shadow-2xl"
-                />
+                  custom={direction}
+                  variants={slideVariants}
+                  initial="enter"
+                  animate="center"
+                  exit="exit"
+                  className="max-h-[82vh] max-w-[92vw] flex items-center justify-center"
+                >
+                  <img
+                    src={activeImage}
+                    alt={product.title}
+                    className="max-h-[82vh] max-w-[92vw] object-contain rounded-sm shadow-2xl pointer-events-none"
+                  />
+                </motion.div>
               </AnimatePresence>
 
               {images.length > 1 && (
@@ -300,7 +487,10 @@ export const ProductGallery: React.FC<ProductGalleryProps> = ({ product, activeI
                 {images.map((imgUrl, idx) => (
                   <button
                     key={`lb-${imgUrl}-${idx}`}
-                    onClick={() => setActiveIndex(idx)}
+                    onClick={() => {
+                      setDirection(idx >= activeIndex ? 1 : -1);
+                      setActiveIndex(idx);
+                    }}
                     aria-label={`Görsel ${idx + 1}`}
                     className={`w-14 h-16 rounded-sm overflow-hidden border transition-all duration-150 ${
                       idx === activeIndex
