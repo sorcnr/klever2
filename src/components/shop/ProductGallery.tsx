@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   ChevronLeftIcon,
@@ -19,24 +19,32 @@ interface ProductGalleryProps {
 
 export const ProductGallery: React.FC<ProductGalleryProps> = ({ product, activeImageUrl, className = '' }) => {
   const { t } = useTranslation();
-  const images = resolveProductImages(product);
+  const images = useMemo(() => resolveProductImages(product), [product]);
 
   const [activeIndex, setActiveIndex] = useState(0);
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
   const [isZoomed, setIsZoomed] = useState(false);
   const [mousePosition, setMousePosition] = useState({ x: 50, y: 50 });
+  const prevActiveImageRef = useRef<string | undefined>(undefined);
 
-  // Reset or switch active index if product or activeImageUrl changes
+  // Reset active index when product changes
   useEffect(() => {
-    if (activeImageUrl) {
+    setActiveIndex(0);
+    prevActiveImageRef.current = undefined;
+  }, [product._id]);
+
+  // Switch active index only when activeImageUrl actually changes (e.g. user selected a variation)
+  useEffect(() => {
+    if (!activeImageUrl) return;
+
+    if (activeImageUrl !== prevActiveImageRef.current) {
+      prevActiveImageRef.current = activeImageUrl;
       const idx = images.findIndex((img) => img === activeImageUrl || img.includes(activeImageUrl));
       if (idx !== -1) {
         setActiveIndex(idx);
-        return;
       }
     }
-    setActiveIndex(0);
-  }, [product._id, activeImageUrl, images]);
+  }, [activeImageUrl, images]);
 
   const handlePrev = useCallback(
     (e?: React.MouseEvent) => {
