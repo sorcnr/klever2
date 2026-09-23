@@ -84,16 +84,23 @@ export default function OrderSuccessPage() {
         {/* Buttons */}
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
           <Link
-            to="/shop"
+            to={`/shop/track?orderId=${encodeURIComponent(orderId)}`}
             className="btn-primary !py-3 !px-8 text-xs tracking-widest uppercase font-semibold flex items-center gap-2"
           >
-            <span>{t('shop.success.continueShopping')}</span>
+            <span>Siparişini Canlı Takip Et</span>
             <ArrowRightIcon className="w-4 h-4" />
+          </Link>
+
+          <Link
+            to="/shop"
+            className="btn-secondary !py-3 !px-6 text-xs tracking-widest uppercase font-semibold flex items-center gap-2"
+          >
+            <span>{t('shop.success.continueShopping')}</span>
           </Link>
 
           <a
             href="mailto:sorcnr@gmail.com"
-            className="btn-secondary !py-3 !px-6 text-xs tracking-widest uppercase font-semibold flex items-center gap-2"
+            className="p-3 text-xs tracking-widest uppercase text-klever-text-muted hover:text-klever-gold-primary transition-colors flex items-center gap-2"
           >
             <EnvelopeIcon className="w-4 h-4" />
             <span>{t('shop.success.customerService')}</span>

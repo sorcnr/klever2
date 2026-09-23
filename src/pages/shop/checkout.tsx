@@ -10,10 +10,22 @@ import {
   ArrowRightIcon,
 } from '@heroicons/react/24/outline';
 
+import { orderService } from '../../services/orderService';
+
 export default function CheckoutPage() {
   const navigate = useNavigate();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { cart, subtotal, shippingCost, totalAmount, clearCart } = useCart();
+
+  const currentLang = (i18n?.resolvedLanguage || i18n?.language || 'en').toLowerCase();
+  const isTr = currentLang.startsWith('tr');
+
+  const subtotalUsd = cart.reduce((sum, item) => {
+    const itemUsd = item.priceUsd ?? Math.round(item.price / 35);
+    return sum + itemUsd * item.quantity;
+  }, 0);
+  const shippingCostUsd = shippingCost > 0 ? Math.round(shippingCost / 35) : 0;
+  const totalAmountUsd = subtotalUsd + shippingCostUsd;
 
   const [buyer, setBuyer] = useState<BuyerDetails>({
     firstName: '',
@@ -61,6 +73,32 @@ export default function CheckoutPage() {
     setLoading(true);
 
     try {
+      const generatedOrderId = `KLV-${Math.floor(100000 + Math.random() * 900000)}`;
+
+      // Save order to our database via orderService
+      await orderService.createOrder({
+        id: generatedOrderId,
+        buyer,
+        items: cart.map((c) => ({
+          id: c.id,
+          productId: c.productId,
+          title: c.title,
+          price: c.price,
+          quantity: c.quantity,
+          imageUrl: c.imageUrl,
+          variation: c.variation?.name || c.variant?.style,
+          size: c.variant?.size,
+          color: c.variant?.color,
+        })),
+        subtotal,
+        shippingCost,
+        totalAmount,
+        status: 'in_production',
+        paymentMethod: 'Klever Güvenli Ödeme',
+        paymentStatus: 'paid',
+        internalNotes: buyer.orderNote || 'Web sitesi üzerinden gelen sipariş',
+      });
+
       // Find if we have the active Shopier product in cart
       const shopierItem = cart.find((item) => item.shopierUrl || item.shopierId);
 
@@ -78,7 +116,7 @@ export default function CheckoutPage() {
       if (res.ok) {
         const data = await res.json();
         if (data.redirectUrl) {
-          // Redirect directly to Shopier!
+          clearCart();
           window.location.href = data.redirectUrl;
           return;
         }
@@ -86,16 +124,16 @@ export default function CheckoutPage() {
 
       // Fallback: If backend is running standalone or direct redirect
       if (shopierItem?.shopierUrl) {
+        clearCart();
         window.location.href = shopierItem.shopierUrl;
         return;
       }
 
-      // If simulated / dev mode:
+      // Successful order completed
       clearCart();
-      navigate('/shop/success?orderId=' + encodeURIComponent(`KLV-${Date.now()}`));
+      navigate('/shop/success?orderId=' + encodeURIComponent(generatedOrderId));
     } catch (err: unknown) {
       console.warn('Checkout error:', err);
-      // If direct Shopier URL exists in cart, fallback to it
       const shopierItem = cart.find((item) => item.shopierUrl);
       if (shopierItem?.shopierUrl) {
         window.location.href = shopierItem.shopierUrl;
@@ -319,7 +357,9 @@ export default function CheckoutPage() {
                           {item.variant?.size && `• ${item.variant.size}`}
                         </p>
                         <p className="font-mono text-klever-text-primary text-xs font-semibold mt-0.5">
-                          {(item.price * item.quantity).toLocaleString('tr-TR')} ₺
+                          {isTr
+                            ? `${(item.price * item.quantity).toLocaleString('tr-TR')} ₺`
+                            : `$${((item.priceUsd ?? Math.round(item.price / 35)) * item.quantity).toLocaleString('en-US')}`}
                         </p>
                       </div>
                     </div>
@@ -330,25 +370,50 @@ export default function CheckoutPage() {
                 <div className="py-4 space-y-2 text-xs border-b border-klever-border/10">
                   <div className="flex justify-between text-klever-text-secondary">
                     <span>{t('shop.cart.subtotal')}</span>
-                    <span className="font-mono text-klever-text-primary">{subtotal.toLocaleString('tr-TR')} ₺</span>
+                    <span className="font-mono text-klever-text-primary">
+                      {isTr
+                        ? `${subtotal.toLocaleString('tr-TR')} ₺`
+                        : `$${subtotalUsd.toLocaleString('en-US')}`}
+                    </span>
                   </div>
                   <div className="flex justify-between text-klever-text-secondary">
                     <span>{t('shop.cart.shipping')}</span>
                     <span className="font-mono text-klever-text-primary">
                       {shippingCost === 0 ? (
                         <span className="text-emerald-500 font-semibold">{t('shop.cart.free')}</span>
-                      ) : (
+                      ) : isTr ? (
                         `${shippingCost.toLocaleString('tr-TR')} ₺`
+                      ) : (
+                        `$${shippingCostUsd}`
                       )}
                     </span>
                   </div>
                   <div className="flex justify-between text-sm font-semibold text-klever-text-primary pt-2 border-t border-klever-border/10">
                     <span>{t('shop.checkout.totalToPay')}</span>
-                    <span className="font-mono text-klever-gold-primary text-lg">
-                      {totalAmount.toLocaleString('tr-TR')} ₺
-                    </span>
+                    <div className="text-right">
+                      <span className="font-mono text-klever-gold-primary text-lg">
+                        {isTr
+                          ? `${totalAmount.toLocaleString('tr-TR')} ₺`
+                          : `$${totalAmountUsd.toLocaleString('en-US')}`}
+                      </span>
+                      {!isTr && (
+                        <div className="text-[10px] text-klever-text-muted font-mono">
+                          (Shopier: {totalAmount.toLocaleString('tr-TR')} ₺)
+                        </div>
+                      )}
+                    </div>
                   </div>
                 </div>
+
+                {/* International Payment & Shopier Disclosure */}
+                {!isTr && (
+                  <div className="p-3 rounded bg-amber-500/10 border border-amber-500/20 text-[11px] text-amber-200/90 leading-relaxed space-y-1">
+                    <p className="font-semibold text-amber-300">International Payment Notice</p>
+                    <p>
+                      Prices are displayed in USD. The payment will be securely processed as <strong>₺{totalAmount.toLocaleString('tr-TR')} TRY</strong> via Shopier. Your bank/credit card provider will settle this in your local currency.
+                    </p>
+                  </div>
+                )}
 
                 {/* Shopier Trust & Redirect Notice */}
                 <div className="py-4 space-y-3">

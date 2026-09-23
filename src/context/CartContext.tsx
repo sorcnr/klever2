@@ -85,6 +85,7 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
             productId: product._id,
             title: product.title,
             price: itemPrice,
+            priceUsd: product.priceUsd,
             currency: product.currency || 'TRY',
             imageUrl: itemImage,
             quantity: addQty,

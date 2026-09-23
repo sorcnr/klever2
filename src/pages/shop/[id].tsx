@@ -1,7 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
-import { client } from '../../lib/sanity';
-import { fallbackProducts } from '../../data/shopProducts';
+import { productService } from '../../services/productService';
 import { Product, ProductVariation } from '../../types/shop';
 import { useCart } from '../../context/CartContext';
 import { useTranslation, Trans } from 'react-i18next';
@@ -20,6 +19,7 @@ export default function ProductDetailPage() {
   const navigate = useNavigate();
   const { addItem } = useCart();
   const { t, i18n } = useTranslation();
+  const isTr = (i18n?.resolvedLanguage || i18n?.language || 'en').toLowerCase().startsWith('tr');
 
   const [product, setProduct] = useState<Product | null>(null);
   const [loading, setLoading] = useState(true);
@@ -37,46 +37,10 @@ export default function ProductDetailPage() {
 
   useEffect(() => {
     let isMounted = true;
-    // Check fallback products first for instant response
-    const foundLocal = fallbackProducts.find(
-      (p) => p.slug.current === id || p._id === id || p.shopierId === id
-    );
+    if (!id) return;
 
-    if (foundLocal) {
-      setProduct(foundLocal);
-      setQuantity(foundLocal.minOrder || 1);
-      if (foundLocal.variations && foundLocal.variations.length > 0) {
-        setSelectedVariation(foundLocal.variations[0]);
-      }
-    }
-
-    // Try fetching from Sanity
-    client
-      .fetch<Product>(
-        `*[_type == "product" && (slug.current == $id || _id == $id || shopierId == $id)][0] {
-          _id,
-          title,
-          slug,
-          shopierId,
-          shopierUrl,
-          price,
-          currency,
-          category,
-          badge,
-          minOrder,
-          inStock,
-          stockQuantity,
-          imageUrl,
-          images,
-          image,
-          description,
-          specs,
-          customizable,
-          variations,
-          seo
-        }`,
-        { id }
-      )
+    productService
+      .getProduct(id)
       .then((data) => {
         if (!isMounted) return;
         if (data) {
@@ -280,11 +244,18 @@ export default function ProductDetailPage() {
 
               <div className="flex items-baseline gap-3">
                 <span className="text-2xl md:text-3xl font-mono font-semibold text-klever-text-primary dark:text-white">
-                  {product.price.toLocaleString('tr-TR')} ₺
+                  {isTr
+                    ? `${product.price.toLocaleString('tr-TR')} ₺`
+                    : `$${product.priceUsd ?? Math.round(product.price / 35)}`}
                 </span>
                 <span className="text-xs text-klever-text-muted font-mono">
                   {t('shop.detail.unitPrice')}
                 </span>
+                {!isTr && (
+                  <span className="text-xs text-klever-text-muted font-mono">
+                    (~{product.price.toLocaleString('tr-TR')} ₺)
+                  </span>
+                )}
               </div>
             </div>
 
@@ -434,8 +405,15 @@ export default function ProductDetailPage() {
                 <div className="text-xs text-klever-text-muted font-mono">
                   {t('shop.detail.total')}{' '}
                   <strong className="text-klever-text-primary">
-                    {(product.price * (quantity < minOrder ? minOrder : quantity)).toLocaleString('tr-TR')} ₺
+                    {isTr
+                      ? `${(product.price * (quantity < minOrder ? minOrder : quantity)).toLocaleString('tr-TR')} ₺`
+                      : `$${((product.priceUsd ?? Math.round(product.price / 35)) * (quantity < minOrder ? minOrder : quantity)).toLocaleString('en-US')}`}
                   </strong>
+                  {!isTr && (
+                    <span className="ml-1 text-[11px] text-klever-text-muted">
+                      (~{(product.price * (quantity < minOrder ? minOrder : quantity)).toLocaleString('tr-TR')} ₺)
+                    </span>
+                  )}
                 </div>
               </div>
             </div>

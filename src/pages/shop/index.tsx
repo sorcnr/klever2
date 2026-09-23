@@ -1,7 +1,8 @@
 import { useState, useEffect, useMemo } from 'react';
-import { MagnifyingGlassIcon, FunnelIcon } from '@heroicons/react/24/outline';
-import { client } from '../../lib/sanity';
+import { Link } from 'react-router-dom';
+import { MagnifyingGlassIcon, FunnelIcon, TruckIcon, ShieldCheckIcon } from '@heroicons/react/24/outline';
 import { fallbackProducts } from '../../data/shopProducts';
+import { productService } from '../../services/productService';
 import { Product } from '../../types/shop';
 import { ProductCard } from '../../components/shop/ProductCard';
 import { useTranslation } from 'react-i18next';
@@ -16,44 +17,17 @@ export default function ShopIndex() {
 
   useEffect(() => {
     let isMounted = true;
-    // Fetch products from Sanity CMS
-    client
-      .fetch<Product[]>(
-        `*[_type == "product"] | order(_createdAt desc) {
-          _id,
-          title,
-          slug,
-          shopierId,
-          shopierUrl,
-          price,
-          currency,
-          category,
-          badge,
-          minOrder,
-          inStock,
-          stockQuantity,
-          imageUrl,
-          images,
-          image,
-          description,
-          specs,
-          customizable,
-          seo
-        }`
-      )
+    productService
+      .getProducts()
       .then((data) => {
         if (!isMounted) return;
         if (data && data.length > 0) {
-          // Merge with fallback products if needed
           setProducts(data);
-        } else {
-          setProducts(fallbackProducts);
         }
       })
       .catch((err) => {
         if (!isMounted) return;
-        console.warn('Sanity products query fallback:', err);
-        setProducts(fallbackProducts);
+        console.warn('Failed to load products from service:', err);
       })
       .finally(() => {
         if (isMounted) setLoading(false);
@@ -172,7 +146,26 @@ export default function ShopIndex() {
       </section>
 
       {/* Catalog Main Container */}
-      <main className="container-max px-5 md:px-8 lg:px-20 pt-10">
+      <main className="container-max px-5 md:px-8 lg:px-20 pt-8">
+        {/* Top utility links: Sipariş Takibi & Yönetici Paneli */}
+        <div className="flex items-center justify-between pb-4 mb-4 border-b border-klever-border/10 text-xs">
+          <Link
+            to="/shop/track"
+            className="flex items-center gap-1.5 text-klever-gold-primary hover:text-klever-gold-light transition-colors font-mono text-[11px] tracking-wider"
+          >
+            <TruckIcon className="w-4 h-4" />
+            <span>Siparişini Canlı Takip Et</span>
+          </Link>
+
+          <Link
+            to="/admin"
+            className="flex items-center gap-1.5 text-klever-text-muted hover:text-klever-gold-primary transition-colors text-[11px] font-mono"
+          >
+            <ShieldCheckIcon className="w-3.5 h-3.5" />
+            <span>Yönetici Paneli</span>
+          </Link>
+        </div>
+
         {/* Filters & Search Bar */}
         <div className="flex flex-col gap-6 pb-8 border-b border-klever-border/10">
           {/* Category Tabs: Full width, spacious, no clipping */}

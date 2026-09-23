@@ -5,13 +5,16 @@ import { components, hooks, utils } from '@generouted/react-router/client'
 
 export type Path =
   | `/`
+  | `/admin`
   | `/blog`
   | `/blog/:slug`
   | `/shop`
   | `/shop/:id`
+  | `/shop/admin`
   | `/shop/cancel`
   | `/shop/checkout`
   | `/shop/success`
+  | `/shop/track`
 
 export type Params = {
   '/blog/:slug': { slug: string }

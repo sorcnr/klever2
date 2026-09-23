@@ -60,6 +60,8 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
 
   // Clean short editorial title (stripping long SEO pipes for card display)
   const shortTitle = product.title.split('|')[0].trim();
+  const isTr = (i18n?.resolvedLanguage || i18n?.language || 'en').toLowerCase().startsWith('tr');
+  const usdPrice = product.priceUsd ?? Math.round(product.price / 35);
   const collectionName = getCollectionName(product);
   const productType = getProductType(product, i18n.language);
 
@@ -153,10 +155,10 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
             {/* Main Price */}
             <div className="flex items-baseline gap-1">
               <span className="text-lg font-semibold font-mono text-klever-text-primary dark:text-white tracking-tight">
-                {product.price.toLocaleString('tr-TR')} ₺
+                {isTr ? `${product.price.toLocaleString('tr-TR')} ₺` : `$${usdPrice}`}
               </span>
               <span className="text-[11px] text-klever-text-muted font-mono">
-                {t('shop.product.unitSuffix', '/ adet')}
+                {t('shop.product.unitSuffix', isTr ? '/ adet' : '/ pc')}
               </span>
             </div>
 

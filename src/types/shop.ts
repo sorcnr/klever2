@@ -23,6 +23,7 @@ export interface Product {
   shopierId?: string;
   shopierUrl?: string;
   price: number;
+  priceUsd?: number;
   currency: string;
   category: 'kitchen' | 'hotel' | 'spa' | 'corporate' | string;
   badge?: string;
@@ -48,6 +49,7 @@ export interface CartItem {
   productId: string;
   title: string;
   price: number;
+  priceUsd?: number;
   currency: string;
   imageUrl: string;
   quantity: number;
@@ -75,3 +77,68 @@ export interface BuyerDetails {
   companyName?: string;
   taxNumber?: string;
 }
+
+export type OrderStatus =
+  | 'pending'           // Yeni Sipariş / Beklemede
+  | 'in_production'     // Üretimde
+  | 'quality_control'   // Kalite Kontrolde
+  | 'shipped'           // Kargoda
+  | 'delivered'         // Teslim Edildi
+  | 'cancelled';        // İptal
+
+export interface OrderTimelineEvent {
+  status: OrderStatus;
+  timestamp: string;
+  title: string;
+  note?: string;
+  author?: string;
+}
+
+export interface OrderItem {
+  id: string;
+  productId: string;
+  title: string;
+  price: number;
+  priceUsd?: number;
+  quantity: number;
+  imageUrl?: string;
+  variation?: string;
+  size?: string;
+  color?: string;
+}
+
+export interface Order {
+  id: string; // e.g. KLV-2026-0819
+  createdAt: string;
+  updatedAt: string;
+  buyer: BuyerDetails;
+  items: OrderItem[];
+  subtotal: number;
+  shippingCost: number;
+  totalAmount: number;
+  currency: string;
+  status: OrderStatus;
+  paymentMethod: string;
+  paymentStatus: 'paid' | 'pending' | 'failed' | 'refunded';
+  cargoCompany?: string; // 'Yurtiçi Kargo' | 'MNG Kargo' | 'Aras Kargo' | 'DHL' | etc.
+  trackingNumber?: string;
+  trackingUrl?: string;
+  internalNotes?: string;
+  timeline: OrderTimelineEvent[];
+}
+
+export interface AdminStats {
+  totalRevenue: number;
+  totalOrders: number;
+  averageOrderValue: number;
+  counts: {
+    pending: number;
+    in_production: number;
+    quality_control: number;
+    shipped: number;
+    delivered: number;
+    cancelled: number;
+  };
+  recentOrders: Order[];
+}
+

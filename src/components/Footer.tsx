@@ -45,7 +45,10 @@ function Footer() {
                                 <li><Link to="/#products" className="hover:text-klever-text-primary transition-colors">{t("Nav.products")}</Link></li>
                                 <li><Link to="/#ref" className="hover:text-klever-text-primary transition-colors">{t("Nav.ref")}</Link></li>
                                 <li><Link to="/#contact" className="hover:text-klever-text-primary transition-colors">{t("Nav.contact")}</Link></li>
+                                <li><Link to="/shop" className="hover:text-klever-gold-primary transition-colors font-medium">Shop</Link></li>
+                                <li><Link to="/shop/track" className="hover:text-klever-gold-primary transition-colors">Sipariş Takibi</Link></li>
                                 <li><Link to="/blog" className="hover:text-klever-text-primary transition-colors">Blog</Link></li>
+                                <li><Link to="/admin" className="hover:text-klever-gold-primary transition-colors text-[10px] text-klever-text-disabled">Yönetici Paneli</Link></li>
                             </ul>
                         </div>
                         
@@ -82,7 +85,9 @@ function Footer() {
                     <p className="text-[10px] text-klever-text-disabled tracking-widest uppercase">
                         &copy; {currentYear} KLEVER TEXTILE. ALL RIGHTS RESERVED.
                     </p>
-                    <div className="flex items-center gap-8">
+                    <div className="flex items-center gap-6">
+                        <Link to="/shop/track" className="text-[10px] text-klever-text-disabled hover:text-klever-gold-primary uppercase tracking-widest transition-colors">Sipariş Takibi</Link>
+                        <Link to="/admin" className="text-[10px] text-klever-text-disabled hover:text-klever-gold-primary uppercase tracking-widest transition-colors">Admin</Link>
                         <span className="text-[10px] text-klever-text-disabled uppercase tracking-widest">Privacy Policy</span>
                         <span className="text-[10px] text-klever-text-disabled uppercase tracking-widest">Terms of Service</span>
                     </div>

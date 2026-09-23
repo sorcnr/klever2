@@ -9,6 +9,7 @@ export interface CartItem {
   productId?: string;
   title: string;
   price: number;
+  priceUsd?: number;
   quantity: number;
   category?: string;
   imageUrl?: string;

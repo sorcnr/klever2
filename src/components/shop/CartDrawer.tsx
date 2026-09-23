@@ -6,7 +6,7 @@ import { Link } from 'react-router-dom';
 import { useTranslation, Trans } from 'react-i18next';
 
 export const CartDrawer: React.FC = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const {
     cart,
     isCartOpen,
@@ -19,6 +19,13 @@ export const CartDrawer: React.FC = () => {
     totalAmount,
     totalItems,
   } = useCart();
+
+  const isTr = (i18n?.resolvedLanguage || i18n?.language || 'en').toLowerCase().startsWith('tr');
+  const subtotalUsd = cart.reduce((sum, item) => {
+    const itemUsd = item.priceUsd ?? Math.round(item.price / 35);
+    return sum + itemUsd * item.quantity;
+  }, 0);
+  const totalAmountUsd = subtotalUsd + (shippingCost > 0 ? Math.round(shippingCost / 35) : 0);
 
   const freeShippingThreshold = 1500;
   const progressPercent = Math.min(100, (subtotal / freeShippingThreshold) * 100);
@@ -198,7 +205,9 @@ export const CartDrawer: React.FC = () => {
                           {/* Price & Delete */}
                           <div className="flex items-center gap-3">
                             <span className="text-xs font-semibold text-klever-text-primary font-mono">
-                              {(item.price * item.quantity).toLocaleString('tr-TR')} ₺
+                              {isTr
+                                ? `${(item.price * item.quantity).toLocaleString('tr-TR')} ₺`
+                                : `$${((item.priceUsd ?? Math.round(item.price / 35)) * item.quantity).toLocaleString('en-US')}`}
                             </span>
                             <button
                               onClick={() => removeItem(item.id)}
@@ -223,7 +232,9 @@ export const CartDrawer: React.FC = () => {
                     <div className="flex justify-between text-klever-text-secondary">
                       <span>{t('shop.cart.subtotal')}</span>
                       <span className="font-mono text-klever-text-primary">
-                        {subtotal.toLocaleString('tr-TR')} ₺
+                        {isTr
+                          ? `${subtotal.toLocaleString('tr-TR')} ₺`
+                          : `$${subtotalUsd.toLocaleString('en-US')}`}
                       </span>
                     </div>
                     <div className="flex justify-between text-klever-text-secondary">
@@ -231,16 +242,27 @@ export const CartDrawer: React.FC = () => {
                       <span className="font-mono text-klever-text-primary">
                         {shippingCost === 0 ? (
                           <span className="text-emerald-400">{t('shop.cart.free')}</span>
-                        ) : (
+                        ) : isTr ? (
                           `${shippingCost.toLocaleString('tr-TR')} ₺`
+                        ) : (
+                          `$${Math.round(shippingCost / 35)}`
                         )}
                       </span>
                     </div>
                     <div className="flex justify-between text-sm font-semibold text-klever-text-primary pt-2 border-t border-klever-border/10">
                       <span>{t('shop.cart.total')}</span>
-                      <span className="font-mono text-klever-gold-primary text-base">
-                        {totalAmount.toLocaleString('tr-TR')} ₺
-                      </span>
+                      <div className="text-right">
+                        <span className="font-mono text-klever-gold-primary text-base">
+                          {isTr
+                            ? `${totalAmount.toLocaleString('tr-TR')} ₺`
+                            : `$${totalAmountUsd.toLocaleString('en-US')}`}
+                        </span>
+                        {!isTr && (
+                          <div className="text-[10px] text-klever-text-muted font-mono">
+                            (~{totalAmount.toLocaleString('tr-TR')} ₺)
+                          </div>
+                        )}
+                      </div>
                     </div>
                   </div>
 

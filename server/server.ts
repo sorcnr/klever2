@@ -4,7 +4,18 @@ import path from 'path';
 import fs from 'fs';
 import { fileURLToPath } from 'url';
 import { createShopierCheckoutSession, handleShopierWebhook } from './shopierService';
+import {
+  readOrders,
+  getOrderById,
+  createOrder,
+  updateOrder,
+  deleteOrder,
+  getAdminStats,
+  readCustomProducts,
+  writeCustomProducts,
+} from './db';
 import type { CartItem, BuyerInfo } from './types';
+import type { Order } from '../src/types/shop';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -20,7 +31,113 @@ app.get('/api/shopier/health', (_req: Request, res: Response) => {
   res.json({ status: 'ok', timestamp: new Date().toISOString() });
 });
 
-// Shopier Checkout endpoint
+// -------------------------------------------------------------
+// ADMIN ORDERS API
+// -------------------------------------------------------------
+app.get('/api/admin/orders', (_req: Request, res: Response) => {
+  const search = _req.query.q as string | undefined;
+  let orders = readOrders();
+  if (search) {
+    const q = search.toLowerCase();
+    orders = orders.filter(
+      (o) =>
+        o.id.toLowerCase().includes(q) ||
+        o.buyer.firstName.toLowerCase().includes(q) ||
+        o.buyer.lastName.toLowerCase().includes(q) ||
+        (o.buyer.companyName && o.buyer.companyName.toLowerCase().includes(q)) ||
+        (o.trackingNumber && o.trackingNumber.toLowerCase().includes(q))
+    );
+  }
+  res.json(orders);
+});
+
+app.post('/api/admin/orders', express.json(), (req: Request, res: Response) => {
+  try {
+    const orderData = req.body as Partial<Order>;
+    const created = createOrder(orderData);
+    res.status(201).json(created);
+  } catch (err: any) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+app.get('/api/admin/orders/:id', (req: Request, res: Response) => {
+  const order = getOrderById(req.params.id);
+  if (!order) return res.status(404).json({ error: 'Order not found' });
+  res.json(order);
+});
+
+app.put('/api/admin/orders/:id', express.json(), (req: Request, res: Response) => {
+  try {
+    const updated = updateOrder(req.params.id, req.body);
+    if (!updated) return res.status(404).json({ error: 'Order not found' });
+    res.json(updated);
+  } catch (err: any) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+app.delete('/api/admin/orders/:id', (req: Request, res: Response) => {
+  const ok = deleteOrder(req.params.id);
+  res.status(ok ? 200 : 404).json({ success: ok });
+});
+
+app.get('/api/admin/stats', (_req: Request, res: Response) => {
+  const stats = getAdminStats();
+  res.json(stats);
+});
+
+// -------------------------------------------------------------
+// ADMIN PRODUCTS API
+// -------------------------------------------------------------
+app.get('/api/admin/products', (_req: Request, res: Response) => {
+  const products = readCustomProducts();
+  res.json(products);
+});
+
+app.post('/api/admin/products', express.json(), (req: Request, res: Response) => {
+  try {
+    const products = readCustomProducts();
+    const id = req.body._id || `product-custom-${Date.now()}`;
+    const newProduct = { ...req.body, _id: id };
+    products.unshift(newProduct);
+    writeCustomProducts(products);
+    res.status(201).json(newProduct);
+  } catch (err: any) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+app.put('/api/admin/products/:id', express.json(), (req: Request, res: Response) => {
+  try {
+    const prodId = req.params.id;
+    const products = readCustomProducts();
+    const idx = products.findIndex((p) => p._id === prodId || p.shopierId === prodId);
+    if (idx === -1) {
+      const created = { ...req.body, _id: prodId };
+      products.unshift(created);
+      writeCustomProducts(products);
+      return res.json(created);
+    }
+    products[idx] = { ...products[idx], ...req.body, _id: prodId };
+    writeCustomProducts(products);
+    res.json(products[idx]);
+  } catch (err: any) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+app.delete('/api/admin/products/:id', (req: Request, res: Response) => {
+  const prodId = req.params.id;
+  const products = readCustomProducts();
+  const filtered = products.filter((p) => p._id !== prodId && p.shopierId !== prodId);
+  writeCustomProducts(filtered);
+  res.json({ success: true });
+});
+
+// -------------------------------------------------------------
+// SHOPIER CHECKOUT & WEBHOOK
+// -------------------------------------------------------------
 app.post('/api/shopier/checkout', express.json(), async (req: Request, res: Response) => {
   try {
     const { cart, buyer, totalAmount } = req.body as {
@@ -30,6 +147,42 @@ app.post('/api/shopier/checkout', express.json(), async (req: Request, res: Resp
     };
     console.log('[Shopier API - Prod] Checkout request for total:', totalAmount);
     const result = await createShopierCheckoutSession(cart, buyer, totalAmount);
+
+    if (result.orderId) {
+      createOrder({
+        id: result.orderId,
+        buyer: {
+          firstName: buyer.firstName,
+          lastName: buyer.lastName,
+          email: buyer.email,
+          phone: buyer.phone,
+          city: buyer.city,
+          district: buyer.district,
+          address: buyer.address,
+          postcode: buyer.postcode,
+          orderNote: buyer.orderNote,
+          companyName: buyer.companyName,
+          taxNumber: buyer.taxNumber,
+        },
+        items: (cart || []).map((c) => ({
+          id: c.id,
+          productId: c.productId,
+          title: c.title,
+          price: c.price,
+          quantity: c.quantity,
+          imageUrl: c.imageUrl,
+          variation: c.variation?.name || c.variant?.style,
+          size: c.variant?.size,
+          color: c.variant?.color,
+        })),
+        subtotal: totalAmount,
+        totalAmount,
+        status: 'pending',
+        paymentMethod: 'Shopier Güvenli Ödeme',
+        paymentStatus: 'pending',
+      });
+    }
+
     res.json(result);
   } catch (error: unknown) {
     const err = error as Error;
@@ -38,7 +191,6 @@ app.post('/api/shopier/checkout', express.json(), async (req: Request, res: Resp
   }
 });
 
-// Shopier Webhook endpoint (reads raw body for HMAC signature verification)
 app.post('/api/shopier/webhook', express.raw({ type: 'application/json' }), async (req: Request, res: Response) => {
   try {
     const rawBody = req.body ? req.body.toString('utf8') : '';
@@ -64,5 +216,6 @@ if (fs.existsSync(distPath)) {
 
 app.listen(port, () => {
   console.log(`\n🚀 Klever Production Server running on port ${port}`);
-  console.log(`📡 Shopier Webhook: http://localhost:${port}/api/shopier/webhook\n`);
+  console.log(`📡 Shopier Webhook: http://localhost:${port}/api/shopier/webhook`);
+  console.log(`💼 Admin Orders API: http://localhost:${port}/api/admin/orders\n`);
 });
