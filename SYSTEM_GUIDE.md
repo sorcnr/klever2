@@ -1,0 +1,276 @@
+# Klever Textile — System Architecture & Agent Guide
+
+> **Target Audience:** Future AI Agents, Engineers, and Maintainers.  
+> **Purpose:** This document provides a complete, authoritative architectural blueprint and operational playbook for the Klever Textile e-commerce and showcase platform. Any agent joining this project should read this guide first to understand the patterns, contracts, and guardrails of the codebase.
+
+---
+
+## 1. Executive Overview & Brand Philosophy
+
+Klever Textile is a high-end luxury hospitality and corporate textile manufacturing brand specializing in chef and service aprons, five-star hotel linens, spa robes, and bespoke corporate uniforms.
+
+- **Design Philosophy:** Governed by the **"Charcoal Edge"** concept defined in `DESIGN.md`.
+  - **Void / Primary Dark:** `#111110` / `#1C1C1A`
+  - **Surface / Elevation:** `#2A2A26` / `#3A3A34`
+  - **Gold Accents:** `#C4A96A` (Primary gold), `#F0D898` (Light hover gold)
+  - **Typography:** Serif (`Georgia, "Times New Roman"`) for headlines and editorial titles; Sans-serif (`Inter, system-ui`) for UI and telemetry.
+- **Core User Persona:** Purchasing directors of 5-star hotels, executive chefs, luxury restaurant managers, and corporate buyers.
+- **Tone:** Authoritative, refined, minimal, high-contrast B2B luxury.
+
+---
+
+## 2. High-Level System Architecture
+
+```
+                       ┌───────────────────────────────────────────────┐
+                       │                   Client UI                   │
+                       │   React 18 + Vite + Tailwind + Generouted    │
+                       └───────┬───────────────────────────────┬───────┘
+                               │                               │
+             Direct Sanity CDN │                               │ Checkout / Webhook
+                 GROQ Queries  │                               │ REST Proxy
+                               ▼                               ▼
+               ┌───────────────────────────────┐  ┌──────────────────────────────┐
+               │         Sanity.io CMS         │  │     Express API / Server     │
+               │   Dataset: production         │  │     Node.js (dist/server)    │
+               │   Project: bsdd39m4           │  └──────────────┬───────────────┘
+               └───────────────┬───────────────┘                 │
+                               │                                 │ Shopier SDK
+                               │ (Offline Fallback)              │ HMAC Webhooks
+                               ▼                                 ▼
+               ┌───────────────────────────────┐  ┌──────────────────────────────┐
+               │    src/data/shopProducts.ts   │  │         Shopier API          │
+               │    Local High-Res Fallbacks   │  │   3D Secure Payment Engine   │
+               └───────────────────────────────┘  └──────────────────────────────┘
+```
+
+The system is organized into four main layers:
+1. **Frontend Presentation Layer:** Single Page Application (SPA) built with React 18, Vite, TypeScript, Tailwind CSS, and Framer Motion.
+2. **Content & Editorial Layer (Sanity CMS):** Headless CMS containing product documents, blog posts, stories, and media assets.
+3. **Resilience & Fallback Layer:** Hardened local fallback catalog (`src/data/shopProducts.ts`) ensuring zero-downtime if Sanity API is unreachable or rate-limited.
+4. **Checkout & Payment Engine (Shopier):** Express backend server proxying checkout sessions, verifying HMAC-SHA256 signatures, and handling payment webhooks.
+
+---
+
+## 3. Tech Stack & Key Libraries
+
+| Layer | Technology | Key Details & Packages |
+|---|---|---|
+| **Build & Tooling** | Vite 4 + TypeScript 5 | Lightning-fast HMR, strict type checking, ESBuild server bundling |
+| **Routing** | `@generouted/react-router` | File-system-based routing convention inside `src/pages` |
+| **Styling** | Tailwind CSS 3 | Custom Charcoal Edge color tokens (`klever-*`) and luxury typography |
+| **Motion & Gestures** | `framer-motion` | Micro-interactions, page transitions, mobile swipe gestures |
+| **Internationalization** | `react-i18next` + `i18next` | 6 live locales: Turkish (`tr`), English (`en`), German (`de`), Spanish (`es`), Russian (`ru`), Arabic (`ar`) |
+| **Content Management** | `@sanity/client` + `@sanity/image-url` | GROQ queries, PortableText rendering, on-the-fly image transformations |
+| **Payment Gateway** | `@nopeion/shopier` | Shopier API integration with 3D Secure and HMAC webhook security |
+| **Backend Server** | Express 4 (Node 24) | API proxy in `server/server.ts`, compiled to `dist/server.mjs` |
+
+---
+
+## 4. Directory Structure & File Map
+
+```
+klever2/
+├── DESIGN.md                   # Brand visual specification (Charcoal Edge)
+├── SYSTEM_GUIDE.md             # THIS FILE (Architecture & Agent Playbook)
+├── public/                     # Static assets, sitemap.xml, robots.txt
+├── server/                     # Backend proxy & Shopier integration
+│   ├── server.ts               # Express server entry point (Health, Checkout, Webhook)
+│   ├── shopierService.ts       # Shopier API client, HMAC signature validation
+│   └── types.ts                # Server-side TypeScript interfaces
+├── src/
+│   ├── assets/                 # Client static images, icons, logos
+│   ├── components/
+│   │   ├── layout/             # Header, Navbar, Footer, MobileNav
+│   │   ├── shop/               # E-commerce components
+│   │   │   ├── ProductCard.tsx     # Standardized 3-column product card
+│   │   │   ├── ProductGallery.tsx  # Mobile swipeable gallery + Fullscreen Lightbox
+│   │   │   ├── CartDrawer.tsx      # Slide-out shopping cart drawer
+│   │   │   └── ...
+│   │   └── ui/                 # Reusable UI widgets (buttons, badges, modals)
+│   ├── context/
+│   │   ├── CartContext.tsx     # Global cart state, localStorage persistence, MoQ enforcement
+│   │   └── ThemeContext.tsx    # Dark/light mode theme management
+│   ├── data/
+│   │   └── shopProducts.ts     # Offline fallback products & Shopier ID mappings
+│   ├── lib/
+│   │   └── sanity.ts           # Sanity client config, GROQ helper, image URL builder
+│   ├── pages/                  # Generouted file-based routes
+│   │   ├── index.tsx           # Home landing page
+│   │   ├── about.tsx           # Brand story & atelier
+│   │   ├── contact.tsx         # Contact & quotation inquiry
+│   │   ├── blog/               # Editorial articles & guides
+│   │   └── shop/
+│   │       ├── index.tsx       # Main Catalog page (2-tier filter bar, 3-column grid)
+│   │       ├── [id].tsx        # Product detail page (by slug, _id, or shopierId)
+│   │       ├── checkout.tsx    # Checkout initiation page
+│   │       ├── success.tsx     # Shopier payment return success page
+│   │       └── cancel.tsx      # Payment cancellation return page
+│   ├── translations/           # 6 language translation bundles
+│   │   ├── tr/global.json
+│   │   ├── en/global.json
+│   │   ├── de/global.json
+│   │   ├── es/global.json
+│   │   ├── ru/global.json
+│   │   └── ar/global.json
+│   ├── types/                  # Shared TypeScript interfaces (`shop.ts`, etc.)
+│   └── utils/
+│       ├── productImages.ts    # Robust multi-source image resolution pipeline
+│       └── ...
+├── studio/                     # Sanity Studio CMS schemas
+│   └── schemas/
+│       ├── product.ts          # Sanity product schema
+│       └── post.ts             # Blog post schema
+├── scripts/                    # Maintenance & automation scripts
+│   ├── generate-sitemap.mjs    # Generates public/sitemap.xml before build
+│   └── ...
+└── tests/
+    └── shopierService.test.mjs # Characterization tests for Shopier webhook & media
+```
+
+---
+
+## 5. Core E-Commerce & Product System
+
+### 5.1 The 9 Standalone Apron Products
+Per client requirements, all aprons are **individual, standalone products** rather than grouped products with style drop-downs. Each product has its own Sanity document and Shopier item ID.
+
+| # | Product Title | Silhouette / Style | Collection Badge | Shopier ID |
+|---|---|---|---|---|
+| 1 | **Savoy Chef Bib Apron** | Kitchen Bib Apron (Boyundan Askılı) | `SAVOY COLLECTION` | `51080291` |
+| 2 | **Savoy Striped Service Bib Apron** | Service Bib (Çizgili Boyundan) | `SAVOY COLLECTION` | `51104233` |
+| 3 | **Savoy Striped Service Waist Apron** | Service Waist (Çizgili Belden) | `SAVOY COLLECTION` | `51104319` |
+| 4 | **Sumi Minimalist Service Bib Apron** | Two-Tone Bib (Çift Renkli Boyundan) | `SUMI COLLECTION` | `51104417` |
+| 5 | **Sumi Minimalist Service Waist Apron** | Two-Tone Waist (Çift Renkli Belden) | `SUMI COLLECTION` | `51104564` |
+| 6 | **Rouge Bistro Red Bib Apron** | Red Bib with Ivory Straps | `ROUGE CAFÉ COLLECTION` | `51104614` |
+| 7 | **Rouge Bistro Ivory & Rouge Bib Apron** | Ivory Bib with Rouge Straps | `ROUGE CAFÉ COLLECTION` | `51104630` |
+| 8 | **Rouge Bistro Contrast Bib Apron** | Two-Tone Split Bib Apron | `ROUGE CAFÉ COLLECTION` | `51104650` |
+| 9 | **Rouge Bistro Red Waist Apron** | Red Waist Apron (Kırmızı Belden) | `ROUGE CAFÉ COLLECTION` | `51104659` |
+
+### 5.2 Studio Imagery Standard
+- **Clean Flat Photography:** Every product's primary cover image (`imageUrl` and `images[0]`) is a clean, flat-lay studio photograph on a pure white or soft neutral studio background without typography, watermarks, or mock badges.
+- **Image Pipeline (`src/utils/productImages.ts`):** 
+  - Resolves images across Sanity image asset objects (`urlFor`), Shopier media objects (`{ url, secure_url }`), external URLs, and local high-res fallback assets.
+  - Guarantees that even if an image fails to load from the remote CDN, a valid fallback is always returned.
+
+### 5.3 Waist Apron Visual Weight Compensation
+- **The Problem:** Waist aprons (`bel önlükleri`) are naturally half the height of full bib aprons. In uniform cards, they look tiny and lightweight.
+- **The Solution:** In `src/components/shop/ProductCard.tsx`, waist aprons are automatically detected and scaled up using `scale-[1.28]` (hover `group-hover:scale-[1.33]`). This ensures equal visual weight across all card frames.
+
+### 5.4 3-Column Balanced Grid Rule
+- **The Golden Rule:** The catalog grid (`src/pages/shop/index.tsx`) is fixed to:
+  ```tsx
+  className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8"
+  ```
+- **Why 3 columns?** 9 products in a 3-column grid form a **perfect 3 × 3 rectangle** (3 rows of 3). In a 4-column layout (`xl:grid-cols-4`), 9 products produce rows of 4 + 4 + 1, leaving an orphan card on the third row with 3 blank slots. **Never switch to 4 columns unless the total product count is divisible by 4.**
+
+### 5.5 Card Information Hierarchy
+Each `ProductCard` follows an exact, disciplined sequence:
+1. **Header Row:** Minimal Collection Tag (`text-[10px] uppercase font-mono tracking-[0.16em]`) + Minimal `Logo Nakış Opsiyonu` Badge (`text-[9px]`, amber border/tint, minimal sparkle icon).
+2. **Short Editorial Title:** Maximum 2 lines (`line-clamp-2 min-h-[44px]`), stripping long SEO pipe suffixes (`| Klever Textile`).
+3. **Product Type / Subcategory:** Subtle uppercase typography (e.g. `Mutfak & Şef Önlüğü`, `Servis Bel Önlüğü`).
+4. **Price & MoQ:** High-contrast unit price (`3.700 ₺ / adet`) paired with minimum order requirement (`Minimum sipariş: 10 adet`).
+5. **B2B CTA Button:** Direct `Sipariş Ver →` button in black-gold styling that navigates straight to `/shop/:id`.
+
+### 5.6 Product Detail & Pricing Formula
+- In `src/pages/shop/[id].tsx`, the price shown is the **Unit Price (Tane Fiyatı)**: `3.700 ₺ / adet`.
+- The minimum order quantity is **10 pieces**.
+- The total price formula in the order panel is strictly:
+  $$\text{Total} = \text{Unit Price} \times \text{Quantity}$$
+  *(e.g., $3.700 \text{ \TL} \times 10 = 37.000 \text{ \TL}$)*.
+
+### 5.7 Mobile Swipe Gallery (`ProductGallery.tsx`)
+- On touch devices, users can swipe left or right to browse all angles of a product smoothly.
+- Implemented with Framer Motion directional slide animations and native touch listeners (`onTouchStart`, `onTouchMove`, `onTouchEnd`).
+- `touch-pan-y` is preserved so vertical page scrolling is never blocked.
+- Includes a full-screen Lightbox modal that also supports touch swipe and keyboard arrow keys.
+
+---
+
+## 6. Payment & Webhook Integration (Shopier)
+
+### 6.1 Server Architecture (`server/server.ts` & `server/shopierService.ts`)
+- **Health Check:** `GET /api/shopier/health`
+- **Create Session:** `POST /api/shopier/checkout`
+  - Receives `cart`, `buyer`, and `totalAmount`.
+  - Initializes a Shopier payment session via `@nopeion/shopier`.
+  - Returns the payment URL or form HTML to the client.
+- **Webhook Endpoint:** `POST /api/shopier/webhook`
+  - Uses `express.raw({ type: 'application/json' })` to preserve the exact raw payload byte-for-byte.
+  - Verifies the HMAC-SHA256 signature in the `Shopier-Signature` header against `process.env.SHOPIER_WEBHOOK_SECRET`.
+  - Dispatches `order.created`, `order.paid`, and `order.cancelled` events.
+
+### 6.2 Testing & Characterization
+- Automated tests live in `tests/shopierService.test.mjs`.
+- Run characterization tests at any time via:
+  ```bash
+  npm run test:shopier
+  ```
+- Validates:
+  1. Media URL resolution (handling varied Shopier payload structures).
+  2. HMAC-SHA256 signature verification (valid vs tampered signatures).
+  3. Webhook event handling.
+
+---
+
+## 7. Internationalization (i18n) Architecture
+
+The application supports 6 languages:
+- `tr` — Türkçe (Default)
+- `en` — English
+- `de` — Deutsch
+- `es` — Español
+- `ru` — Русский
+- `ar` — العربية (with RTL typography handling)
+
+### Rules for Adding / Updating Copy:
+1. **Never hardcode strings in components:** Always use `t('namespace.key')` or `<Trans />`.
+2. **Synchronize all 6 files:** Whenever you add a new key in `src/translations/tr/global.json`, you **must** add the corresponding translated key in `en`, `de`, `es`, `ru`, and `ar`.
+3. **Pluralization / Interpolation:** Use `{{count}}` variables (e.g. `"productsCount": "{{count}} Ürün Listeleniyor"` / `"Showing {{count}} products"`).
+
+---
+
+## 8. Build & Deployment Lifecycle
+
+### 8.1 Build Command Chain
+The `npm run build` script executes four sequential steps:
+```bash
+node scripts/generate-sitemap.mjs && tsc && vite build && npm run build:server
+```
+1. `generate-sitemap.mjs`: Fetches live slugs from Sanity CMS and writes `public/sitemap.xml` with priority and alternate hreflang tags.
+2. `tsc`: Validates TypeScript across all files.
+3. `vite build`: Minifies and bundles client-side React code into `dist/`.
+4. `npm run build:server`: Uses `esbuild` to bundle `server/server.ts` and `server/shopierService.ts` into `dist/server.mjs`.
+
+### 8.2 Environment Variables
+
+| Variable | Description | Where It's Used |
+|---|---|---|
+| `VITE_SANITY_PROJECT_ID` | Sanity Project ID (`bsdd39m4`) | Client CMS queries |
+| `VITE_SANITY_DATASET` | Sanity Dataset (`production`) | Client CMS queries |
+| `SANITY_API_TOKEN` | Sanity write/management token | Build sitemap & migration scripts |
+| `SHOPIER_API_KEY` | Shopier merchant API key | Backend proxy checkout |
+| `SHOPIER_API_SECRET` | Shopier API secret | Backend proxy checkout |
+| `SHOPIER_WEBHOOK_SECRET` | HMAC signature secret | Webhook verification |
+| `VITE_PUBLIC_URL` | Base public URL (`https://klevertextile.com`) | Sitemap, SEO, return URLs |
+
+---
+
+## 9. Critical Invariants & Rules for Future Agents (Do's and Don'ts)
+
+### ⛔ NEVER DO:
+- **Do NOT combine products into variants:** The client explicitly decided against variant drop-downs for aprons. Keep all 9 products as separate standalone entries.
+- **Do NOT obscure apron visuals:** Never place floating tags, stickers, or badges that overlap the neckline, straps, or body of the apron image.
+- **Do NOT create 4-column catalog grids:** Always use `lg:grid-cols-3`. 9 items in 4 columns leave a single orphan card with 3 empty slots.
+- **Do NOT hardcode UI text:** Every text change must go through `src/translations/*/global.json`.
+- **Do NOT break MoQ math:** Minimum order quantity for aprons is 10 pieces. Total price must always be $10 \times \text{Unit Price}$.
+
+### ✅ ALWAYS DO:
+- **Run verification commands before submitting work:**
+  ```bash
+  npm run test:shopier
+  npm run build
+  ```
+- **Maintain Fallback Integrity:** When updating product titles, images, or Shopier IDs in Sanity, update `src/data/shopProducts.ts` in sync so offline fallbacks never drift.
+- **Respect Waist Apron Scaling:** When adding or modifying apron components, preserve the `isWaistApron` check and `scale-[1.28]` compensation.
+- **Keep SEO meta tags accurate:** Ensure `public/sitemap.xml` is regenerated and product slugs remain stable.

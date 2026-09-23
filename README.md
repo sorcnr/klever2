@@ -1,27 +1,55 @@
-# React + TypeScript + Vite
+# Klever Textile — Web & E-Commerce Platform
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+> **Luxury Hospitality & Corporate Textile Manufacturing**  
+> Official web platform, editorial showcase, and B2B catalog for Klever Textile.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 📖 Essential Documentation
 
-## Expanding the ESLint configuration
+Before making any modifications to this repository, please review the dedicated documentation:
 
-If you are developing a production application, we recommend updating the configuration to enable type aware lint rules:
+- **[SYSTEM_GUIDE.md](./SYSTEM_GUIDE.md)**: **Architecture & Agent Playbook** — Core tech stack, Sanity CMS & Shopier payment flows, 9 standalone product models, 3-column grid invariant, waist apron visual scaling, i18n rules, and critical developer guardrails.
+- **[DESIGN.md](./DESIGN.md)**: **Design Specification (Charcoal Edge)** — Color palette, typography scale, spacing tokens, and B2B luxury aesthetic guidelines.
 
-- Configure the top-level `parserOptions` property like this:
+---
 
-```js
-   parserOptions: {
-    ecmaVersion: 'latest',
-    sourceType: 'module',
-    project: ['./tsconfig.json', './tsconfig.node.json'],
-    tsconfigRootDir: __dirname,
-   },
+## 🚀 Quick Start
+
+### Prerequisites
+- Node.js `24.x` (see `.nvmrc`)
+- npm `9.x+`
+
+### Installation
+```bash
+npm install
 ```
 
-- Replace `plugin:@typescript-eslint/recommended` to `plugin:@typescript-eslint/recommended-type-checked` or `plugin:@typescript-eslint/strict-type-checked`
-- Optionally add `plugin:@typescript-eslint/stylistic-type-checked`
-- Install [eslint-plugin-react](https://github.com/jsx-eslint/eslint-plugin-react) and add `plugin:react/recommended` & `plugin:react/jsx-runtime` to the `extends` list
+### Development
+```bash
+# Start Vite development server
+npm run dev
+
+# Run Shopier webhook & media characterization tests
+npm run test:shopier
+```
+
+### Production Build
+```bash
+# Generates sitemap, validates types, builds client Vite bundle, and compiles server with esbuild
+npm run build
+
+# Start production server
+npm run start
+```
+
+---
+
+## 🛠️ Tech Stack
+
+- **Frontend:** React 18, TypeScript, Vite, Tailwind CSS, Framer Motion
+- **Routing:** `@generouted/react-router` (file-based routing in `src/pages`)
+- **i18n:** `react-i18next` (TR, EN, DE, ES, RU, AR)
+- **CMS:** Sanity.io (`bsdd39m4`, dataset `production`)
+- **Payments:** Shopier 3D Secure API & HMAC-SHA256 Webhook proxy
+- **Server:** Node.js Express (`server/server.ts` $\rightarrow$ `dist/server.mjs`)
