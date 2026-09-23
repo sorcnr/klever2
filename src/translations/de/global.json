@@ -166,10 +166,12 @@
             "priceDesc": "Preis: Absteigend"
         },
         "product": {
-            "customLogoBadge": "Mit Logo-Stickerei",
+            "customLogoBadge": "Logo-Stickerei Option",
             "minOrder": "Mindestbestellmenge: {{count}} Stück",
             "price": "Preis",
-            "addToCart": "In den Warenkorb"
+            "unitSuffix": "/ Stück",
+            "orderNow": "Jetzt bestellen",
+            "addToCart": "Jetzt bestellen"
         },
         "cart": {
             "title": "Warenkorb ({{count}})",
@@ -201,6 +203,8 @@
             "feature3": "Kostenloser Versand ab 1.500 ₺",
             "feature4": "Großhandels- & Unternehmenslösungen",
             "searchPlaceholder": "Produkt suchen...",
+            "productsCount": "{{count}} Produkte",
+            "singleProductCount": "1 Produkt",
             "noResultsTitle": "Keine Produkte gefunden",
             "noResultsDesc": "Versuchen Sie einen anderen Suchbegriff oder eine andere Kategorie.",
             "resetFilters": "Filter zurücksetzen"

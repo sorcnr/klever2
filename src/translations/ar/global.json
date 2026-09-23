@@ -261,10 +261,12 @@
             "priceDesc": "السعر: من الأعلى إلى الأقل"
         },
         "product": {
-            "customLogoBadge": "تطريز الشعار متاح",
+            "customLogoBadge": "خيار تطريز الشعار",
             "minOrder": "الحد الأدنى للطلب: {{count}} قطعة",
             "price": "السعر",
-            "addToCart": "أضف إلى السلة"
+            "unitSuffix": "/ قطعة",
+            "orderNow": "اطلب الآن",
+            "addToCart": "اطلب الآن"
         },
         "cart": {
             "title": "سلة التسوق ({{count}})",
@@ -296,6 +298,8 @@
             "feature3": "شحن مجاني للطلبات فوق 1,500 ₺",
             "feature4": "حلول الجملة والشركات",
             "searchPlaceholder": "ابحث عن المنتجات...",
+            "productsCount": "{{count}} منتجات",
+            "singleProductCount": "منتج واحد",
             "noResultsTitle": "لم يتم العثور على منتجات مطابقة",
             "noResultsDesc": "جرب استخدام مصطلح بحث آخر أو اختر فئة مختلفة.",
             "resetFilters": "إعادة ضبط الفلاتر"

@@ -174,13 +174,10 @@ export default function ShopIndex() {
       {/* Catalog Main Container */}
       <main className="container-max px-5 md:px-8 lg:px-20 pt-10">
         {/* Filters & Search Bar */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-8 border-b border-klever-border/10">
-          {/* Category Tabs */}
-          <div className="relative -mx-5 w-[calc(100%+2.5rem)] md:mx-0 md:w-auto overflow-hidden">
-            {/* Right Fade Mask for mobile scroll hint */}
-            <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-10 bg-gradient-to-l from-klever-primary via-klever-primary/80 to-transparent z-10 md:hidden" />
-
-            <div className="flex items-center gap-2 overflow-x-auto no-scrollbar py-1 px-5 md:px-0 scroll-smooth">
+        <div className="flex flex-col gap-6 pb-8 border-b border-klever-border/10">
+          {/* Category Tabs: Full width, spacious, no clipping */}
+          <div className="relative -mx-5 w-[calc(100%+2.5rem)] md:mx-0 md:w-full overflow-hidden">
+            <div className="flex items-center md:flex-wrap gap-2 sm:gap-2.5 overflow-x-auto no-scrollbar py-1 px-5 md:px-0 scroll-smooth">
               {categories.map((cat) => {
                 const isSelected = selectedCategory === cat.id;
                 return (
@@ -194,7 +191,7 @@ export default function ShopIndex() {
                         block: 'nearest',
                       });
                     }}
-                    className={`px-4 py-2 rounded-full text-[10px] md:text-[11px] uppercase tracking-[0.14em] transition-all duration-300 flex-shrink-0 font-medium whitespace-nowrap active:scale-95 ${
+                    className={`px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-[10px] sm:text-[11px] uppercase tracking-[0.14em] transition-all duration-300 flex-shrink-0 font-medium whitespace-nowrap active:scale-95 ${
                       isSelected
                         ? 'bg-klever-gold-primary text-klever-text-dark font-semibold shadow-[0_2px_12px_rgba(196,169,106,0.25)] ring-1 ring-klever-gold-light/40'
                         : 'bg-klever-surface text-klever-text-secondary border border-klever-border/10 hover:border-klever-gold-primary/40 hover:text-klever-text-primary'
@@ -204,44 +201,55 @@ export default function ShopIndex() {
                   </button>
                 );
               })}
-              {/* Spacer so the last item can be scrolled cleanly into view */}
-              <div className="w-6 flex-shrink-0 md:hidden" aria-hidden="true" />
+              {/* Spacer on mobile so the last item can be scrolled cleanly into view */}
+              <div className="w-5 flex-shrink-0 md:hidden" aria-hidden="true" />
             </div>
           </div>
 
-          {/* Search & Sort Controls */}
-          <div className="flex items-center gap-3">
-            {/* Search */}
-            <div className="relative flex-1 md:w-56">
-              <MagnifyingGlassIcon className="w-4 h-4 text-klever-text-muted absolute left-3 top-1/2 -translate-y-1/2" />
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                aria-label={t('shop.index.searchPlaceholder')}
-                placeholder={t('shop.index.searchPlaceholder')}
-                className="w-full bg-klever-surface border border-klever-border/15 rounded-full pl-9 pr-4 py-1.5 text-xs text-klever-text-primary placeholder-klever-text-muted focus:outline-none focus:border-klever-gold-primary transition-colors"
-              />
+          {/* Sub-bar / Controls: Product Count + Search + Sort */}
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-1">
+            {/* Product Count Indicator */}
+            <div className="text-[11px] sm:text-xs uppercase tracking-wider text-klever-text-muted font-mono font-medium">
+              {filteredProducts.length === 1
+                ? t('shop.index.singleProductCount', { count: filteredProducts.length, defaultValue: '1 Ürün Listeleniyor' })
+                : t('shop.index.productsCount', { count: filteredProducts.length, defaultValue: `${filteredProducts.length} Ürün Listeleniyor` })
+              }
             </div>
 
-            {/* Sort Dropdown */}
-            <div className="relative">
-              <select
-                value={sortBy}
-                aria-label={t('shop.sort.featured')}
-                onChange={(e) => setSortBy(e.target.value as 'featured' | 'price-asc' | 'price-desc')}
-                className="bg-klever-surface border border-klever-border/15 rounded-full px-4 py-1.5 text-xs text-klever-text-secondary focus:outline-none focus:border-klever-gold-primary cursor-pointer transition-colors"
-              >
-                <option value="featured" className="bg-klever-surface text-klever-text-primary">
-                  {t('shop.sort.featured')}
-                </option>
-                <option value="price-asc" className="bg-klever-surface text-klever-text-primary">
-                  {t('shop.sort.priceAsc')}
-                </option>
-                <option value="price-desc" className="bg-klever-surface text-klever-text-primary">
-                  {t('shop.sort.priceDesc')}
-                </option>
-              </select>
+            {/* Search & Sort Controls */}
+            <div className="flex items-center gap-3">
+              {/* Search */}
+              <div className="relative flex-1 sm:w-64">
+                <MagnifyingGlassIcon className="w-4 h-4 text-klever-text-muted absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  aria-label={t('shop.index.searchPlaceholder')}
+                  placeholder={t('shop.index.searchPlaceholder')}
+                  className="w-full bg-klever-surface border border-klever-border/15 rounded-full pl-9 pr-4 py-2 text-xs text-klever-text-primary placeholder-klever-text-muted focus:outline-none focus:border-klever-gold-primary transition-colors"
+                />
+              </div>
+
+              {/* Sort Dropdown */}
+              <div className="relative">
+                <select
+                  value={sortBy}
+                  aria-label={t('shop.sort.featured')}
+                  onChange={(e) => setSortBy(e.target.value as 'featured' | 'price-asc' | 'price-desc')}
+                  className="bg-klever-surface border border-klever-border/15 rounded-full px-4 py-2 text-xs text-klever-text-secondary focus:outline-none focus:border-klever-gold-primary cursor-pointer transition-colors"
+                >
+                  <option value="featured" className="bg-klever-surface text-klever-text-primary">
+                    {t('shop.sort.featured')}
+                  </option>
+                  <option value="price-asc" className="bg-klever-surface text-klever-text-primary">
+                    {t('shop.sort.priceAsc')}
+                  </option>
+                  <option value="price-desc" className="bg-klever-surface text-klever-text-primary">
+                    {t('shop.sort.priceDesc')}
+                  </option>
+                </select>
+              </div>
             </div>
           </div>
         </div>
@@ -249,8 +257,8 @@ export default function ShopIndex() {
         {/* Products Grid */}
         <div className="pt-8">
           {loading ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {[...Array(4)].map((_, i) => (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+              {[...Array(6)].map((_, i) => (
                 <div key={i} className="aspect-[4/5] bg-klever-surface animate-pulse rounded-sm" />
               ))}
             </div>
@@ -270,7 +278,7 @@ export default function ShopIndex() {
               </button>
             </div>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 lg:gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
               {filteredProducts.map((product) => (
                 <ProductCard key={product._id} product={product} />
               ))}

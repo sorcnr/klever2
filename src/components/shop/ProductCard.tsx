@@ -1,8 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ShoppingBagIcon, SparklesIcon } from '@heroicons/react/24/outline';
+import { SparklesIcon } from '@heroicons/react/24/outline';
 import { Product } from '../../types/shop';
-import { useCart } from '../../context/CartContext';
 import { useTranslation } from 'react-i18next';
 import { resolveProductImages } from '../../utils/productImages';
 
@@ -10,115 +9,172 @@ interface ProductCardProps {
   product: Product;
 }
 
+function getProductType(product: Product, lang: string): string {
+  const t = (product.title || '').toLowerCase();
+  const s = (product.slug?.current || '').toLowerCase();
+  const isTr = lang === 'tr';
+
+  if (t.includes('chef') || s.includes('chef')) {
+    return isTr ? 'Mutfak & Şef Önlüğü' : 'Chef & Kitchen Apron';
+  }
+  if (t.includes('waist') || s.includes('waist') || t.includes('belden')) {
+    return isTr ? 'Servis Bel Önlüğü' : 'Hospitality Waist Apron';
+  }
+  if (t.includes('bistro') || s.includes('bistro') || t.includes('rouge')) {
+    return isTr ? 'Kafe & Bistro Önlüğü' : 'Café & Bistro Apron';
+  }
+  if (t.includes('sumi') || s.includes('sumi') || t.includes('savoy') || s.includes('service')) {
+    return isTr ? 'Servis & Barista Önlüğü' : 'Hospitality Service Apron';
+  }
+  if (product.category === 'hotel') {
+    return isTr ? 'Lüks Otel Tekstili' : 'Luxury Hotel Linen';
+  }
+  if (product.category === 'spa') {
+    return isTr ? 'Spa & Bornoz' : 'Spa & Robe';
+  }
+  return isTr ? 'Hospitality & Servis' : 'Hospitality & Service';
+}
+
+function getCollectionName(product: Product): string {
+  if (product.badge && product.badge.toUpperCase().includes('COLLECTION')) {
+    return product.badge.toUpperCase();
+  }
+  const t = (product.title || '').toLowerCase();
+  if (t.includes('rouge') || t.includes('bistro')) return 'ROUGE CAFÉ COLLECTION';
+  if (t.includes('sumi')) return 'SUMI COLLECTION';
+  if (t.includes('savoy')) return 'SAVOY COLLECTION';
+  return product.badge ? product.badge.toUpperCase() : 'HOSPITALITY COLLECTION';
+}
+
 export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
-  const { addItem } = useCart();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const images = resolveProductImages(product);
   const primaryImage = images[0];
   const secondaryImage = images[1];
 
+  // Detect waist aprons for scale compensation
+  const isWaistApron =
+    product.slug?.current?.toLowerCase().includes('waist') ||
+    product.title?.toLowerCase().includes('waist') ||
+    product.title?.toLowerCase().includes('belden');
+
+  // Clean short editorial title (stripping long SEO pipes for card display)
+  const shortTitle = product.title.split('|')[0].trim();
+  const collectionName = getCollectionName(product);
+  const productType = getProductType(product, i18n.language);
+
   return (
-    <div className="group flex flex-col bg-klever-surface border border-klever-border/10 hover:border-klever-gold-primary/40 transition-all duration-300 rounded-sm overflow-hidden shadow-sm">
-      {/* Image Area with Secondary Image Crossfade */}
+    <div className="group flex flex-col bg-klever-surface border border-klever-border/10 hover:border-klever-gold-primary/40 transition-all duration-300 rounded-sm overflow-hidden shadow-[0_2px_12px_rgba(0,0,0,0.02)] hover:shadow-[0_8px_30px_rgba(196,169,106,0.12)]">
+      {/* 1. Standardized Frame & Scaled Visual Viewport */}
       <Link
         to={`/shop/${product.slug.current}`}
-        className="aspect-[4/5] overflow-hidden bg-klever-void relative block"
+        className="aspect-[4/5] w-full overflow-hidden bg-[#FBFBFA] dark:bg-[#121212] relative block border-b border-klever-border/10"
       >
-        <img
-          src={primaryImage}
-          alt={product.title}
-          className={`w-full h-full object-cover transition-all duration-700 group-hover:scale-105 ${
-            secondaryImage ? 'group-hover:opacity-0' : ''
-          }`}
-          loading="lazy"
-        />
-
-        {secondaryImage && (
+        <div className="w-full h-full p-4 flex items-center justify-center relative">
           <img
-            src={secondaryImage}
-            alt={`${product.title} - 2`}
-            className="absolute inset-0 w-full h-full object-cover opacity-0 transition-all duration-700 group-hover:opacity-100 group-hover:scale-105"
+            src={primaryImage}
+            alt={shortTitle}
+            className={`w-full h-full object-contain transition-all duration-700 ${
+              isWaistApron
+                ? 'scale-[1.28] group-hover:scale-[1.33]'
+                : 'scale-[0.98] group-hover:scale-[1.03]'
+            } ${secondaryImage ? 'group-hover:opacity-0' : ''}`}
             loading="lazy"
           />
-        )}
 
-        <div className="absolute inset-0 bg-klever-primary/0 group-hover:bg-klever-primary/10 transition-colors duration-300" />
-
-        {/* Multi-image subtle counter dots */}
-        {images.length > 1 && (
-          <div className="absolute bottom-2.5 right-2.5 flex items-center gap-1 z-10 bg-black/60 backdrop-blur-sm px-1.5 py-0.5 rounded-full border border-white/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-            {images.slice(0, 4).map((_, i) => (
-              <span
-                key={i}
-                className={`w-1 h-1 rounded-full ${
-                  i === 0 ? 'bg-klever-gold-primary' : 'bg-white/40'
-                }`}
-              />
-            ))}
-            {images.length > 4 && (
-              <span className="text-[8px] font-mono text-white/70">+{images.length - 4}</span>
-            )}
-          </div>
-        )}
-
-        {/* Badges */}
-        <div className="absolute top-3 left-3 flex flex-col gap-1.5 z-10">
-          {product.badge && (
-            <span className="text-[10px] uppercase tracking-widest font-mono bg-klever-gold-primary text-klever-void px-2 py-0.5 font-semibold rounded-sm shadow-md">
-              {product.badge}
-            </span>
+          {secondaryImage && (
+            <img
+              src={secondaryImage}
+              alt={`${shortTitle} - Detail`}
+              className={`absolute inset-0 w-full h-full object-contain p-4 opacity-0 transition-all duration-700 group-hover:opacity-100 ${
+                isWaistApron
+                  ? 'scale-[1.28] group-hover:scale-[1.33]'
+                  : 'scale-[0.98] group-hover:scale-[1.03]'
+              }`}
+              loading="lazy"
+            />
           )}
-          {product.customizable && (
-            <span className="text-[9px] uppercase tracking-wider font-sans bg-black/70 backdrop-blur-md text-amber-200 px-2 py-0.5 rounded-sm border border-amber-500/20 flex items-center gap-1">
-              <SparklesIcon className="w-2.5 h-2.5" /> {t('shop.product.customLogoBadge')}
-            </span>
+
+          {/* Subtle Luxury Overlay on Hover */}
+          <div className="absolute inset-0 bg-black/0 group-hover:bg-black/[0.02] transition-colors pointer-events-none" />
+
+          {/* Discreet Multi-image Indicator */}
+          {images.length > 1 && (
+            <div className="absolute bottom-3 right-3 flex items-center gap-1 z-10 bg-black/60 backdrop-blur-sm px-1.5 py-0.5 rounded-full border border-white/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+              {images.slice(0, 4).map((_, i) => (
+                <span
+                  key={i}
+                  className={`w-1 h-1 rounded-full ${
+                    i === 0 ? 'bg-klever-gold-primary' : 'bg-white/40'
+                  }`}
+                />
+              ))}
+              {images.length > 4 && (
+                <span className="text-[8px] font-mono text-white/70">+{images.length - 4}</span>
+              )}
+            </div>
           )}
         </div>
       </Link>
 
-      {/* Info Area */}
-      <div className="p-4 flex-1 flex flex-col justify-between bg-klever-surface">
+      {/* 2. Standardized Information Hierarchy */}
+      <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between bg-klever-surface">
         <div>
-          <span className="text-[10px] uppercase tracking-widest text-klever-gold-primary font-mono block mb-1">
-            {product.category === 'kitchen' && t('shop.categories.kitchen')}
-            {product.category === 'hotel' && t('shop.categories.hotel')}
-            {product.category === 'spa' && t('shop.categories.spa')}
-            {product.category === 'corporate' && t('shop.categories.corporate')}
-          </span>
+          {/* Header Row: Minimal Collection Name & Logo Nakış Opsiyonu Badge */}
+          <div className="flex items-center justify-between gap-2 mb-2">
+            <span className="text-[10px] uppercase tracking-[0.16em] text-klever-gold-primary font-mono font-semibold truncate">
+              {collectionName}
+            </span>
 
-          <Link to={`/shop/${product.slug.current}`}>
-            <h3 className="text-sm font-serif text-klever-text-primary group-hover:text-klever-gold-primary transition-colors line-clamp-2 min-h-[40px] leading-snug">
-              {product.title}
+            {product.customizable && (
+              <span className="inline-flex items-center gap-1 text-[9px] uppercase tracking-wider font-mono text-amber-600 dark:text-amber-300 bg-amber-500/10 border border-amber-500/20 px-2 py-0.5 rounded-[2px] font-medium whitespace-nowrap flex-shrink-0">
+                <SparklesIcon className="w-2.5 h-2.5 text-klever-gold-primary" />
+                {t('shop.product.customLogoBadge', 'Logo Nakış Opsiyonu')}
+              </span>
+            )}
+          </div>
+
+          {/* Short Editorial Product Name (Max 2 lines) */}
+          <Link to={`/shop/${product.slug.current}`} className="block">
+            <h3 className="text-base font-serif font-normal text-klever-text-primary dark:text-white group-hover:text-klever-gold-primary transition-colors line-clamp-2 leading-snug min-h-[44px]">
+              {shortTitle}
             </h3>
           </Link>
 
-          {product.minOrder && product.minOrder > 1 && (
-            <p className="text-[11px] text-klever-text-muted mt-1">
-              {t('shop.product.minOrder', { count: product.minOrder })}
-            </p>
-          )}
+          {/* Category / Product Type (Light secondary typography) */}
+          <p className="text-[11px] text-klever-text-muted font-sans tracking-wider mt-1 uppercase">
+            {productType}
+          </p>
         </div>
 
-        {/* Price and CTA */}
-        <div className="mt-4 pt-3 border-t border-klever-border/10 flex items-center justify-between gap-2">
+        {/* 3. Pricing, MoQ & B2B Order Button */}
+        <div className="mt-5 pt-3.5 border-t border-klever-border/10 flex items-end justify-between gap-3">
           <div>
-            <span className="text-xs text-klever-text-muted block text-[10px] uppercase font-mono">
-              {t('shop.product.price')}
-            </span>
-            <span className="text-base font-semibold font-mono text-klever-text-primary">
-              {product.price.toLocaleString('tr-TR')} ₺
+            {/* Main Price */}
+            <div className="flex items-baseline gap-1">
+              <span className="text-lg font-semibold font-mono text-klever-text-primary dark:text-white tracking-tight">
+                {product.price.toLocaleString('tr-TR')} ₺
+              </span>
+              <span className="text-[11px] text-klever-text-muted font-mono">
+                {t('shop.product.unitSuffix', '/ adet')}
+              </span>
+            </div>
+
+            {/* Minimum Order Quantity (High contrast, clearly visible) */}
+            <span className="block text-[11px] font-mono text-klever-text-secondary dark:text-neutral-300 font-medium mt-0.5">
+              {t('shop.product.minOrder', { count: product.minOrder || 10 })}
             </span>
           </div>
 
-          <button
-            onClick={() => addItem(product, product.minOrder || 1)}
-            aria-label={t('shop.product.addToCart')}
-            className="p-2.5 rounded bg-klever-elevated/40 hover:bg-klever-gold-primary hover:text-klever-void text-klever-text-primary border border-klever-border/15 hover:border-klever-gold-primary transition-all duration-200 flex items-center justify-center gap-1 text-xs font-medium"
-            title={t('shop.product.addToCart')}
+          {/* B2B Order CTA */}
+          <Link
+            to={`/shop/${product.slug.current}`}
+            aria-label={`${shortTitle} - ${t('shop.product.orderNow', 'Sipariş Ver')}`}
+            className="px-3.5 py-2 rounded-sm bg-klever-void text-klever-gold-primary hover:bg-klever-gold-primary hover:text-klever-text-dark border border-klever-gold-primary/30 hover:border-klever-gold-primary font-mono text-xs font-semibold tracking-wider transition-all duration-200 shadow-sm flex items-center gap-1.5 whitespace-nowrap active:scale-95 flex-shrink-0"
           >
-            <ShoppingBagIcon className="w-4 h-4" />
-            <span className="hidden sm:inline text-[11px]">{t('shop.product.addToCart')}</span>
-          </button>
+            <span>{t('shop.product.orderNow', 'Sipariş Ver')}</span>
+            <span className="text-xs transition-transform duration-200 group-hover:translate-x-0.5">→</span>
+          </Link>
         </div>
       </div>
     </div>

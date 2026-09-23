@@ -261,10 +261,12 @@
             "priceDesc": "Price: High to Low"
         },
         "product": {
-            "customLogoBadge": "Custom Logo",
+            "customLogoBadge": "Logo Embroidery Option",
             "minOrder": "Minimum order: {{count}} pcs",
             "price": "Price",
-            "addToCart": "Add to Cart"
+            "unitSuffix": "/ piece",
+            "orderNow": "Order Now",
+            "addToCart": "Order Now"
         },
         "cart": {
             "title": "Shopping Cart ({{count}})",
@@ -296,6 +298,8 @@
             "feature3": "Free Shipping over 1,500 ₺",
             "feature4": "Wholesale & Corporate Solutions",
             "searchPlaceholder": "Search products...",
+            "productsCount": "{{count}} Products",
+            "singleProductCount": "1 Product",
             "noResultsTitle": "No products match your search",
             "noResultsDesc": "Try adjusting your search terms or category filter.",
             "resetFilters": "Reset Filters"

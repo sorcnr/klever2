@@ -166,10 +166,12 @@
             "priceDesc": "Цена: по убыванию"
         },
         "product": {
-            "customLogoBadge": "С вышивкой логотипа",
+            "customLogoBadge": "Опция вышивки логотипа",
             "minOrder": "Минимальный заказ: {{count}} шт.",
             "price": "Цена",
-            "addToCart": "В корзину"
+            "unitSuffix": "/ шт.",
+            "orderNow": "Заказать",
+            "addToCart": "Заказать"
         },
         "cart": {
             "title": "Корзина покупок ({{count}})",
@@ -201,6 +203,8 @@
             "feature3": "Бесплатная доставка от 1 500 ₺",
             "feature4": "Оптовые и корпоративные решения",
             "searchPlaceholder": "Поиск товаров...",
+            "productsCount": "{{count}} Товаров",
+            "singleProductCount": "1 Товар",
             "noResultsTitle": "Товары не найдены",
             "noResultsDesc": "Попробуйте изменить поисковый запрос или категорию.",
             "resetFilters": "Сбросить фильтры"

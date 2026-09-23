@@ -261,10 +261,12 @@
             "priceDesc": "Fiyat: Yüksekten Düşüğe"
         },
         "product": {
-            "customLogoBadge": "Logo Nakışlı",
+            "customLogoBadge": "Logo Nakış Opsiyonu",
             "minOrder": "Minimum sipariş: {{count}} adet",
             "price": "Fiyat",
-            "addToCart": "Sepete Ekle"
+            "unitSuffix": "/ adet",
+            "orderNow": "Sipariş Ver",
+            "addToCart": "Sipariş Ver"
         },
         "cart": {
             "title": "Alışveriş Sepeti ({{count}})",
@@ -296,6 +298,8 @@
             "feature3": "1.500 ₺ Üzeri Ücretsiz Kargo",
             "feature4": "Toptan & Kurumsal Çözümler",
             "searchPlaceholder": "Ürün ara...",
+            "productsCount": "{{count}} Ürün Listeleniyor",
+            "singleProductCount": "1 Ürün Listeleniyor",
             "noResultsTitle": "Aramanızla eşleşen ürün bulunamadı",
             "noResultsDesc": "Farklı bir arama terimi veya kategori deneyin.",
             "resetFilters": "Filtreleri Sıfırla"

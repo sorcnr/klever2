@@ -166,10 +166,12 @@
             "priceDesc": "Precio: Mayor a Menor"
         },
         "product": {
-            "customLogoBadge": "Con Logo Bordado",
+            "customLogoBadge": "Opción Bordado de Logo",
             "minOrder": "Pedido mínimo: {{count}} uds.",
             "price": "Precio",
-            "addToCart": "Añadir al Carrito"
+            "unitSuffix": "/ ud.",
+            "orderNow": "Pedir Ahora",
+            "addToCart": "Pedir Ahora"
         },
         "cart": {
             "title": "Carrito de Compras ({{count}})",
@@ -201,6 +203,8 @@
             "feature3": "Envío Gratis a partir de 1.500 ₺",
             "feature4": "Soluciones al por Mayor y Corporativas",
             "searchPlaceholder": "Buscar productos...",
+            "productsCount": "{{count}} Productos",
+            "singleProductCount": "1 Producto",
             "noResultsTitle": "No se encontraron productos coincidentes",
             "noResultsDesc": "Intenta con otro término de búsqueda o selecciona otra categoría.",
             "resetFilters": "Restablecer Filtros"
