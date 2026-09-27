@@ -68,8 +68,19 @@ export const productService = {
     const baseMap = new Map<string, Product>();
     fallbackProducts.forEach((p) => baseMap.set(p._id, p));
 
-    // Overlay Sanity products
-    sanityList.forEach((p) => baseMap.set(p._id, { ...baseMap.get(p._id), ...p }));
+    // Overlay Sanity products (preserving curated lifestyle images from fallbackProducts if defined)
+    sanityList.forEach((p) => {
+      const fallback = baseMap.get(p._id);
+      if (fallback) {
+        baseMap.set(p._id, {
+          ...p,
+          imageUrl: fallback.imageUrl || p.imageUrl,
+          images: fallback.images && fallback.images.length > 0 ? fallback.images : p.images,
+        });
+      } else {
+        baseMap.set(p._id, p);
+      }
+    });
 
     // Overlay Custom / Admin overrides
     customList.forEach((p) => baseMap.set(p._id, { ...baseMap.get(p._id), ...p }));

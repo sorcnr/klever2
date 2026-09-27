@@ -187,6 +187,33 @@ html.light {
   .container-max {
     @apply max-w-[1280px] mx-auto w-full;
   }
+
+  /* Shop Masonry Layout (Pinterest style) */
+  .shop-masonry-grid {
+    column-count: 3;
+    column-gap: 22px;
+  }
+
+  @media (max-width: 900px) {
+    .shop-masonry-grid {
+      column-count: 2;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .shop-masonry-grid {
+      column-count: 1;
+    }
+  }
+
+  .shop-masonry-item {
+    break-inside: avoid;
+    -webkit-column-break-inside: avoid;
+    page-break-inside: avoid;
+    margin-bottom: 22px;
+    display: inline-block;
+    width: 100%;
+  }
 }
 
 /* Custom scrollbar for premium look */

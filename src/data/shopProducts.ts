@@ -17,11 +17,11 @@ export const fallbackProducts: Product[] = [
       "minOrder": 10,
       "inStock": true,
       "stockQuantity": 100,
-      "imageUrl": "https://cdn.shopier.app/pictures_large/klevertextile_a956a722-ed62-474c-9e86-48da4a3547a8.png",
+      "imageUrl": "https://cdn.sanity.io/images/bsdd39m4/production/a81ea62621f0bede31d5c9c42e8797fbed9eeebd-1122x1402.png",
       "images": [
+          "https://cdn.sanity.io/images/bsdd39m4/production/a81ea62621f0bede31d5c9c42e8797fbed9eeebd-1122x1402.png",
           "https://cdn.sanity.io/images/bsdd39m4/production/317f97aff5b00bda338afc3de07c71c43108bfdb-1024x1536.png",
           "https://cdn.sanity.io/images/bsdd39m4/production/5e58b19535a049f45190111ba805c7c623b15ebb-1024x1536.png",
-          "https://cdn.sanity.io/images/bsdd39m4/production/a81ea62621f0bede31d5c9c42e8797fbed9eeebd-1122x1402.png",
           "https://cdn.sanity.io/images/bsdd39m4/production/f6d1617d65ef4f3ad86ab5b497e1b4b219d57990-1122x1402.png",
           "https://cdn.sanity.io/images/bsdd39m4/production/b5f29b62fb4a49835c004233dd22f8cc1859d73e-1122x1402.png",
           "https://cdn.sanity.io/images/bsdd39m4/production/cec51517cf81319e057454769465403f8352a922-1122x1402.png",
@@ -70,11 +70,11 @@ export const fallbackProducts: Product[] = [
       "minOrder": 10,
       "inStock": true,
       "stockQuantity": 100,
-      "imageUrl": "https://cdn.shopier.app/pictures_large/klevertextile_176cf95b-0a5e-41d0-81b9-0b4395e28402.png",
+      "imageUrl": "https://cdn.sanity.io/images/bsdd39m4/production/016e728b64ba09f18f2f13e2f345b0616b09be99-1122x1402.png",
       "images": [
+          "https://cdn.sanity.io/images/bsdd39m4/production/016e728b64ba09f18f2f13e2f345b0616b09be99-1122x1402.png",
           "https://cdn.sanity.io/images/bsdd39m4/production/20ba423935ba7fd02da4cf8596f8939cee76f1bb-1122x1402.png",
-          "https://cdn.sanity.io/images/bsdd39m4/production/cac93b9dfca05360d2610d86a5beda2f80b44fab-1222x1287.png",
-          "https://cdn.sanity.io/images/bsdd39m4/production/016e728b64ba09f18f2f13e2f345b0616b09be99-1122x1402.png"
+          "https://cdn.sanity.io/images/bsdd39m4/production/cac93b9dfca05360d2610d86a5beda2f80b44fab-1222x1287.png"
       ],
       "description": "Savoy Striped Service Bib Apron – Technical Specifications & Details (Min. 10 Pieces)\n\nDesigned for upscale restaurants, boutique hotels, cocktail lounges, and premium hospitality venues, the Savoy Striped Service Bib Apron combines an iconic black-and-ivory vertical stripe motif with a structured, professional silhouette.\n\nIts full bib construction delivers maximum garment protection, while the adjustable neck strap with metal hardware and extra-long waist ties ensure an ergonomic, custom fit throughout long service shifts.\n\nProduct Details:\n• Fabric Composition: 65% Polyester, 35% Viscose (220 gsm Premium Gabardine)\n• Pattern: Iconic black & ivory vertical stripe pattern\n• Construction: Full bib coverage with tailored drape\n• Adjustable Neck Strap: Metal buckle adjuster, extends up to 70 cm / 27.5 in\n• Utility Pocket: Functional front utility pocket (28 × 20 cm) sized for POS devices, tablets, and order pads\n• Waist Ties: 90 cm / 35.4 in on each side for front or back tying\n• Fabric Performance: Liquid- and stain-repellent finish, wrinkle-resistant and breathable\n• Laundering: Formulated for repeated industrial hospitality laundering with high color retention\n• Fit: Contemporary unisex service fit\n\nMeasurements:\n• Total Length: 85 cm / 33.5 in | Total Width: 70 cm / 27.5 in\n• Bib Panel: 28 cm H × 26 cm W / 11.0 × 10.2 in\n• Utility Pocket: 28 × 20 cm / 11.0 × 7.9 in\n• Adjustable Neck Strap: Up to 70 cm / 27.5 in\n• Waist Ties: 90 cm / 35.4 in on each side\n\nCustom Size Option:\nNeed a custom size? You can specify your preferred measurements during checkout. The Savoy Bib Apron can be produced according to your requested dimensions.\n\nCustom Logo Embroidery & Branding:\nElevate your service brigade with custom embroidery or precision print. We accept vector artworks (AI, PDF, SVG) or high-resolution PNG files. Logo placement and sizing are confirmed before production.\n\nProduction & Shipping:\n• Minimum Order: 10 pieces\n• Production Lead Time: Approx. 7 business days following logo approval\n• Shipping: Approx. 3–7 business days worldwide | USA orders include DDP shipping",
       "specs": [
@@ -119,12 +119,12 @@ export const fallbackProducts: Product[] = [
       "minOrder": 10,
       "inStock": true,
       "stockQuantity": 100,
-      "imageUrl": "https://cdn.shopier.app/pictures_large/klevertextile_5a353c09-48dc-4651-8805-e027d343ab4d.png",
+      "imageUrl": "https://cdn.sanity.io/images/bsdd39m4/production/98c74a5ceb364e0cc5d40de41f65c4f8782a536d-1122x1402.png",
       "images": [
+          "https://cdn.sanity.io/images/bsdd39m4/production/98c74a5ceb364e0cc5d40de41f65c4f8782a536d-1122x1402.png",
           "https://cdn.sanity.io/images/bsdd39m4/production/b25bb58f19c3e1debfae993d12925ef887da8881-1122x1402.png",
-          "https://cdn.sanity.io/images/bsdd39m4/production/0bcee44ab290586fdee51a2e58ec4577c378e77c-1146x1372.png",
           "https://cdn.sanity.io/images/bsdd39m4/production/8df2eb82505790524fffe1e2bdd9908e3c291dfd-1122x1402.png",
-          "https://cdn.sanity.io/images/bsdd39m4/production/98c74a5ceb364e0cc5d40de41f65c4f8782a536d-1122x1402.png"
+          "https://cdn.sanity.io/images/bsdd39m4/production/0bcee44ab290586fdee51a2e58ec4577c378e77c-1146x1372.png"
       ],
       "description": "Savoy Striped Service Waist Apron – Technical Specifications & Details (Min. 10 Pieces)\n\nDesigned for restaurants, cafés, boutique hotels, and premium hospitality venues, the Savoy Waist-Tie Apron combines a bold vertical stripe identity with a clean, modern waist silhouette.\n\nIts structured form maintains a crisp, polished appearance throughout demanding shifts, while dual ergonomic patch pockets provide quick access to essential service tools.\n\nProduct Details:\n• Fabric Composition: 65% Polyester, 35% Viscose (220 gsm Premium Gabardine)\n• Design: Black and ivory vertical stripe pattern\n• Waistband: Structured 6 cm / 2.4 in black waistband\n• Pockets: Two functional front patch pockets (20 × 18 cm each)\n• Waist Ties: 90 cm / 35.4 in on each side for versatile front or wrap-around tying\n• Fabric Performance: Liquid- and stain-repellent finish, breathable and wrinkle-resistant\n• Laundering: Developed for professional hospitality use with high wash durability\n• Fit: Modern unisex service fit\n\nMeasurements:\n• Overall Length: 58 cm / 22.8 in | Overall Width: 70 cm / 27.5 in\n• Dual Pocket Size: 20 × 18 cm / 7.9 × 7.1 in each\n• Waistband Height: 6 cm / 2.4 in\n• Waist Ties: 90 cm / 35.4 in on each side\n\nCustom Size Option:\nNeed a custom size? You can specify your preferred measurements during checkout. The Savoy Waist Apron can be produced according to your requested dimensions.\n\nCustom Logo Embroidery & Branding:\nCustom logo embroidery or branding can be added for hospitality teams and corporate orders. Please provide your logo in AI, PDF, SVG or high-resolution PNG format.\n\nProduction & Shipping:\n• Minimum Order: 10 pieces\n• Production Lead Time: Approx. 7 business days following logo approval\n• Global Express Shipping | DDP customs clearance available",
       "specs": [
@@ -169,13 +169,13 @@ export const fallbackProducts: Product[] = [
       "minOrder": 10,
       "inStock": true,
       "stockQuantity": 100,
-      "imageUrl": "https://cdn.shopier.app/pictures_large/klevertextile_46dcd86d-b6e0-4bed-a630-b313ab6c630c.png",
+      "imageUrl": "https://cdn.sanity.io/images/bsdd39m4/production/7ef56e1dd3731c0d0004028c562b2c4f7099a820-1122x1402.png",
       "images": [
+          "https://cdn.sanity.io/images/bsdd39m4/production/7ef56e1dd3731c0d0004028c562b2c4f7099a820-1122x1402.png",
           "https://cdn.sanity.io/images/bsdd39m4/production/c4a0227e102560fed9c36d5a698095125d43a0de-1122x1402.png",
           "https://cdn.sanity.io/images/bsdd39m4/production/6e20e085722cb0b6d2218eb45c2e255e0f75f5f7-1122x1402.png",
-          "https://cdn.sanity.io/images/bsdd39m4/production/62d6ee263f2adddf590e113a85774713991b302c-1145x1374.png",
-          "https://cdn.sanity.io/images/bsdd39m4/production/7ef56e1dd3731c0d0004028c562b2c4f7099a820-1122x1402.png",
           "https://cdn.sanity.io/images/bsdd39m4/production/41e8d032619bcf734ca03bb56bc0bdededf93ff2-1122x1402.png",
+          "https://cdn.sanity.io/images/bsdd39m4/production/62d6ee263f2adddf590e113a85774713991b302c-1145x1374.png",
           "https://cdn.sanity.io/images/bsdd39m4/production/f3df5e9e6ccc639ec05e34b76022f8492edab8aa-1145x1374.png"
       ],
       "description": "Sumi Collection Bib Apron – Japanese Minimalist Hospitality Apron (Min. 10 Pieces)\n\nDesigned for luxury hotels, Michelin-starred restaurants, and premium gastronomy venues, the Sumi Collection Bib Apron combines refined Japanese aesthetic principles with heavy-duty operational durability.\n\nCrafted from smooth-draping gabardine in a signature two-tone contrast, it delivers all-day comfort, minimal elegance, and a polished appearance throughout high-tempo service shifts.\n\nProduct Details:\n• Fabric: 65% Polyester, 35% Viscose (220 gsm Premium Gabardine Weave)\n• Design Concept: Japanese-inspired dual-tone minimal contrast with subtle textured weave\n• Protection: Full bib coverage engineered for culinary and front-of-house excellence\n• Utility Pocket: Functional 28 × 20 cm pocket optimized for order pads, smartphones, and POS terminals\n• Neck Hardware: Adjustable neck strap with metal adjuster (up to 70 cm / 27.5 in)\n• Waist Ties: 90 cm / 35.4 in on each side for versatile styling\n• Fabric Innovation: Liquid- and stain-repellent finish, color-fast, tear-resistant\n• Laundering: High resistance to repeated industrial washing and color fading\n• Fit: Clean, modern unisex hospitality silhouette\n\nMeasurements:\n• Total Length: 85 cm / 33.5 in | Total Width: 70 cm / 27.5 in\n• Bib Panel: 28 cm H × 26 cm W / 11.0 × 10.2 in\n• Utility Pocket: 28 × 20 cm / 11.0 × 7.9 in\n• Adjustable Neck Strap: Up to 70 cm / 27.5 in\n• Waist Ties: 90 cm / 35.4 in on each side\n\nCustom Sizing & Logo Embroidery:\nNeed a custom size? Simply specify your preferred measurements during checkout. Your establishment's logo can be embroidered or precision-printed onto the bib panel.\n\nProduction & Shipping:\n• Minimum Order: 10 pieces\n• Production Lead Time: Approx. 7 business days following artwork confirmation\n• Worldwide DDP Shipping Available",
@@ -221,14 +221,14 @@ export const fallbackProducts: Product[] = [
       "minOrder": 10,
       "inStock": true,
       "stockQuantity": 100,
-      "imageUrl": "https://cdn.shopier.app/pictures_large/klevertextile_1982bbb3-6e8f-4fed-b19b-41d570f0a928.png",
+      "imageUrl": "https://cdn.sanity.io/images/bsdd39m4/production/11934d25af3c8f5c4c45021750160bd5ad2c7123-1024x1536.png",
       "images": [
-          "https://cdn.sanity.io/images/bsdd39m4/production/0f69f672c64456f6c469fc3f3a86593ebac7ba93-1122x1402.png",
-          "https://cdn.sanity.io/images/bsdd39m4/production/1177b599b917b240b2c14942dafab2af992ebf28-1122x1402.png",
-          "https://cdn.sanity.io/images/bsdd39m4/production/14fa09f7c025f55bccb613d1f418756b5fa52dfb-1122x1402.png",
-          "https://cdn.sanity.io/images/bsdd39m4/production/03b977060a2934b8c97cf393c2d8f66dee5c5724-1145x1374.png",
           "https://cdn.sanity.io/images/bsdd39m4/production/11934d25af3c8f5c4c45021750160bd5ad2c7123-1024x1536.png",
-          "https://cdn.sanity.io/images/bsdd39m4/production/7c3b75d5bbdfd6006d7791fb8ac20a0fa99f80f5-1024x1536.png"
+          "https://cdn.sanity.io/images/bsdd39m4/production/0f69f672c64456f6c469fc3f3a86593ebac7ba93-1122x1402.png",
+          "https://cdn.sanity.io/images/bsdd39m4/production/7c3b75d5bbdfd6006d7791fb8ac20a0fa99f80f5-1024x1536.png",
+          "https://cdn.sanity.io/images/bsdd39m4/production/14fa09f7c025f55bccb613d1f418756b5fa52dfb-1122x1402.png",
+          "https://cdn.sanity.io/images/bsdd39m4/production/1177b599b917b240b2c14942dafab2af992ebf28-1122x1402.png",
+          "https://cdn.sanity.io/images/bsdd39m4/production/03b977060a2934b8c97cf393c2d8f66dee5c5724-1145x1374.png"
       ],
       "description": "Sumi Collection Waist-Tie Apron – Minimal Japanese Hospitality Uniform (Min. 10 Pieces)\n\nMinimal form, refined contrast, and professional functionality. Designed for luxury restaurants, boutique hotels, and premium hospitality venues, the Sumi Collection Waist-Tie Apron combines a contemporary Japanese-inspired aesthetic with practical everyday service performance.\n\nMade from premium textured gabardine, its two-tone overlap construction creates a distinctive yet understated look that integrates seamlessly with modern architectural interiors.\n\nProduct Details:\n• Fabric: 65% Polyester, 35% Viscose (220 gsm Premium Textured Gabardine)\n• Design: Two-tone asymmetric overlap wrap construction\n• Waistband: Structured contrast waistband\n• Utility Pocket: Functional 28 × 20 cm / 11 × 7.9 in utility pocket with contrast piping\n• Waist Ties: 90 cm / 35.4 in on each side for secure wrap-around tying\n• Fabric Finish: Liquid- and stain-repellent treatment\n• Laundering: Built for repeated industrial hospitality washing\n• Fit: Contemporary unisex service silhouette\n\nMeasurements:\n• Overall Size: 68 cm L × 70 cm W / 26.8 × 27.5 in\n• Utility Pocket: 28 × 20 cm / 11 × 7.9 in\n• Waist Ties: 90 cm / 35.4 in on each side\n\nCustom Size Option:\nNeed a custom size? You can specify your preferred measurements during checkout. We can produce your apron according to your requested dimensions.\n\nCustom Logo Embroidery & Branding:\nAdd your venue's logo in bespoke embroidery or precision printing. Minimum order is 10 pieces.\n\nProduction & Shipping:\n• Minimum Order: 10 pieces\n• Production Lead Time: Approx. 7 business days after design approval\n• Fast International Delivery",
       "specs": [
@@ -273,11 +273,11 @@ export const fallbackProducts: Product[] = [
       "minOrder": 10,
       "inStock": true,
       "stockQuantity": 100,
-      "imageUrl": "https://cdn.shopier.app/pictures_large/klevertextile_c7215aa6-2765-49f8-9ffd-73b13d133cd1.png",
+      "imageUrl": "https://cdn.sanity.io/images/bsdd39m4/production/3b4c6c0ae69ca1b7d801705ee8fd1555e0ea0771-1122x1402.png",
       "images": [
+          "https://cdn.sanity.io/images/bsdd39m4/production/3b4c6c0ae69ca1b7d801705ee8fd1555e0ea0771-1122x1402.png",
           "https://cdn.sanity.io/images/bsdd39m4/production/1bc61ba6425327e96b61ffa943efb2c82679c8c3-1122x1402.png",
-          "https://cdn.sanity.io/images/bsdd39m4/production/5805c261eee043d17df4290c07f30625de31c0c1-1122x1402.png",
-          "https://cdn.sanity.io/images/bsdd39m4/production/3b4c6c0ae69ca1b7d801705ee8fd1555e0ea0771-1122x1402.png"
+          "https://cdn.sanity.io/images/bsdd39m4/production/5805c261eee043d17df4290c07f30625de31c0c1-1122x1402.png"
       ],
       "description": "Rouge Bistro Red Bib Apron – Professional Hospitality & Café Apron (Min. 10 Pieces)\n\nDesigned for cafés, bistros, bakeries, restaurants, and boutique hospitality concepts, the Rouge Bistro Red Bib Apron combines a striking visual identity with practical everyday service performance.\n\nIts deep rouge tone is balanced with contrasting ivory straps, creating a warm, artisanal look suitable for both front-of-house teams and specialty baristas. The adjustable neck strap, long waist ties, and multiple pockets ensure all-day comfort and functionality.\n\nProduct Details:\n• Style: Full-length bib apron silhouette\n• Color Scheme: Deep rouge red body with contrasting ivory straps and ties\n• Hardware: Adjustable neck strap with durable metal buckle\n• Storage: 1 chest utility pocket (12 × 14 cm) + 2 large front utility pockets (22 × 24 cm)\n• Suitable For: Baristas, waiters, bartenders, bakery teams, and café brigades\n• Fabric Performance: Liquid- and stain-resistant finish, wrinkle-resistant\n• Durability: High wash durability for intensive hospitality usage\n• Fit: Unisex ergonomic fit\n\nMeasurements:\n• Total Length: 80 cm / 31.5 in | Width: 70 cm / 27.6 in\n• Bib Height: 28 cm / 11 in | Top Width: 24 cm / 9.4 in\n• Chest Pocket: 12 × 14 cm / 4.7 × 5.5 in\n• Front Pockets: 22 × 24 cm / 8.7 × 9.4 in\n• Adjustable Neck Strap: Up to 70 cm / 27.6 in\n• Waist Ties: 85 cm / 33.5 in on each side\n\nCustom Logo Embroidery & Branding:\nPersonalize with your venue's logo in high-definition embroidery or precision print. We accept vector files (AI, PDF, SVG) or high-res PNG.\n\nProduction & Shipping:\n• Minimum Order: 10 pieces\n• Production Lead Time: Approx. 7 business days following logo approval\n• Global Express Shipping Available",
       "specs": [
@@ -322,11 +322,11 @@ export const fallbackProducts: Product[] = [
       "minOrder": 10,
       "inStock": true,
       "stockQuantity": 100,
-      "imageUrl": "https://cdn.shopier.app/pictures_large/klevertextile_d2f043ae-18c5-47bd-84ab-65440820a668.png",
+      "imageUrl": "https://cdn.sanity.io/images/bsdd39m4/production/67887bf13c4eab561ca9ce455df769a6c73e1640-1122x1402.png",
       "images": [
+          "https://cdn.sanity.io/images/bsdd39m4/production/67887bf13c4eab561ca9ce455df769a6c73e1640-1122x1402.png",
           "https://cdn.sanity.io/images/bsdd39m4/production/12b202312a751174d228158d4def6b7fb2878b92-1122x1402.png",
-          "https://cdn.sanity.io/images/bsdd39m4/production/5374efae8c67e7878d7486d093e7ef0f1e1417c1-1122x1402.png",
-          "https://cdn.sanity.io/images/bsdd39m4/production/67887bf13c4eab561ca9ce455df769a6c73e1640-1122x1402.png"
+          "https://cdn.sanity.io/images/bsdd39m4/production/5374efae8c67e7878d7486d093e7ef0f1e1417c1-1122x1402.png"
       ],
       "description": "Rouge Bistro Ivory Apron – Professional Hospitality Apron (Min. 10 Pieces)\n\nDesigned for cafés, bistros, bakeries, restaurants, and boutique hospitality concepts, the Rouge Bistro Ivory Apron combines a clean ivory base with deep rouge details for a refined front-of-house look.\n\nThe adjustable neck strap, long rouge waist ties, and practical chest pocket make it suitable for daily professional use while maintaining a polished, contemporary appearance.\n\nProduct Details:\n• Style: Full-length bib apron\n• Color Scheme: Ivory body with deep rouge contrast straps and ties\n• Neck Hardware: Adjustable neck strap with metal buckle (up to 70 cm, 4 cm strap width)\n• Storage: 1 tailored chest utility pocket (12 × 14 cm)\n• Suitable For: Waiter, barista, bakery, and café teams\n• Finish: Stain-repellent and liquid-resistant protective coating\n• Laundering: Machine washable, suitable for industrial laundering\n• Customization: Custom logo embroidery or print available\n\nMeasurements:\n• Total Length: 80 cm / 31.5 in | Width: 70 cm / 27.6 in\n• Bib Height: 28 cm / 11 in | Top Width: 24 cm / 9.4 in\n• Chest Pocket: 12 × 14 cm / 4.7 × 5.5 in\n• Adjustable Neck Strap: Up to 70 cm / 27.6 in (Width: 4 cm / 1.6 in)\n• Waist Ties: 85 cm / 33.5 in on each side\n\nCustom Size & Logo Embroidery:\nUpload your logo in AI, PDF, SVG, or high-resolution PNG format. Logo placement and dimensions are confirmed before production. Custom measurements can also be specified when ordering.\n\nProduction & Shipping:\n• Minimum Order: 10 pieces\n• Production Time: Approx. 7 business days following artwork approval\n• Worldwide Express Shipping Available",
       "specs": [
@@ -371,11 +371,11 @@ export const fallbackProducts: Product[] = [
       "minOrder": 10,
       "inStock": true,
       "stockQuantity": 100,
-      "imageUrl": "https://cdn.shopier.app/pictures_large/klevertextile_3c068a82-0eb4-4785-82a3-32d932adc90e.png",
+      "imageUrl": "https://cdn.sanity.io/images/bsdd39m4/production/b5a392e1276172cf8ace87c325018e2531d6b945-1122x1402.png",
       "images": [
+          "https://cdn.sanity.io/images/bsdd39m4/production/b5a392e1276172cf8ace87c325018e2531d6b945-1122x1402.png",
           "https://cdn.sanity.io/images/bsdd39m4/production/a89e88508d0be8acd4b8076d704586c56247967d-1122x1402.png",
-          "https://cdn.sanity.io/images/bsdd39m4/production/c1ec45ae22eedb6e3aed81a2d9d42e5d8439772c-1122x1402.png",
-          "https://cdn.sanity.io/images/bsdd39m4/production/b5a392e1276172cf8ace87c325018e2531d6b945-1122x1402.png"
+          "https://cdn.sanity.io/images/bsdd39m4/production/c1ec45ae22eedb6e3aed81a2d9d42e5d8439772c-1122x1402.png"
       ],
       "description": "Rouge Bistro Contrast Bib Apron – Two-Tone Hospitality Apron (Min. 10 Pieces)\n\nDesigned for cafés, bistros, bakeries, restaurants, and boutique hospitality concepts, the Rouge Bistro Contrast Bib Apron combines a bold two-tone visual identity with practical everyday performance.\n\nIts half-ivory, half-rouge panel construction is accented with rouge straps and visible topstitching, creating an artisanal, high-energy front-of-house presence. The adjustable neck strap, long waist ties, and multi-pocket configuration ensure comfortable and versatile utility.\n\nProduct Details:\n• Style: Full-length two-tone bib apron\n• Design: Half-ivory and half-rouge vertical contrast construction\n• Hardware: Adjustable neck strap with metal buckle\n• Storage: 1 chest utility pocket (12 × 14 cm) + 2 large front pockets (22 × 24 cm)\n• Suitable For: Waiter, barista, bakery, cocktail, and café brigades\n• Finish: Stain-resistant protective treatment, wrinkle-resistant drape\n• Laundering: Built for repetitive industrial washing with color stability\n• Fit: Unisex modern hospitality fit\n\nMeasurements:\n• Total Length: 80 cm / 31.5 in | Width: 70 cm / 27.6 in\n• Bib Height: 28 cm / 11 in | Top Width: 24 cm / 9.4 in\n• Chest Pocket: 12 × 14 cm / 4.7 × 5.5 in\n• Front Pockets: 22 × 24 cm / 8.7 × 9.4 in\n• Adjustable Neck Strap: Up to 70 cm / 27.6 in\n• Waist Ties: 85 cm / 33.5 in each side\n\nCustom Sizing & Logo Embroidery:\nSend your logo in AI, PDF, SVG, or high-resolution PNG format. Logo placement and size are verified before production. Custom dimensions can be accommodated upon request.\n\nProduction & Shipping:\n• Minimum Order: 10 pieces\n• Production Lead Time: Approx. 7 business days following artwork confirmation\n• Worldwide Express Shipping Available",
       "specs": [
@@ -420,11 +420,11 @@ export const fallbackProducts: Product[] = [
       "minOrder": 10,
       "inStock": true,
       "stockQuantity": 100,
-      "imageUrl": "https://cdn.shopier.app/pictures_large/klevertextile_b4e5f4b4-2dd6-4e8f-9f29-d11d9c2b5bdd.png",
+      "imageUrl": "https://cdn.sanity.io/images/bsdd39m4/production/feb1ad445261ecc5abbc4b2dda6e112177916dd0-1122x1402.png",
       "images": [
+          "https://cdn.sanity.io/images/bsdd39m4/production/feb1ad445261ecc5abbc4b2dda6e112177916dd0-1122x1402.png",
           "https://cdn.sanity.io/images/bsdd39m4/production/8120af6ee461c1ee19a2f55ee54ff9f9a770180f-1122x1402.png",
-          "https://cdn.sanity.io/images/bsdd39m4/production/496d2da3bc0f4615da49cb41cea72dd25ad151b0-1122x1402.png",
-          "https://cdn.sanity.io/images/bsdd39m4/production/feb1ad445261ecc5abbc4b2dda6e112177916dd0-1122x1402.png"
+          "https://cdn.sanity.io/images/bsdd39m4/production/496d2da3bc0f4615da49cb41cea72dd25ad151b0-1122x1402.png"
       ],
       "description": "Rouge Bistro Red Waist Apron – Classic Hospitality Collection (Min. 10 Pieces)\n\nDesigned for cafés, bakeries, restaurants, and boutique hospitality concepts, this classic waist apron combines a clean silhouette with practical everyday service performance.\n\nThe deep red body is finished with contrasting ivory waist ties and visible topstitching for a refined, artisan look. Made for demanding professional service environments, the apron features a generous front patch pocket and long waist ties for a comfortable, secure fit.\n\nProduct Details:\n• Style: Classic waist apron silhouette\n• Color Scheme: Deep red body with contrasting ivory waist ties and topstitching\n• Storage: Large front utility patch pocket (22 × 24 cm)\n• Waist Ties: Approx. 85 cm / 33.5 in on each side for front or rear tying\n• Suitable For: Servers, baristas, bakery retail, and café staff\n• Fabric Finish: Breathable, stain-resistant, and wrinkle-resistant\n• Laundering: High durability against frequent commercial washing\n• Fit: Unisex versatile service fit\n\nMeasurements:\n• Dimensions: 60 cm L × 70 cm W / 23.6 × 27.6 in\n• Large Front Pocket: 22 × 24 cm / 8.7 × 9.4 in\n• Waist Ties: Approx. 85 cm / 33.5 in on each side\n\nCustom Sizing & Logo Embroidery:\nCustom sizing can be requested when placing your order. Logo embroidery or screen printing can be added to the front pocket or waistband.\n\nProduction & Shipping:\n• Minimum Order: 10 pieces\n• Production Time: Approx. 7 business days after design approval\n• Worldwide Express Shipping Available",
       "specs": [
@@ -468,14 +468,14 @@ export const fallbackProducts: Product[] = [
       "minOrder": 10,
       "inStock": true,
       "stockQuantity": 100,
-      "imageUrl": "https://cdn.sanity.io/images/bsdd39m4/production/12a6532338259d5dc145d8474ba40f010c29c574-1122x1402.png",
+      "imageUrl": "https://cdn.sanity.io/images/bsdd39m4/production/ea0ca3e76efdb8467bb569d96506cddd810c47d0-1122x1402.png",
       "images": [
-                "https://cdn.sanity.io/images/bsdd39m4/production/12a6532338259d5dc145d8474ba40f010c29c574-1122x1402.png",
-                "https://cdn.sanity.io/images/bsdd39m4/production/6b227c7dc4cc05fe32e88b788ea099508d660388-1122x1402.png",
                 "https://cdn.sanity.io/images/bsdd39m4/production/ea0ca3e76efdb8467bb569d96506cddd810c47d0-1122x1402.png",
+                "https://cdn.sanity.io/images/bsdd39m4/production/12a6532338259d5dc145d8474ba40f010c29c574-1122x1402.png",
+                "https://cdn.sanity.io/images/bsdd39m4/production/1c0afa0a2d0d527a9d723773704270daf3fbea16-1024x1536.png",
+                "https://cdn.sanity.io/images/bsdd39m4/production/6b227c7dc4cc05fe32e88b788ea099508d660388-1122x1402.png",
                 "https://cdn.sanity.io/images/bsdd39m4/production/dddf4a03677339bb10fc7ccc55fa62698cb82656-1122x1402.png",
-                "https://cdn.sanity.io/images/bsdd39m4/production/f46e0f9c1bde122de3df9309d58fe7c64e36e970-1122x1402.png",
-                "https://cdn.sanity.io/images/bsdd39m4/production/1c0afa0a2d0d527a9d723773704270daf3fbea16-1024x1536.png"
+                "https://cdn.sanity.io/images/bsdd39m4/production/f46e0f9c1bde122de3df9309d58fe7c64e36e970-1122x1402.png"
       ],
       "description": "Jardin Noir Wearable Art Waist Apron – Luxury Hospitality Collection (Min. 10 Pieces)\n\nPart of Klever Textile’s Wearable Art Hospitality Collection 01, Jardin Noir transforms a professional hospitality apron into a visual statement. Designed for restaurants, cafés, cocktail bars, and boutique hospitality concepts, it combines an artistic botanical print with a clean black silhouette for a distinctive, premium look.\n\nProduct Details:\n• Style: Luxury waist apron / half-apron silhouette\n• Dimensions: 60 cm L × 70 cm W / 23.6 × 27.5 in\n• Waist Ties: 90 cm / 35.4 in on each side\n• Print: Statement artistic botanical illustration on premium structured textile\n• Waistband & Ties: Contrast black waistband and reinforced ties\n• Liquid- & stain-resistant performance coating\n• Fit: One Size – Adjustable / Contemporary Unisex Hospitality Fit\n• Laundering: Formulated for repeated commercial hospitality laundering with high color retention\n• Designed to belong. Made to stand out.\n\nCustom Sizing & Logo Embroidery:\nCustom sizing can be specified during checkout. Corporate logo embroidery or subtle monogramming is available upon request. Logo placement and size are verified before production.\n\nProduction & Shipping:\n• Minimum Order: 10 pieces\n• Production Lead Time: Approx. 7 business days following artwork confirmation\n• Worldwide Express Delivery (USA DDP Shipping: customs clearance and import duties included)",
       "specs": [
@@ -519,11 +519,11 @@ export const fallbackProducts: Product[] = [
       "minOrder": 10,
       "inStock": true,
       "stockQuantity": 100,
-      "imageUrl": "https://cdn.sanity.io/images/bsdd39m4/production/c7705e19373872b7ed2bb713c098fae8582354f5-1122x1402.png",
+      "imageUrl": "https://cdn.sanity.io/images/bsdd39m4/production/f8e61ff782c9e0faafd80daeeca45b28b6373371-1122x1402.png",
       "images": [
+                "https://cdn.sanity.io/images/bsdd39m4/production/f8e61ff782c9e0faafd80daeeca45b28b6373371-1122x1402.png",
                 "https://cdn.sanity.io/images/bsdd39m4/production/c7705e19373872b7ed2bb713c098fae8582354f5-1122x1402.png",
                 "https://cdn.sanity.io/images/bsdd39m4/production/3e637998bf949ba03367527bde36daa5139589f9-1122x1402.png",
-                "https://cdn.sanity.io/images/bsdd39m4/production/f8e61ff782c9e0faafd80daeeca45b28b6373371-1122x1402.png",
                 "https://cdn.sanity.io/images/bsdd39m4/production/fa9bd51023c4fed6045587c07b75ec63a768c3d1-1122x1402.png",
                 "https://cdn.sanity.io/images/bsdd39m4/production/d9e6e346825daffe59d6b53e93f9a73b34a9c625-1122x1402.png"
       ],
@@ -570,12 +570,12 @@ export const fallbackProducts: Product[] = [
       "minOrder": 10,
       "inStock": true,
       "stockQuantity": 100,
-      "imageUrl": "https://cdn.sanity.io/images/bsdd39m4/production/9790aca925b2a3caec2a11a97b204a4b07093e3c-1024x1536.png",
+      "imageUrl": "https://cdn.sanity.io/images/bsdd39m4/production/ff1fa7d8f25c5433540dda405c37e904bbff131e-1024x1536.png",
       "images": [
+                "https://cdn.sanity.io/images/bsdd39m4/production/ff1fa7d8f25c5433540dda405c37e904bbff131e-1024x1536.png",
                 "https://cdn.sanity.io/images/bsdd39m4/production/9790aca925b2a3caec2a11a97b204a4b07093e3c-1024x1536.png",
                 "https://cdn.sanity.io/images/bsdd39m4/production/5c82fb1885caa33edff6b24c915f1a8f93c41db0-852x1846.png",
                 "https://cdn.sanity.io/images/bsdd39m4/production/e2abfb0bc1b44ef35d4a1bb0dbdbd5f3b4eacfd3-1024x1536.png",
-                "https://cdn.sanity.io/images/bsdd39m4/production/ff1fa7d8f25c5433540dda405c37e904bbff131e-1024x1536.png",
                 "https://cdn.sanity.io/images/bsdd39m4/production/fd60b664e9a3fd1db106a2495502f505c795b11f-1122x1402.png",
                 "https://cdn.sanity.io/images/bsdd39m4/production/c8b6a33f7f6e8b5c172ca9eb121be44ba3965d83-1024x1536.jpg"
       ],

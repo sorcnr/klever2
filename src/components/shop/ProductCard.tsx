@@ -59,13 +59,6 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
   const primaryImage = images[0];
   const secondaryImage = images[1];
 
-  // Detect waist aprons for scale compensation
-  const isWaistApron =
-    product.slug?.current?.toLowerCase().includes('waist') ||
-    product.slug?.current?.toLowerCase().includes('jardin') ||
-    product.title?.toLowerCase().includes('waist') ||
-    product.title?.toLowerCase().includes('belden');
-
   // Clean short editorial title (stripping long SEO pipes for card display)
   const shortTitle = product.title.split('|')[0].trim();
   const isTr = (i18n?.resolvedLanguage || i18n?.language || 'en').toLowerCase().startsWith('tr');
@@ -74,21 +67,19 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
   const productType = getProductType(product, i18n.language);
 
   return (
-    <div className="group flex flex-col bg-klever-surface border border-klever-border/10 hover:border-klever-gold-primary/40 transition-all duration-300 rounded-sm overflow-hidden shadow-[0_2px_12px_rgba(0,0,0,0.02)] hover:shadow-[0_8px_30px_rgba(196,169,106,0.12)]">
-      {/* 1. Standardized Frame & Scaled Visual Viewport */}
+    <div className="shop-masonry-item group flex flex-col bg-klever-surface border border-klever-border/10 hover:border-klever-gold-primary/40 transition-all duration-300 rounded-sm overflow-hidden shadow-[0_2px_12px_rgba(0,0,0,0.02)] hover:shadow-[0_8px_30px_rgba(196,169,106,0.12)]">
+      {/* 1. Masonry Visual Viewport - Natural Image Aspect Ratio */}
       <Link
         to={`/shop/${product.slug.current}`}
-        className="aspect-[4/5] w-full overflow-hidden bg-[#FBFBFA] dark:bg-[#121212] relative block border-b border-klever-border/10"
+        className="w-full overflow-hidden bg-[#FBFBFA] dark:bg-[#121212] relative block border-b border-klever-border/10"
       >
-        <div className="w-full h-full p-4 flex items-center justify-center relative">
+        <div className="w-full relative overflow-hidden flex items-center justify-center">
           <img
             src={primaryImage}
             alt={shortTitle}
-            className={`w-full h-full object-contain transition-all duration-700 ${
-              isWaistApron
-                ? 'scale-[1.28] group-hover:scale-[1.33]'
-                : 'scale-[0.98] group-hover:scale-[1.03]'
-            } ${secondaryImage ? 'group-hover:opacity-0' : ''}`}
+            className={`w-full h-auto object-cover transition-all duration-700 block ${
+              secondaryImage ? 'group-hover:opacity-0' : ''
+            }`}
             loading="lazy"
           />
 
@@ -96,17 +87,13 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
             <img
               src={secondaryImage}
               alt={`${shortTitle} - Detail`}
-              className={`absolute inset-0 w-full h-full object-contain p-4 opacity-0 transition-all duration-700 group-hover:opacity-100 ${
-                isWaistApron
-                  ? 'scale-[1.28] group-hover:scale-[1.33]'
-                  : 'scale-[0.98] group-hover:scale-[1.03]'
-              }`}
+              className="absolute inset-0 w-full h-full object-cover opacity-0 transition-all duration-700 group-hover:opacity-100"
               loading="lazy"
             />
           )}
 
           {/* Subtle Luxury Overlay on Hover */}
-          <div className="absolute inset-0 bg-black/0 group-hover:bg-black/[0.02] transition-colors pointer-events-none" />
+          <div className="absolute inset-0 bg-black/0 group-hover:bg-black/[0.04] transition-colors pointer-events-none" />
 
           {/* Discreet Multi-image Indicator */}
           {images.length > 1 && (
@@ -128,7 +115,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
       </Link>
 
       {/* 2. Standardized Information Hierarchy */}
-      <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between bg-klever-surface">
+      <div className="p-4 sm:p-5 flex flex-col justify-between bg-klever-surface">
         <div>
           {/* Header Row: Minimal Collection Name & Logo Nakış Opsiyonu Badge */}
           <div className="flex items-center justify-between gap-2 mb-2">

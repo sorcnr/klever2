@@ -250,9 +250,13 @@ export default function ShopIndex() {
         {/* Products Grid */}
         <div className="pt-8">
           {loading ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+            <div className="shop-masonry-grid">
               {[...Array(6)].map((_, i) => (
-                <div key={i} className="aspect-[4/5] bg-klever-surface animate-pulse rounded-sm" />
+                <div
+                  key={i}
+                  className="shop-masonry-item bg-klever-surface animate-pulse rounded-sm"
+                  style={{ height: i % 3 === 0 ? '380px' : i % 3 === 1 ? '460px' : '410px' }}
+                />
               ))}
             </div>
           ) : filteredProducts.length === 0 ? (
@@ -271,7 +275,7 @@ export default function ShopIndex() {
               </button>
             </div>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+            <div className="shop-masonry-grid">
               {filteredProducts.map((product) => (
                 <ProductCard key={product._id} product={product} />
               ))}
