@@ -14,6 +14,12 @@ function getProductType(product: Product, lang: string): string {
   const s = (product.slug?.current || '').toLowerCase();
   const isTr = lang === 'tr';
 
+  if (t.includes('jardin') || s.includes('jardin')) {
+    return isTr ? 'Sanatsal Servis Önlüğü' : 'Wearable Art Service Apron';
+  }
+  if (t.includes('labyr') || s.includes('labyr')) {
+    return isTr ? 'Grafik Servis Önlüğü' : 'Graphic Service Apron';
+  }
   if (t.includes('chef') || s.includes('chef')) {
     return isTr ? 'Mutfak & Şef Önlüğü' : 'Chef & Kitchen Apron';
   }
@@ -40,6 +46,7 @@ function getCollectionName(product: Product): string {
     return product.badge.toUpperCase();
   }
   const t = (product.title || '').toLowerCase();
+  if (t.includes('jardin') || t.includes('labyr')) return 'WEARABLE ART COLLECTION';
   if (t.includes('rouge') || t.includes('bistro')) return 'ROUGE CAFÉ COLLECTION';
   if (t.includes('sumi')) return 'SUMI COLLECTION';
   if (t.includes('savoy')) return 'SAVOY COLLECTION';
@@ -55,6 +62,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
   // Detect waist aprons for scale compensation
   const isWaistApron =
     product.slug?.current?.toLowerCase().includes('waist') ||
+    product.slug?.current?.toLowerCase().includes('jardin') ||
     product.title?.toLowerCase().includes('waist') ||
     product.title?.toLowerCase().includes('belden');
 
