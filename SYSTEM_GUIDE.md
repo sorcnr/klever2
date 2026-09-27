@@ -132,54 +132,61 @@ klever2/
 
 ## 5. Core E-Commerce & Product System
 
-### 5.1 The 9 Standalone Apron Products
+## 5. Core E-Commerce & Product System
+
+### 5.1 The 12 Standalone Apron Products
 Per client requirements, all aprons are **individual, standalone products** rather than grouped products with style drop-downs. Each product has its own Sanity document and Shopier item ID.
 
-| # | Product Title | Silhouette / Style | Collection Badge | Shopier ID |
-|---|---|---|---|---|
-| 1 | **Savoy Chef Bib Apron** | Kitchen Bib Apron (Boyundan Askılı) | `SAVOY COLLECTION` | `51080291` |
-| 2 | **Savoy Striped Service Bib Apron** | Service Bib (Çizgili Boyundan) | `SAVOY COLLECTION` | `51104233` |
-| 3 | **Savoy Striped Service Waist Apron** | Service Waist (Çizgili Belden) | `SAVOY COLLECTION` | `51104319` |
-| 4 | **Sumi Minimalist Service Bib Apron** | Two-Tone Bib (Çift Renkli Boyundan) | `SUMI COLLECTION` | `51104417` |
-| 5 | **Sumi Minimalist Service Waist Apron** | Two-Tone Waist (Çift Renkli Belden) | `SUMI COLLECTION` | `51104564` |
-| 6 | **Rouge Bistro Red Bib Apron** | Red Bib with Ivory Straps | `ROUGE CAFÉ COLLECTION` | `51104614` |
-| 7 | **Rouge Bistro Ivory & Rouge Bib Apron** | Ivory Bib with Rouge Straps | `ROUGE CAFÉ COLLECTION` | `51104630` |
-| 8 | **Rouge Bistro Contrast Bib Apron** | Two-Tone Split Bib Apron | `ROUGE CAFÉ COLLECTION` | `51104650` |
-| 9 | **Rouge Bistro Red Waist Apron** | Red Waist Apron (Kırmızı Belden) | `ROUGE CAFÉ COLLECTION` | `51104659` |
+| # | Product Title | Silhouette / Style | Collection Badge | Price (TRY / USD) | Shopier ID |
+|---|---|---|---|---|---|
+| 1 | **Savoy Chef Bib Apron** | Kitchen Bib Apron (Boyundan Askılı) | `SAVOY COLLECTION` | 3.200 ₺ / $65 | `51080291` |
+| 2 | **Savoy Striped Service Bib Apron** | Service Bib (Çizgili Boyundan) | `SAVOY COLLECTION` | 3.200 ₺ / $65 | `51104233` |
+| 3 | **Savoy Striped Service Waist Apron** | Service Waist (Çizgili Belden) | `SAVOY COLLECTION` | 2.700 ₺ / $55 | `51104319` |
+| 4 | **Sumi Minimalist Service Bib Apron** | Two-Tone Bib (Çift Renkli Boyundan) | `SUMI COLLECTION` | 3.200 ₺ / $65 | `51104417` |
+| 5 | **Sumi Minimalist Service Waist Apron** | Two-Tone Waist (Çift Renkli Belden) | `SUMI COLLECTION` | 2.700 ₺ / $55 | `51104564` |
+| 6 | **Rouge Bistro Red Bib Apron** | Red Bib with Ivory Straps | `ROUGE CAFÉ COLLECTION` | 2.700 ₺ / $55 | `51104614` |
+| 7 | **Rouge Bistro Ivory & Rouge Bib Apron** | Ivory Bib with Rouge Straps | `ROUGE CAFÉ COLLECTION` | 2.700 ₺ / $55 | `51104630` |
+| 8 | **Rouge Bistro Contrast Bib Apron** | Two-Tone Split Bib Apron | `ROUGE CAFÉ COLLECTION` | 2.700 ₺ / $55 | `51104650` |
+| 9 | **Rouge Bistro Red Waist Apron** | Red Waist Apron (Kırmızı Belden) | `ROUGE CAFÉ COLLECTION` | 2.200 ₺ / $45 | `51104659` |
+| 10 | **Jardin Noir Wearable Art Waist Apron** | Botanical Waist Apron (Sanatsal Belden) | `WEARABLE ART COLLECTION` | 2.700 ₺ / $55 | `52010101` |
+| 11 | **Red Labyrinth Bib Apron** | Graphic Bib Apron (Grafik Boyundan) | `WEARABLE ART COLLECTION` | 3.200 ₺ / $65 | `52010102` |
+| 12 | **Red Labyrinth Waist Apron** | Graphic Waist Apron (Grafik Belden) | `WEARABLE ART COLLECTION` | 2.700 ₺ / $55 | `52010103` |
 
-### 5.2 Studio Imagery Standard
-- **Clean Flat Photography:** Every product's primary cover image (`imageUrl` and `images[0]`) is a clean, flat-lay studio photograph on a pure white or soft neutral studio background without typography, watermarks, or mock badges.
+### 5.2 Lifestyle Cover Imagery Standard
+- **Lifestyle Primary Focus:** Every product's primary cover image (`imageUrl` and `images[0]`) is a high-resolution **lifestyle photograph** depicting the garment in real hospitality settings (dining room, wine bar, specialty cafe, open kitchen).
+- **Secondary Assets:** Clean flat-lay studio shots on white backgrounds, technical dimension drawings, botanical artwork boards, and high-res fabric swatches occupy secondary positions (`images[1+]`) within the gallery.
 - **Image Pipeline (`src/utils/productImages.ts`):** 
   - Resolves images across Sanity image asset objects (`urlFor`), Shopier media objects (`{ url, secure_url }`), external URLs, and local high-res fallback assets.
   - Guarantees that even if an image fails to load from the remote CDN, a valid fallback is always returned.
 
-### 5.3 Waist Apron Visual Weight Compensation
-- **The Problem:** Waist aprons (`bel önlükleri`) are naturally half the height of full bib aprons. In uniform cards, they look tiny and lightweight.
-- **The Solution:** In `src/components/shop/ProductCard.tsx`, waist aprons are automatically detected and scaled up using `scale-[1.28]` (hover `group-hover:scale-[1.33]`). This ensures equal visual weight across all card frames.
-
-### 5.4 3-Column Balanced Grid Rule
-- **The Golden Rule:** The catalog grid (`src/pages/shop/index.tsx`) is fixed to:
-  ```tsx
-  className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8"
+### 5.3 Pinterest-Style Masonry Layout
+- **The Masonry Standard:** The catalog grid (`src/pages/shop/index.tsx`) uses a Pinterest-style CSS column masonry grid:
+  ```css
+  .shop-masonry-grid {
+    column-count: 3;
+    column-gap: 22px;
+  }
+  @media (max-width: 900px) { .shop-masonry-grid { column-count: 2; } }
+  @media (max-width: 600px) { .shop-masonry-grid { column-count: 1; } }
   ```
-- **Why 3 columns?** 9 products in a 3-column grid form a **perfect 3 × 3 rectangle** (3 rows of 3). In a 4-column layout (`xl:grid-cols-4`), 9 products produce rows of 4 + 4 + 1, leaving an orphan card on the third row with 3 blank slots. **Never switch to 4 columns unless the total product count is divisible by 4.**
+- **Natural Aspect Ratio:** Cards use `.shop-masonry-item` with `break-inside: avoid;` and render the hero photo with `w-full h-auto object-cover block`, honoring the natural height and composition of each lifestyle shot without artificial letterboxing or fixed aspect ratio containers.
 
-### 5.5 Card Information Hierarchy
+### 5.4 Card Information Hierarchy
 Each `ProductCard` follows an exact, disciplined sequence:
 1. **Header Row:** Minimal Collection Tag (`text-[10px] uppercase font-mono tracking-[0.16em]`) + Minimal `Logo Nakış Opsiyonu` Badge (`text-[9px]`, amber border/tint, minimal sparkle icon).
 2. **Short Editorial Title:** Maximum 2 lines (`line-clamp-2 min-h-[44px]`), stripping long SEO pipe suffixes (`| Klever Textile`).
-3. **Product Type / Subcategory:** Subtle uppercase typography (e.g. `Mutfak & Şef Önlüğü`, `Servis Bel Önlüğü`).
-4. **Price & MoQ:** High-contrast unit price (`3.700 ₺ / adet`) paired with minimum order requirement (`Minimum sipariş: 10 adet`).
+3. **Product Type / Subcategory:** Subtle uppercase typography (e.g. `Sanatsal Servis Önlüğü`, `Grafik Servis Önlüğü`, `Mutfak & Şef Önlüğü`, `Servis Bel Önlüğü`).
+4. **Price & MoQ:** High-contrast unit price (e.g. `2.700 ₺ / adet` or `$55`) paired with minimum order requirement (`Minimum sipariş: 10 adet`).
 5. **B2B CTA Button:** Direct `Sipariş Ver →` button in black-gold styling that navigates straight to `/shop/:id`.
 
-### 5.6 Product Detail & Pricing Formula
-- In `src/pages/shop/[id].tsx`, the price shown is the **Unit Price (Tane Fiyatı)**: `3.700 ₺ / adet`.
-- The minimum order quantity is **10 pieces**.
-- The total price formula in the order panel is strictly:
-  $$\text{Total} = \text{Unit Price} \times \text{Quantity}$$
-  *(e.g., $3.700 \text{ \TL} \times 10 = 37.000 \text{ \TL}$)*.
+### 5.5 Apron-Specific Minimum Order Quantity (MoQ = 10) & Pricing Formula
+- **Scope:** The **Minimum Order Quantity of 10 pieces applies strictly to aprons (önlükler)**. Non-apron hospitality products (hotel linens, spa robes, bedding, etc.) do NOT inherit the apron MoQ rule.
+- In `src/pages/shop/[id].tsx`, the price shown is the **Unit Price (Tane Fiyatı)**.
+- For aprons, the total price formula in the order panel is strictly:
+  $$\text{Total} = \text{Unit Price} \times \text{Quantity} \quad (\text{Minimum } 10 \text{ adet})$$
+  *(e.g., $2.700 \text{ \TL} \times 10 = 27.000 \text{ \TL}$)*.
 
-### 5.7 Mobile Swipe Gallery (`ProductGallery.tsx`)
+### 5.6 Mobile Swipe Gallery (`ProductGallery.tsx`)
 - On touch devices, users can swipe left or right to browse all angles of a product smoothly.
 - Implemented with Framer Motion directional slide animations and native touch listeners (`onTouchStart`, `onTouchMove`, `onTouchEnd`).
 - `touch-pan-y` is preserved so vertical page scrolling is never blocked.
@@ -259,11 +266,13 @@ node scripts/generate-sitemap.mjs && tsc && vite build && npm run build:server
 ## 9. Critical Invariants & Rules for Future Agents (Do's and Don'ts)
 
 ### ⛔ NEVER DO:
-- **Do NOT combine products into variants:** The client explicitly decided against variant drop-downs for aprons. Keep all 9 products as separate standalone entries.
+- **Do NOT combine products into variants:** The client explicitly decided against variant drop-downs for aprons. Keep all 12 products as separate standalone entries.
 - **Do NOT obscure apron visuals:** Never place floating tags, stickers, or badges that overlap the neckline, straps, or body of the apron image.
-- **Do NOT create 4-column catalog grids:** Always use `lg:grid-cols-3`. 9 items in 4 columns leave a single orphan card with 3 empty slots.
+- **Do NOT force rigid grid boxes on catalog cards:** The catalog uses a Pinterest-style CSS column masonry (`.shop-masonry-grid`) with natural image aspect ratios (`w-full h-auto object-cover block`). Do not force artificial fixed aspect ratios (`aspect-[4/5]`) or letterboxing padding.
+- **Do NOT use flat studio shots as primary covers:** Primary cover photos (`images[0]` / `imageUrl`) must be lifestyle photos showing the garment worn in context. Flat studio shots belong in secondary gallery positions.
+- **Do NOT apply MoQ = 10 to non-apron categories:** The 10-piece minimum order quantity rule applies strictly to aprons (önlükler).
 - **Do NOT hardcode UI text:** Every text change must go through `src/translations/*/global.json`.
-- **Do NOT break MoQ math:** Minimum order quantity for aprons is 10 pieces. Total price must always be $10 \times \text{Unit Price}$.
+- **Do NOT import "hazır değil" folders:** When ingesting assets from client drives/docs, strictly ignore any collections marked as "hazır değil".
 
 ### ✅ ALWAYS DO:
 - **Run verification commands before submitting work:**
@@ -272,5 +281,10 @@ node scripts/generate-sitemap.mjs && tsc && vite build && npm run build:server
   npm run build
   ```
 - **Maintain Fallback Integrity:** When updating product titles, images, or Shopier IDs in Sanity, update `src/data/shopProducts.ts` in sync so offline fallbacks never drift.
-- **Respect Waist Apron Scaling:** When adding or modifying apron components, preserve the `isWaistApron` check and `scale-[1.28]` compensation.
+- **Respect Commercial Exchange Benchmarks:**
+  - $45 USD = 2.200 ₺
+  - $55 USD = 2.700 ₺
+  - $65 USD = 3.200 ₺
+  - (Step ratio: $10 USD difference = 500 ₺).
+- **Use "Logo Nakış Opsiyonu":** Never use "Logo Nakışlı" (With Logo).
 - **Keep SEO meta tags accurate:** Ensure `public/sitemap.xml` is regenerated and product slugs remain stable.
