@@ -14,6 +14,7 @@
   - (Step ratio: $10 USD difference = 500 ₺). Always keep Sanity and `src/data/shopProducts.ts` in sync.
 - **Catalog Ingestion Filter**: Strictly ignore any collections marked as "hazır değil".
 - **B2B Terminology**: Use "Logo Nakış Opsiyonu" (EN: *Logo Embroidery Option*), NEVER "Logo Nakışlı".
+- **CMS Overlay Precedence**: In `productService.ts`, never allow live CMS data to shallow-spread and wipe out codebase-curated photography (`imageUrl` / `images`). Curated visual order in `fallbackProducts` takes precedence unless CMS explicitly provides new verified lifestyle shots.
 
 ## 2. Verification Before Completion
 Always run:
