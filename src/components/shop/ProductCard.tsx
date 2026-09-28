@@ -14,6 +14,9 @@ function getProductType(product: Product, lang: string): string {
   const s = (product.slug?.current || '').toLowerCase();
   const isTr = lang === 'tr';
 
+  if (t.includes('jacket') || s.includes('jacket') || t.includes('ceket') || s.includes('ceket')) {
+    return isTr ? 'Lüks Şef Ceketi' : 'Luxury Chef Jacket';
+  }
   if (t.includes('jardin') || s.includes('jardin')) {
     return isTr ? 'Sanatsal Servis Önlüğü' : 'Wearable Art Service Apron';
   }
@@ -46,6 +49,9 @@ function getCollectionName(product: Product): string {
     return product.badge.toUpperCase();
   }
   const t = (product.title || '').toLowerCase();
+  if (t.includes('linea')) return 'LINEA COLLECTION';
+  if (t.includes('crepe') || t.includes('executive') || t.includes('atelier')) return 'ATELIER CHEF COLLECTION';
+  if (t.includes('oversize')) return 'OVERSIZED CHEF COLLECTION';
   if (t.includes('jardin') || t.includes('labyr')) return 'WEARABLE ART COLLECTION';
   if (t.includes('rouge') || t.includes('bistro')) return 'ROUGE CAFÉ COLLECTION';
   if (t.includes('sumi')) return 'SUMI COLLECTION';
@@ -159,7 +165,11 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
 
             {/* Minimum Order Quantity (High contrast, clearly visible) */}
             <span className="block text-[11px] font-mono text-klever-text-secondary dark:text-neutral-300 font-medium mt-0.5">
-              {t('shop.product.minOrder', { count: product.minOrder || 10 })}
+              {(product.minOrder || 1) > 1
+                ? t('shop.product.minOrder', { count: product.minOrder || 10 })
+                : isTr
+                ? 'Tekil / Kurumsal Sipariş'
+                : 'Individual / Team Order'}
             </span>
           </div>
 

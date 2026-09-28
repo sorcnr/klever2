@@ -604,5 +604,158 @@ export const fallbackProducts: Product[] = [
                 ]
       },
       "customizable": true
+  },
+{
+    "_id": "product-53010101",
+    "title": "Executive Chef Jacket – Double Crepe | Luxury Kitchen Uniform",
+    "slug": {
+      "current": "executive-chef-jacket-double-crepe-53010101"
+    },
+    "shopierId": "53010101",
+    "shopierUrl": "https://www.shopier.com/klevertextile/53010101",
+    "price": 9450,
+    "priceUsd": 189,
+    "currency": "TRY",
+    "category": "kitchen",
+    "badge": "ATELIER CHEF COLLECTION",
+    "minOrder": 1,
+    "inStock": true,
+    "stockQuantity": 100,
+    "imageUrl": "https://cdn.sanity.io/images/bsdd39m4/production/182475a1b844db0fc3b2f6300939e925512d5290-1024x1536.png",
+    "images": [
+      "https://cdn.sanity.io/images/bsdd39m4/production/182475a1b844db0fc3b2f6300939e925512d5290-1024x1536.png",
+      "https://cdn.sanity.io/images/bsdd39m4/production/79d2e37200bca7545a7877f782c32830994aadf4-1024x1536.png",
+      "https://cdn.sanity.io/images/bsdd39m4/production/6346cfa06cf06d6f80de3424ea8d796bf3fd33e9-1024x1536.png",
+      "https://cdn.sanity.io/images/bsdd39m4/production/f6fc0325164925093bfaca78c705762f7dc617c6-1024x1536.png",
+      "https://cdn.sanity.io/images/bsdd39m4/production/9ab8d70697a1bba4ef20c696f189ca85434c2419-1024x1536.png"
+    ],
+    "description": "Executive Chef Jacket – Double Crepe | Luxury Culinary Collection (Single & Team Orders)\n\nDesigned for executive chefs and professional culinary brigades, this chef jacket combines a clean contemporary silhouette with the refined drape and breathable structure of premium double crepe fabric.\n\nThe minimalist design delivers an authoritative, polished appearance, while the modern stand collar, concealed front closure, and functional sleeve pen pocket provide effortless utility for intensive service shifts.\n\nProduct Details:\n• Fabric: 1st Quality Premium Double Crepe Hospitality Textile\n• Collar: Modern architectural stand collar\n• Closure: Clean concealed front closure\n• Sleeves: Full-length tailored sleeves with generous fold-back cuffs\n• Utility: Dedicated sleeve pen & tweezers pocket\n• Silhouette: Clean, structured modern culinary fit\n• Production: Made in Türkiye\n• Suitable For: Executive chefs, private chefs, luxury hotel brigades, and fine-dining kitchen teams\n\nCustom Branding & Tailoring:\nThis jacket can be fully customized with:\n• Chef name embroidery\n• Restaurant or hotel logo embroidery\n• Custom embroidery placement (chest, collar, sleeve)\n• Tailor-made sizing and dimension adjustments upon request\n\nProduction & Shipping:\n• Minimum Order: 1 piece (Single & Brigade Orders Available)\n• Production Time: Approx. 7 business days following artwork confirmation\n• Worldwide Express Delivery (USA DDP Shipping: customs duties included)",
+    "specs": [
+      "1st Quality Premium Double Crepe Fabric (Breathable & Elegant Drape)",
+      "Modern Architectural Stand Collar",
+      "Concealed Front Snap-Button Closure",
+      "Tailored Long Sleeves with Wide Fold-Back Cuffs",
+      "Dedicated Functional Sleeve Pen & Tweezers Pocket",
+      "Clean Structured Silhouette Engineered for Executive Kitchens",
+      "Custom Chef Name & Venue Logo Embroidery Available",
+      "Minimum Order: 1 Piece (Custom Sizing Available)",
+      "Worldwide Express Delivery with USA DDP Shipping Included"
+    ],
+    "customizable": true,
+    "seo": {
+      "metaTitle": "Executive Chef Jacket – Double Crepe | Luxury Culinary Uniform — Klever",
+      "metaDescription": "Luxury Executive Chef Jacket crafted from double crepe fabric with concealed closure and stand collar. Custom logo and name embroidery. Single & team orders.",
+      "metaKeywords": [
+        "executive chef jacket",
+        "double crepe chef jacket",
+        "luxury chef uniform",
+        "custom embroidered chef jacket",
+        "fine dining culinary uniform",
+        "klever textile"
+      ]
+    }
+  },
+  {
+    "_id": "product-53010102",
+    "title": "LINEA Premium Chef Jacket | Professional Gabardine Chef Jacket",
+    "slug": {
+      "current": "linea-premium-chef-jacket-53010102"
+    },
+    "shopierId": "53010102",
+    "shopierUrl": "https://www.shopier.com/klevertextile/53010102",
+    "price": 8450,
+    "priceUsd": 169,
+    "currency": "TRY",
+    "category": "kitchen",
+    "badge": "LINEA COLLECTION",
+    "minOrder": 1,
+    "inStock": true,
+    "stockQuantity": 100,
+    "imageUrl": "https://cdn.sanity.io/images/bsdd39m4/production/cf5fdc7889e07bea52af2242792f954250a7c56f-1086x1448.png",
+    "images": [
+      "https://cdn.sanity.io/images/bsdd39m4/production/cf5fdc7889e07bea52af2242792f954250a7c56f-1086x1448.png",
+      "https://cdn.sanity.io/images/bsdd39m4/production/9943ebcbc3814256a232e2ad7999e741296134e1-1086x1448.png",
+      "https://cdn.sanity.io/images/bsdd39m4/production/96de791f71cfb2b7fce4fdd7c6ed8c02816adcbb-1122x1402.png",
+      "https://cdn.sanity.io/images/bsdd39m4/production/22fdcb03601b00ced981a54b14bacc1eda552dbc-1122x1402.png",
+      "https://cdn.sanity.io/images/bsdd39m4/production/ccc15631438681af331bc6a2c3f60adf2598cb38-1122x1402.png",
+      "https://cdn.sanity.io/images/bsdd39m4/production/5782315f39eb93d750679e5821286224f20e9aba-1122x1402.png"
+    ],
+    "description": "LINEA Premium Chef Jacket | Professional Gabardine Culinary Collection (Single & Team Orders)\n\nDesigned for professional kitchens where comfort, ventilation, and an immaculate silhouette are paramount. Made from 1st quality premium gabardine fabric, the LINEA chef jacket delivers structured elegance, exceptional wash durability, and all-day performance.\n\nEngineered with breathable underarm mesh ventilation, a modern mandarin collar, concealed snap-button closure, and a straight back yoke, it maintains its sharp architectural form throughout long, high-heat working shifts.\n\nProduct Details:\n• Fabric: 1st Quality Heavy-Duty Gabardine Hospitality Weave\n• Features: Breathable underarm mesh ventilation panels\n• Collar: Modern structured mandarin collar\n• Closure: Concealed snap-button front closure\n• Cuffs: Reinforced snap-button cuffs\n• Storage: Ergonomic sleeve utility / pen pocket\n• Back: Clean straight back yoke with tailored side vents\n• Laundering: Formulated for repeated industrial kitchen laundering with superior color retention\n• Production: Designed & Produced by Klever Textile — Türkiye\n\nCustom Branding & Team Production:\nCustom production is available for restaurants, hotels, resorts, and complete kitchen brigades. Customization options include chef name embroidery, venue logo embroidery, bespoke sizing, and project-specific trims.\n\nProduction & Shipping:\n• Minimum Order: 1 piece (Single & Brigade Orders Available)\n• Production Time: Approx. 7 business days following artwork confirmation\n• Worldwide Express Delivery (USA DDP Shipping: customs duties included)",
+    "specs": [
+      "Premium 1st Quality Textured Gabardine (High-Heat & Tear Resistant)",
+      "Breathable Underarm Technical Mesh Ventilation Panels",
+      "Modern Mandarin Collar with Clean Concealed Snap-Button Closure",
+      "Reinforced Snap-Button Cuffs for Quick Adjustment",
+      "Ergonomic Sleeve Utility & Pen Pocket",
+      "Straight Back Yoke for Ergonomic Range of Movement",
+      "Engineered for Intensive Commercial Hospitality Laundering",
+      "Minimum Order: 1 Piece (Custom Logo & Name Embroidery Available)",
+      "Worldwide Express Shipping with USA DDP Delivery Included"
+    ],
+    "customizable": true,
+    "seo": {
+      "metaTitle": "LINEA Premium Chef Jacket | Professional Hospitality Uniform — Klever",
+      "metaDescription": "Professional LINEA Chef Jacket in premium gabardine with underarm mesh ventilation and concealed snaps. Custom logo & name embroidery. Min. 1 pc.",
+      "metaKeywords": [
+        "linea chef jacket",
+        "premium chef jacket",
+        "ventilated chef jacket",
+        "gabardine chef uniform",
+        "luxury restaurant kitchen uniform",
+        "custom embroidered chef jacket",
+        "klever textile"
+      ]
+    }
+  },
+  {
+    "_id": "product-53010103",
+    "title": "Oversized Chef Jacket — Black | Modern Gabardine Chef Jacket",
+    "slug": {
+      "current": "oversized-chef-jacket-black-53010103"
+    },
+    "shopierId": "53010103",
+    "shopierUrl": "https://www.shopier.com/klevertextile/53010103",
+    "price": 9500,
+    "priceUsd": 190,
+    "currency": "TRY",
+    "category": "kitchen",
+    "badge": "OVERSIZED CHEF COLLECTION",
+    "minOrder": 1,
+    "inStock": true,
+    "stockQuantity": 100,
+    "imageUrl": "https://cdn.sanity.io/images/bsdd39m4/production/d3f0ed86854983818f4e3ddea45cb1c8b4967c23-449x676.png",
+    "images": [
+      "https://cdn.sanity.io/images/bsdd39m4/production/d3f0ed86854983818f4e3ddea45cb1c8b4967c23-449x676.png",
+      "https://cdn.sanity.io/images/bsdd39m4/production/a23577fbf56ce2e46cc222e41b60737e1e09407a-433x676.png",
+      "https://cdn.sanity.io/images/bsdd39m4/production/7ea2f165ccbac2f1d7797d361c664563641ad2cd-371x523.png",
+      "https://cdn.sanity.io/images/bsdd39m4/production/4207502998e7f48b09f057480ce85984c1cab714-430x676.png",
+      "https://cdn.sanity.io/images/bsdd39m4/production/25efa4c7a9482a15896318b44b7e81b25d33db06-1098x1433.png"
+    ],
+    "description": "Oversized Chef Jacket — Black | Modern Gabardine Culinary Collection (Single & Team Orders)\n\nA modern oversized chef jacket designed for professional kitchens, combining a relaxed silhouette with a clean, contemporary culinary look.\n\nMade from first-quality gabardine fabric, the structured weave gives the jacket a premium appearance while maintaining durability for daily professional use. The oversized cut provides extra freedom of movement and creates a more modern, forward-thinking alternative to traditional fitted chef jackets.\n\nProduct Details:\n• Fabric: 1st Quality Heavy-Duty Gabardine Hospitality Weave\n• Fit: Oversized / Relaxed Unisex Fit\n• Collar: Minimal architectural stand collar\n• Closure: Clean asymmetric front closure\n• Sleeves: Long tailored sleeves with generous turn-up cuffs\n• Utility: Dedicated functional sleeve pen pocket\n• Durability: Reinforced stitching engineered for daily professional kitchen service\n• Production: Designed & Produced by Klever Textile — Türkiye\n• Suitable For: Head chefs, creative culinary artists, modern restaurant & bistro brigades\n\nCustom Branding & Team Production:\nCustom production is available for restaurants, hotels, bakeries, and culinary teams:\n• Chef name embroidery\n• Venue logo embroidery\n• Custom embroidery placement (chest, collar, sleeve)\n• Tailor-made sizing and bespoke dimension adjustments upon request\n\nProduction & Shipping:\n• Minimum Order: 1 piece (Single & Brigade Orders Available)\n• Production Time: Approx. 7 business days following artwork confirmation\n• Worldwide Express Delivery (USA DDP Shipping: customs duties included)",
+    "specs": [
+      "1st Quality Heavy-Duty Gabardine Hospitality Fabric",
+      "Modern Oversized / Relaxed Unisex Silhouette",
+      "Minimal Architectural Stand Collar",
+      "Clean Asymmetric Front Closure",
+      "Long Tailored Sleeves with Generous Turn-Up Cuffs",
+      "Engineered for Freedom of Movement in Intensive Kitchen Shifts",
+      "Custom Chef Name & Restaurant Logo Embroidery Available",
+      "Minimum Order: 1 Piece (Custom Sizing & Bulk Team Orders Available)",
+      "Worldwide Express Shipping with USA DDP Delivery Included"
+    ],
+    "customizable": true,
+    "seo": {
+      "metaTitle": "Oversized Chef Jacket — Black | Modern Gabardine Culinary Uniform — Klever",
+      "metaDescription": "Modern oversized chef jacket in black premium gabardine. Asymmetric closure, stand collar, and relaxed fit. Custom logo & name embroidery. Min. 1 pc.",
+      "metaKeywords": [
+        "oversized chef jacket",
+        "black chef jacket",
+        "modern chef uniform",
+        "gabardine chef jacket",
+        "relaxed fit chef jacket",
+        "custom embroidered chef jacket",
+        "klever textile"
+      ]
+    }
   }
 ];

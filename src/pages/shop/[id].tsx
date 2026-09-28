@@ -14,6 +14,12 @@ import {
   CheckIcon,
 } from '@heroicons/react/24/outline';
 
+function isApronProduct(p: Product): boolean {
+  const t = (p.title || '').toLowerCase();
+  const s = (typeof p.slug === 'string' ? p.slug : p.slug?.current || '').toLowerCase();
+  return t.includes('apron') || t.includes('önlük') || s.includes('apron') || s.includes('onluk');
+}
+
 export default function ProductDetailPage() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
@@ -34,6 +40,16 @@ export default function ProductDetailPage() {
       if (addedTimerRef.current) clearTimeout(addedTimerRef.current);
     };
   }, []);
+
+  useEffect(() => {
+    if (product) {
+      if (isApronProduct(product)) {
+        setSelectedSize('Standart');
+      } else if (selectedSize === 'Standart') {
+        setSelectedSize('M');
+      }
+    }
+  }, [product]);
 
   useEffect(() => {
     let isMounted = true;
@@ -204,7 +220,8 @@ export default function ProductDetailPage() {
     navigate('/shop/checkout');
   };
 
-  const sizes = ['Standart', 'S', 'M', 'L', 'XL'];
+  const isApron = product ? isApronProduct(product) : false;
+  const sizes = isApron ? ['Standart'] : ['S', 'M', 'L', 'XL', 'XXL'];
 
   return (
     <div className="min-h-screen bg-klever-primary text-klever-text-primary pt-24 pb-24 transition-colors duration-300">
@@ -283,6 +300,17 @@ export default function ProductDetailPage() {
                   </span>
                 </div>
               )}
+
+              {minOrder === 1 && (
+                <div className="p-3 bg-klever-surface border border-klever-gold-primary/20 rounded text-xs text-klever-text-secondary flex items-center gap-2">
+                  <ShieldCheckIcon className="w-4 h-4 text-klever-gold-primary flex-shrink-0" />
+                  <span>
+                    {isTr
+                      ? 'Tekil şef siparişleri ve kurumsal mutfak ekipleri için 1 adetten itibaren üretilmektedir.'
+                      : 'Available starting from 1 piece for individual chefs and culinary brigades.'}
+                  </span>
+                </div>
+              )}
             </div>
 
             {/* Model / Style Variation Selector */}
@@ -329,9 +357,16 @@ export default function ProductDetailPage() {
 
             {/* Variant Selector */}
             <div className="py-4 border-t border-klever-border/10">
-              <span id="size-selector-label" className="text-xs uppercase tracking-wider text-klever-text-muted font-mono block mb-2">
-                {t('shop.detail.sizeSelect')}
-              </span>
+              <div className="flex items-center justify-between mb-2">
+                <span id="size-selector-label" className="text-xs uppercase tracking-wider text-klever-text-muted font-mono">
+                  {t('shop.detail.sizeSelect')}
+                </span>
+                {isApron && (
+                  <span className="text-[10px] font-mono text-klever-gold-primary uppercase tracking-wider">
+                    {isTr ? 'Ayarlanabilir Tek Beden' : 'One Size Fits All'}
+                  </span>
+                )}
+              </div>
               <div
                 role="radiogroup"
                 aria-labelledby="size-selector-label"
@@ -345,14 +380,25 @@ export default function ProductDetailPage() {
                     onClick={() => setSelectedSize(s)}
                     className={`px-4 py-2 text-xs font-mono rounded border transition-all ${
                       selectedSize === s
-                        ? 'bg-klever-gold-primary text-klever-text-dark border-klever-gold-primary font-semibold'
+                        ? 'bg-klever-gold-primary text-klever-text-dark border-klever-gold-primary font-semibold shadow-sm'
                         : 'bg-klever-surface text-klever-text-secondary border-klever-border/15 hover:border-klever-gold-primary/40'
                     }`}
                   >
-                    {s === 'Standart' ? t('shop.detail.standardSize') : s}
+                    {s === 'Standart'
+                      ? isTr
+                        ? 'Standart Beden (Tek Beden)'
+                        : 'Standard (One Size)'
+                      : s}
                   </button>
                 ))}
               </div>
+              {isApron && (
+                <p className="mt-2 text-[11px] text-klever-text-muted leading-relaxed font-sans">
+                  {isTr
+                    ? 'Tüm önlük modellerimiz ayarlanabilir askı ve bel bağlama detayları sayesinde tüm bedenlere kusursuz uyum sağlar.'
+                    : 'All aprons feature adjustable neck and waist straps engineered for an ergonomic fit across all body types.'}
+                </p>
+              )}
             </div>
 
             {/* Quantity Stepper */}

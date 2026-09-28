@@ -134,9 +134,10 @@ klever2/
 
 ## 5. Core E-Commerce & Product System
 
-### 5.1 The 12 Standalone Apron Products
-Per client requirements, all aprons are **individual, standalone products** rather than grouped products with style drop-downs. Each product has its own Sanity document and Shopier item ID.
+### 5.1 The Product Catalog (12 Aprons + 3 Luxury Chef Jackets)
+Per client requirements, all aprons and chef jackets are **individual, standalone products** rather than grouped products with style drop-downs. Each product has its own Sanity document and Shopier item ID.
 
+#### Apron Collection (MoQ = 10 Pieces, Standart Beden / One Size Only)
 | # | Product Title | Silhouette / Style | Collection Badge | Price (TRY / USD) | Shopier ID |
 |---|---|---|---|---|---|
 | 1 | **Savoy Chef Bib Apron** | Kitchen Bib Apron (Boyundan Askılı) | `SAVOY COLLECTION` | 3.200 ₺ / $65 | `51080291` |
@@ -151,6 +152,19 @@ Per client requirements, all aprons are **individual, standalone products** rath
 | 10 | **Jardin Noir Wearable Art Waist Apron** | Botanical Waist Apron (Sanatsal Belden) | `WEARABLE ART COLLECTION` | 2.700 ₺ / $55 | `52010101` |
 | 11 | **Red Labyrinth Bib Apron** | Graphic Bib Apron (Grafik Boyundan) | `WEARABLE ART COLLECTION` | 3.200 ₺ / $65 | `52010102` |
 | 12 | **Red Labyrinth Waist Apron** | Graphic Waist Apron (Grafik Belden) | `WEARABLE ART COLLECTION` | 2.700 ₺ / $55 | `52010103` |
+
+#### Luxury Chef Jackets Collection (MoQ = 1 Piece, S / M / L / XL / XXL)
+| # | Product Title | Silhouette / Fabric | Collection Badge | Price (TRY / USD) | Shopier ID |
+|---|---|---|---|---|---|
+| 13 | **Executive Chef Jacket – Double Crepe** | Luxury Crepe with Stand Collar | `ATELIER CHEF COLLECTION` | 9.450 ₺ / $189 | `53010101` |
+| 14 | **LINEA Premium Chef Jacket** | Technical Gabardine with Underarm Mesh | `LINEA COLLECTION` | 8.450 ₺ / $169 | `53010102` |
+| 15 | **Oversized Chef Jacket — Black** | Modern Gabardine Asymmetric Unisex Cut | `OVERSIZED CHEF COLLECTION` | 9.500 ₺ / $190 | `53010103` |
+
+> [!IMPORTANT]
+> **Apron Size Constraint**: All aprons have only **Standart Beden (One Size)** because of their fully adjustable neck straps and generous waist ties. Garment sizes (`S`, `M`, `L`, `XL`, `XXL`) are strictly reserved for chef jackets and tailored apparel.
+
+> [!NOTE]
+> **MoQ = 10 Rule**: Minimum 10 pieces applies **strictly to aprons**. Chef jackets have `minOrder: 1` supporting single chef orders and full brigade orders.
 
 ### 5.2 Lifestyle Cover Imagery Standard
 - **Lifestyle Primary Focus:** Every product's primary cover image (`imageUrl` and `images[0]`) is a high-resolution **lifestyle photograph** depicting the garment in real hospitality settings (dining room, wine bar, specialty cafe, open kitchen).
