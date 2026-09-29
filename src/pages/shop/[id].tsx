@@ -5,6 +5,7 @@ import { Product, ProductVariation } from '../../types/shop';
 import { useCart } from '../../context/CartContext';
 import { useTranslation, Trans } from 'react-i18next';
 import { ProductGallery } from '../../components/shop/ProductGallery';
+import { useSeo } from '../../lib/useSeo';
 import {
   ShoppingBagIcon,
   SparklesIcon,
@@ -80,97 +81,16 @@ export default function ProductDetailPage() {
     };
   }, [id]);
 
-  // Google SEO Optimization Effect: Dynamic Head Metadata & JSON-LD Structured Data
-  useEffect(() => {
-    if (!product) return;
-
-    const pageTitle = product.seo?.metaTitle || `${product.title} | Klever Textile`;
-    const metaDesc =
-      product.seo?.metaDescription ||
-      product.description.replace(/[\n\r]+/g, ' ').slice(0, 160);
-    const keywords =
-      product.seo?.metaKeywords?.join(', ') ||
-      'şef önlüğü, servis önlüğü, özel logo nakışlı önlük, klever textile, hospitality apron';
-    const pageUrl = `https://www.klevertextile.com/shop/${product.slug?.current || id}`;
-    const mainImg = product.imageUrl || '';
-
-    // Title
-    document.title = pageTitle;
-
-    // Helper to set meta tags
-    const setMeta = (name: string, content: string, isProp = false) => {
-      const attr = isProp ? 'property' : 'name';
-      let el = document.querySelector(`meta[${attr}="${name}"]`) as HTMLMetaElement | null;
-      if (!el) {
-        el = document.createElement('meta');
-        el.setAttribute(attr, name);
-        document.head.appendChild(el);
-      }
-      el.setAttribute('content', content);
-    };
-
-    setMeta('description', metaDesc);
-    setMeta('keywords', keywords);
-    setMeta('robots', 'index, follow');
-
-    // OpenGraph
-    setMeta('og:title', pageTitle, true);
-    setMeta('og:description', metaDesc, true);
-    setMeta('og:url', pageUrl, true);
-    setMeta('og:type', 'product', true);
-    if (mainImg) setMeta('og:image', mainImg, true);
-
-    // Canonical link
-    let canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
-    if (!canonical) {
-      canonical = document.createElement('link');
-      canonical.setAttribute('rel', 'canonical');
-      document.head.appendChild(canonical);
-    }
-    canonical.setAttribute('href', pageUrl);
-
-    // Google Product JSON-LD Structured Data
-    const scriptId = 'product-jsonld';
-    const existing = document.getElementById(scriptId);
-    if (existing) existing.remove();
-
-    const jsonLdData = {
-      '@context': 'https://schema.org',
-      '@type': 'Product',
-      name: product.title,
-      image: product.imageUrl ? [product.imageUrl] : [],
-      description: metaDesc,
-      sku: product.shopierId || product._id,
-      brand: {
-        '@type': 'Brand',
-        name: 'Klever Textile',
-      },
-      offers: {
-        '@type': 'Offer',
-        url: pageUrl,
-        priceCurrency: product.currency || 'TRY',
-        price: product.price,
-        availability: product.inStock !== false ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
-        priceValidUntil: '2027-12-31',
-        itemCondition: 'https://schema.org/NewCondition',
-        seller: {
-          '@type': 'Organization',
-          name: 'Klever Textile',
-        },
-      },
-    };
-
-    const script = document.createElement('script');
-    script.id = scriptId;
-    script.type = 'application/ld+json';
-    script.textContent = JSON.stringify(jsonLdData);
-    document.head.appendChild(script);
-
-    return () => {
-      const el = document.getElementById(scriptId);
-      if (el) el.remove();
-    };
-  }, [product, id]);
+  // Dynamic Head Metadata & JSON-LD Structured Data
+  useSeo(
+    product
+      ? {
+          type: 'product',
+          product,
+          id,
+        }
+      : { type: 'shop-list' }
+  );
 
   if (loading && !product) {
     return (

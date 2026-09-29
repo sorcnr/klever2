@@ -6,8 +6,10 @@ import { productService } from '../../services/productService';
 import { Product } from '../../types/shop';
 import { ProductCard } from '../../components/shop/ProductCard';
 import { useTranslation } from 'react-i18next';
+import { useSeo } from '../../lib/useSeo';
 
 export default function ShopIndex() {
+  useSeo({ type: 'shop-list' });
   const { t, i18n } = useTranslation();
   const [products, setProducts] = useState<Product[]>(fallbackProducts);
   const [loading, setLoading] = useState(true);

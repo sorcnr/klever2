@@ -1,5 +1,7 @@
 import { useEffect } from 'react';
 import { urlFor } from './sanity';
+import type { Product } from '../types/shop';
+import { resolvePrimaryProductImage } from '../utils/productImages';
 
 const SITE_URL = 'https://www.klevertextile.com';
 const SITE_NAME = 'Klever Textile';
@@ -28,7 +30,17 @@ interface BlogPostSeoProps {
   categories?: { title: string }[];
 }
 
-export type SeoProps = BlogListSeoProps | BlogPostSeoProps;
+interface ShopListSeoProps {
+  type: 'shop-list';
+}
+
+interface ProductSeoProps {
+  type: 'product';
+  product: Product;
+  id?: string;
+}
+
+export type SeoProps = BlogListSeoProps | BlogPostSeoProps | ShopListSeoProps | ProductSeoProps;
 
 function setMeta(name: string, content: string, isProperty = false) {
   const attr = isProperty ? 'property' : 'name';
@@ -226,6 +238,155 @@ export function useSeo(props: SeoProps) {
 
       return () => {
         removeScript('json-ld-page');
+        removeScript('json-ld-breadcrumb');
+        resetToDefaultSeo();
+      };
+    }
+
+    if (activeProps.type === 'shop-list') {
+      const title = formatTitle('Shop — Luxury Hospitality Uniforms & Aprons');
+      const description =
+        'Discover Klever Textile’s bespoke collection of luxury chef aprons, artisanal service attire, and premium hospitality workwear engineered for fine dining and hotels.';
+      const url = `${SITE_URL}/shop`;
+      const image = DEFAULT_IMAGE;
+
+      document.title = title;
+      setMeta('description', description);
+      setMeta('keywords', 'luxury aprons, hospitality uniforms, chef jackets, chef aprons, bistro aprons, hotel apparel, klever textile');
+      setMeta('robots', 'index, follow');
+      setLink('canonical', url);
+
+      // Open Graph
+      setMeta('og:type', 'website', true);
+      setMeta('og:title', title, true);
+      setMeta('og:description', description, true);
+      setMeta('og:url', url, true);
+      setMeta('og:image', image, true);
+      setMeta('og:image:width', '1200', true);
+      setMeta('og:image:height', '630', true);
+      setMeta('og:site_name', SITE_NAME, true);
+      setMeta('og:locale', 'en_US', true);
+      setMeta('og:locale:alternate', 'tr_TR', true);
+
+      // Twitter Card
+      setMeta('twitter:card', 'summary_large_image');
+      setMeta('twitter:title', title);
+      setMeta('twitter:description', description);
+      setMeta('twitter:image', image);
+
+      // JSON-LD: CollectionPage
+      injectJsonLd('json-ld-page', {
+        '@context': 'https://schema.org',
+        '@type': 'CollectionPage',
+        name: title,
+        description,
+        url,
+        publisher: {
+          '@type': 'Organization',
+          name: SITE_NAME,
+          logo: { '@type': 'ImageObject', url: HIGH_RES_LOGO },
+        },
+      });
+
+      return () => {
+        removeScript('json-ld-page');
+        resetToDefaultSeo();
+      };
+    }
+
+    if (activeProps.type === 'product') {
+      const { product, id } = activeProps;
+      const pageTitle = product.seo?.metaTitle || formatTitle(product.title);
+      const metaDesc =
+        product.seo?.metaDescription ||
+        (product.description || '').replace(/[\n\r]+/g, ' ').slice(0, 160);
+      const keywords =
+        product.seo?.metaKeywords?.join(', ') ||
+        'şef önlüğü, servis önlüğü, lüks personel üniforması, özel logo nakış opsiyonu, klever textile, hospitality apron, luxury chef jacket';
+      const slugVal = typeof product.slug === 'string' ? product.slug : product.slug?.current || id || product._id;
+      const url = `${SITE_URL}/shop/${slugVal}`;
+
+      // Resolve primary cover image and guarantee absolute URL
+      const rawImage = resolvePrimaryProductImage(product);
+      let imageUrl = rawImage;
+      if (imageUrl && !imageUrl.startsWith('http://') && !imageUrl.startsWith('https://')) {
+        imageUrl = `${SITE_URL}${imageUrl.startsWith('/') ? '' : '/'}${imageUrl}`;
+      }
+      if (!imageUrl) {
+        imageUrl = DEFAULT_IMAGE;
+      }
+
+      const isTurkish = /[çğıöşüÇĞİÖŞÜ]/.test(product.title + (product.description || ''));
+      const locale = isTurkish ? 'tr_TR' : 'en_US';
+
+      // --- Core Meta ---
+      document.title = pageTitle;
+      setMeta('description', metaDesc);
+      setMeta('keywords', keywords);
+      setMeta('robots', 'index, follow');
+      setLink('canonical', url);
+
+      // --- Open Graph (product) ---
+      setMeta('og:type', 'product', true);
+      setMeta('og:title', pageTitle, true);
+      setMeta('og:description', metaDesc, true);
+      setMeta('og:url', url, true);
+      setMeta('og:image', imageUrl, true);
+      setMeta('og:image:width', '1200', true);
+      setMeta('og:image:height', '630', true);
+      setMeta('og:site_name', SITE_NAME, true);
+      setMeta('og:locale', locale, true);
+      setMeta('og:locale:alternate', isTurkish ? 'en_US' : 'tr_TR', true);
+
+      // --- Twitter Card ---
+      setMeta('twitter:card', 'summary_large_image');
+      setMeta('twitter:title', pageTitle);
+      setMeta('twitter:description', metaDesc);
+      setMeta('twitter:image', imageUrl);
+
+      // --- JSON-LD: Product ---
+      injectJsonLd('json-ld-product', {
+        '@context': 'https://schema.org',
+        '@type': 'Product',
+        name: product.title,
+        image: imageUrl ? [imageUrl] : [],
+        description: metaDesc,
+        sku: product.shopierId || product._id,
+        brand: {
+          '@type': 'Brand',
+          name: SITE_NAME,
+        },
+        offers: {
+          '@type': 'Offer',
+          url,
+          priceCurrency: product.currency || 'TRY',
+          price: product.price,
+          availability:
+            product.inStock !== false
+              ? 'https://schema.org/InStock'
+              : 'https://schema.org/OutOfStock',
+          priceValidUntil: '2027-12-31',
+          itemCondition: 'https://schema.org/NewCondition',
+          seller: {
+            '@type': 'Organization',
+            name: SITE_NAME,
+          },
+        },
+      });
+
+      // --- JSON-LD: BreadcrumbList ---
+      injectJsonLd('json-ld-breadcrumb', {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
+          { '@type': 'ListItem', position: 2, name: 'Shop', item: `${SITE_URL}/shop` },
+          { '@type': 'ListItem', position: 3, name: product.title, item: url },
+        ],
+      });
+
+      return () => {
+        removeScript('json-ld-product');
         removeScript('json-ld-breadcrumb');
         resetToDefaultSeo();
       };

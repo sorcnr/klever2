@@ -208,6 +208,58 @@ app.post('/api/shopier/webhook', express.raw({ type: 'application/json' }), asyn
 // Serve frontend static build if dist exists
 const distPath = path.join(rootDir, 'dist');
 if (fs.existsSync(distPath)) {
+  // Direct handler for /shop/:id to serve prerendered product HTML or dynamic OG fallback
+  app.get('/shop/:id', (req: Request, res: Response) => {
+    const id = req.params.id;
+    const staticDir = path.join(distPath, 'shop', id, 'index.html');
+    if (fs.existsSync(staticDir)) {
+      return res.sendFile(staticDir);
+    }
+    const staticFile = path.join(distPath, 'shop', `${id}.html`);
+    if (fs.existsSync(staticFile)) {
+      return res.sendFile(staticFile);
+    }
+
+    // Dynamic fallback for custom products in db
+    const customProds = readCustomProducts();
+    const found = customProds.find(
+      (p: any) => p._id === id || p.shopierId === id || (p.slug && p.slug.current === id)
+    );
+    if (found) {
+      const template = fs.readFileSync(path.join(distPath, 'index.html'), 'utf8');
+      const title = found.seo?.metaTitle || `${found.title} — Klever Textile`;
+      const desc = found.seo?.metaDescription || (found.description || '').slice(0, 160);
+      const img = found.imageUrl || 'https://www.klevertextile.com/og-image.png';
+      const url = `https://www.klevertextile.com/shop/${found.slug?.current || id}`;
+
+      const html = template
+        .replace(/<title>[\s\S]*?<\/title>/i, `<title>${title}</title>`)
+        .replace(/<meta\s+property=["']og:title["'][\s\S]*?>/i, `<meta property="og:title" content="${title}" />`)
+        .replace(/<meta\s+property=["']og:description["'][\s\S]*?>/i, `<meta property="og:description" content="${desc}" />`)
+        .replace(/<meta\s+property=["']og:image["'][\s\S]*?>/i, `<meta property="og:image" content="${img}" />`)
+        .replace(/<meta\s+property=["']og:url["'][\s\S]*?>/i, `<meta property="og:url" content="${url}" />`)
+        .replace(/<meta\s+name=["']twitter:title["'][\s\S]*?>/i, `<meta name="twitter:title" content="${title}" />`)
+        .replace(/<meta\s+name=["']twitter:description["'][\s\S]*?>/i, `<meta name="twitter:description" content="${desc}" />`)
+        .replace(/<meta\s+name=["']twitter:image["'][\s\S]*?>/i, `<meta name="twitter:image" content="${img}" />`);
+      return res.send(html);
+    }
+
+    res.sendFile(path.join(distPath, 'index.html'));
+  });
+
+  // Shop collection index handler
+  app.get('/shop', (_req: Request, res: Response) => {
+    const shopDir = path.join(distPath, 'shop', 'index.html');
+    if (fs.existsSync(shopDir)) {
+      return res.sendFile(shopDir);
+    }
+    const shopFile = path.join(distPath, 'shop.html');
+    if (fs.existsSync(shopFile)) {
+      return res.sendFile(shopFile);
+    }
+    res.sendFile(path.join(distPath, 'index.html'));
+  });
+
   app.use(express.static(distPath));
   app.get('*', (_req: Request, res: Response) => {
     res.sendFile(path.join(distPath, 'index.html'));
