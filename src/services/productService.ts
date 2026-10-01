@@ -76,6 +76,7 @@ export const productService = {
           ...p,
           imageUrl: fallback.imageUrl || p.imageUrl,
           images: fallback.images && fallback.images.length > 0 ? fallback.images : p.images,
+          variations: p.variations && p.variations.length > 0 ? p.variations : fallback.variations,
         });
       } else {
         baseMap.set(p._id, p);

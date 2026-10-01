@@ -882,10 +882,25 @@ export const fallbackProducts: Product[] = [
     "imageUrl": "https://cdn.sanity.io/images/bsdd39m4/production/8e082051b4610208736418681a5a36afb3a0ad4a-1312x1199.png",
     "images": [
       "https://cdn.sanity.io/images/bsdd39m4/production/8e082051b4610208736418681a5a36afb3a0ad4a-1312x1199.png",
-      "https://cdn.sanity.io/images/bsdd39m4/production/329e8443f8e06d6d3ead92c5cd61118e18ec8592-1448x1086.png",
       "https://cdn.sanity.io/images/bsdd39m4/production/7f72388809c9fd8150e6d18f648771a4e2fbed4e-1151x1367.png",
+      "https://cdn.sanity.io/images/bsdd39m4/production/511a140fe3fdc79896cd1471a3e583e7b6ccc8eb-1122x1402.png",
       "https://cdn.sanity.io/images/bsdd39m4/production/6fb396d40f86418c2cb85ea571e118ba5a106f6b-1149x1369.png",
+      "https://cdn.sanity.io/images/bsdd39m4/production/329e8443f8e06d6d3ead92c5cd61118e18ec8592-1448x1086.png",
       "https://cdn.sanity.io/images/bsdd39m4/production/a4e6a8cc8bf14ef623553b1597c8953e4f6609d8-1122x1402.png"
+    ],
+    "variations": [
+      {
+        "id": "women",
+        "name": "Women's Fit",
+        "nameTr": "Kadın Kalıp",
+        "imageUrl": "https://cdn.sanity.io/images/bsdd39m4/production/8e082051b4610208736418681a5a36afb3a0ad4a-1312x1199.png"
+      },
+      {
+        "id": "men",
+        "name": "Men's Fit",
+        "nameTr": "Erkek Kalıp",
+        "imageUrl": "https://cdn.sanity.io/images/bsdd39m4/production/7f72388809c9fd8150e6d18f648771a4e2fbed4e-1151x1367.png"
+      }
     ],
     "description": "POP Utility Chef Cargo Pants | Technical Stretch Culinary Collection (Single & Team Orders)\n\nFunctional chef trousers reinterpreted with a contemporary utility streetwear silhouette for modern culinary professionals.\n\nThe POP Utility Chef Cargo Pants feature a relaxed ergonomic cut, functional multi-pocket utility storage, and signature asymmetric color accents in teal, sunflower yellow, and coral. Made from high-performance stretch gabardine (65% Polyester / 32% Viscose / 3% Elastane), they provide superior wash durability, stain resistance, and unrestricted flexibility around the hips, knees, and ankles during long, fast-paced kitchen shifts.\n\nProduct Details:\n• Fabric: 65% Polyester, 32% Viscose, 3% Elastane (200–220 g/m² Stretch Gabardine)\n• Fit: Relaxed contemporary utility cargo fit (Unisex)\n• Pockets: Dual side hand pockets + deep cargo flap pockets with contrast color details\n• Ankles: Elastic jogger cuffs with distinctive color-blocking (one teal, one yellow)\n• Mobility: Stretch fabric engineered for squatting, bending, and extended kitchen mobility\n• Laundering: Tested for intensive commercial kitchen laundering with high color retention\n• Production: Designed & Produced by Klever Textile — Türkiye\n• Pairing: Designed to pair seamlessly with the POP Utility Chef Jacket for the complete brigade look\n\nCustom Tailoring & Orders:\n• Minimum Order: 1 piece (Single & Brigade Orders Available)\n• Available Sizes: XS, S, M, L, XL, XXL + Bespoke Custom Sizing\n• Worldwide Express Delivery (USA DDP Shipping: customs duties included)",
     "specs": [

@@ -49,6 +49,9 @@ export default function ProductDetailPage() {
       } else if (selectedSize === 'Standart') {
         setSelectedSize('M');
       }
+      if (product.variations && product.variations.length > 0 && !selectedVariation) {
+        setSelectedVariation(product.variations[0]);
+      }
     }
   }, [product]);
 
@@ -118,10 +121,13 @@ export default function ProductDetailPage() {
 
   const handleAddToCart = () => {
     const finalQty = Math.max(minOrder, quantity || minOrder);
+    const variationStyle = selectedVariation
+      ? (isTr && selectedVariation.nameTr ? selectedVariation.nameTr : selectedVariation.name)
+      : undefined;
     addItem(
       product,
       finalQty,
-      { size: selectedSize, style: selectedVariation?.name },
+      { size: selectedSize, style: variationStyle },
       selectedVariation || undefined
     );
     setAdded(true);
@@ -131,10 +137,13 @@ export default function ProductDetailPage() {
 
   const handleBuyNow = () => {
     const finalQty = Math.max(minOrder, quantity || minOrder);
+    const variationStyle = selectedVariation
+      ? (isTr && selectedVariation.nameTr ? selectedVariation.nameTr : selectedVariation.name)
+      : undefined;
     addItem(
       product,
       finalQty,
-      { size: selectedSize, style: selectedVariation?.name },
+      { size: selectedSize, style: variationStyle },
       selectedVariation || undefined
     );
     navigate('/shop/checkout');
@@ -237,7 +246,11 @@ export default function ProductDetailPage() {
             {product.variations && product.variations.length > 0 && (
               <div className="py-4 border-t border-klever-border/10">
                 <span id="variation-selector-label" className="text-xs uppercase tracking-wider text-klever-text-muted font-mono block mb-2">
-                  {t('shop.detail.variationSelect')}
+                  {product.variations.some((v) => v.id === 'women' || v.id === 'men')
+                    ? isTr
+                      ? 'Kalıp / Model Seçimi'
+                      : 'Fit / Model Selection'
+                    : t('shop.detail.variationSelect')}
                 </span>
                 <div
                   role="radiogroup"

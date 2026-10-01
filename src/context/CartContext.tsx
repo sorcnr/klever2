@@ -66,7 +66,7 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
       const itemImage = variation?.imageUrl || resolvePrimaryProductImage(product);
       const combinedVariant = {
         ...variant,
-        style: variation?.name || variant?.style,
+        style: variant?.style || variation?.nameTr || variation?.name,
       };
 
       setCart((prev) => {

@@ -240,6 +240,23 @@ export const ProductGallery: React.FC<ProductGalleryProps> = ({ product, activeI
 
   return (
     <div className={`flex flex-col select-none ${className}`}>
+      {/* Mobile Badges Strip - Positioned outside and above the photo so visual is 100% unobstructed */}
+      {(product.badge || product.customizable) && (
+        <div className="flex md:hidden items-center gap-2 mb-3 flex-wrap">
+          {product.badge && (
+            <span className="text-[10px] uppercase tracking-widest font-mono bg-klever-gold-primary text-klever-text-dark px-2.5 py-0.5 font-semibold rounded-sm shadow-sm">
+              {product.badge}
+            </span>
+          )}
+          {product.customizable && (
+            <span className="text-[9px] uppercase tracking-wider font-mono text-amber-600 dark:text-amber-300 bg-amber-500/10 border border-amber-500/25 px-2 py-0.5 rounded-sm flex items-center gap-1 font-medium">
+              <SparklesIcon className="w-3 h-3 text-klever-gold-primary" />
+              {t('shop.product.customLogoBadge', 'Logo Nakış Opsiyonu')}
+            </span>
+          )}
+        </div>
+      )}
+
       {/* Main Viewport Container */}
       <div
         role="button"
@@ -290,8 +307,8 @@ export const ProductGallery: React.FC<ProductGalleryProps> = ({ product, activeI
         {/* Subtle Luxury Gradient Vignette */}
         <div className="absolute inset-0 pointer-events-none bg-gradient-to-t from-black/40 via-transparent to-black/10 opacity-60 group-hover:opacity-40 transition-opacity" />
 
-        {/* Badges Overlay */}
-        <div className="absolute top-4 left-4 flex flex-col gap-2 z-10 pointer-events-none">
+        {/* Badges Overlay - Desktop Only (Hidden on mobile to keep model and garment unobstructed) */}
+        <div className="hidden md:flex absolute top-4 left-4 flex-col gap-2 z-10 pointer-events-none">
           {product.badge && (
             <span className="text-xs uppercase tracking-widest font-mono bg-klever-gold-primary text-klever-text-dark px-3 py-1 font-semibold rounded-sm shadow-md">
               {product.badge}
@@ -300,7 +317,7 @@ export const ProductGallery: React.FC<ProductGalleryProps> = ({ product, activeI
           {product.customizable && (
             <span className="text-[10px] uppercase tracking-wider font-sans bg-black/75 backdrop-blur-md text-amber-200 px-2.5 py-1 rounded-sm border border-amber-500/20 flex items-center gap-1.5 shadow-sm">
               <SparklesIcon className="w-3.5 h-3.5 text-klever-gold-primary" />
-              {t('shop.product.customLogoBadge')}
+              {t('shop.product.customLogoBadge', 'Logo Nakış Opsiyonu')}
             </span>
           )}
         </div>
