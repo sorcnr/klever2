@@ -141,7 +141,7 @@ export default function ProductDetailPage() {
   };
 
   const isApron = product ? isApronProduct(product) : false;
-  const sizes = isApron ? ['Standart'] : ['S', 'M', 'L', 'XL', 'XXL'];
+  const sizes = isApron ? ['Standart'] : ['XS', 'S', 'M', 'L', 'XL', 'XXL'];
 
   return (
     <div className="min-h-screen bg-klever-primary text-klever-text-primary pt-24 pb-24 transition-colors duration-300">

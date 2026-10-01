@@ -757,5 +757,160 @@ export const fallbackProducts: Product[] = [
         "klever textile"
       ]
     }
+  },
+  {
+    "_id": "product-53010104",
+    "title": "POP Utility Chef Jacket — Women | Luxury Color-Blocked Chef Jacket",
+    "slug": {
+      "current": "pop-utility-chef-jacket-women-53010104"
+    },
+    "shopierId": "53010104",
+    "shopierUrl": "https://www.shopier.com/klevertextile/53010104",
+    "price": 17000,
+    "priceUsd": 340,
+    "currency": "TRY",
+    "category": "kitchen",
+    "badge": "POP UTILITY COLLECTION",
+    "minOrder": 1,
+    "inStock": true,
+    "stockQuantity": 100,
+    "imageUrl": "https://cdn.sanity.io/images/bsdd39m4/production/3fe01bd683ad54c250d3a9bc5aa4c12602be34d4-1122x1402.png",
+    "images": [
+      "https://cdn.sanity.io/images/bsdd39m4/production/3fe01bd683ad54c250d3a9bc5aa4c12602be34d4-1122x1402.png",
+      "https://cdn.sanity.io/images/bsdd39m4/production/64abc68d4debfdf6bb74221c0c4fa5e5d5a6396c-1149x1369.png",
+      "https://cdn.sanity.io/images/bsdd39m4/production/6fb396d40f86418c2cb85ea571e118ba5a106f6b-1149x1369.png",
+      "https://cdn.sanity.io/images/bsdd39m4/production/8e082051b4610208736418681a5a36afb3a0ad4a-1312x1199.png",
+      "https://cdn.sanity.io/images/bsdd39m4/production/14d6555b000c3b418c18836fefdd081e0f5d7dc3-1448x1086.png",
+      "https://cdn.sanity.io/images/bsdd39m4/production/329e8443f8e06d6d3ead92c5cd61118e18ec8592-1448x1086.png"
+    ],
+    "description": "POP Utility Chef Jacket — Women | Luxury Color-Blocked Culinary Collection (Single & Team Orders)\n\nA new-generation chef jacket designed specifically for female chefs, executive culinary leaders, and modern professional kitchens where comfort, movement, and a distinctive visual identity meet.\n\nThe POP Utility Chef Jacket for women combines an immaculate cream base with bold architectural teal, sunflower yellow, and warm coral accents. Its asymmetric closure provides an authoritative contemporary silhouette, while technical details—such as premium stretch gabardine fabric and underarm ventilation mesh—deliver exceptional breathability and all-day comfort during intensive culinary services.\n\nProduct Details:\n• Fabric: 65% Polyester, 32% Viscose, 3% Elastane (200–220 g/m² Premium Stretch Gabardine)\n• Fit: Contemporary tailored women's chef fit engineered for ergonomic mobility\n• Closure: Modern asymmetric front chef closure with concealed snap fastening\n• Collar: Architectural mandarin collar with split contrast teal & yellow design\n• Cuffs: Convertible contrast cuffs for effortless service adjustment\n• Storage: Dedicated functional sleeve pen/tweezer pocket + chest pocket with coral welt detail\n• Ventilation: High-airflow technical mesh underarm panels for optimal heat regulation\n• Durability: Industrial-grade reinforced stitching designed for repeated commercial laundering\n• Production: Designed & Handcrafted by Klever Textile — Türkiye\n• Suitable For: Head chefs, fine-dining female culinary artists, pastry masters, boutique bistros\n\nCustom Branding & Brigade Orders:\n• Chef name & venue logo embroidery available upon request\n• Custom placement options (chest, collar, sleeve)\n• Tailor-made sizing and dimension adjustments available\n\nProduction & Shipping:\n• Minimum Order: 1 piece (Single & Brigade Orders Available)\n• Production Time: Approx. 7 business days following artwork confirmation\n• Worldwide Express Delivery (USA DDP Shipping: customs duties included)",
+    "specs": [
+      "65% Polyester, 32% Viscose, 3% Elastane (200–220 g/m² Premium Stretch Gabardine)",
+      "Contemporary Tailored Women's Chef Silhouette",
+      "Modern Asymmetric Front Closure with Concealed Snap Fasteners",
+      "Architectural Split Contrast Teal & Yellow Mandarin Collar",
+      "Turn-Up Contrast Cuffs for Effortless Service Adjustment",
+      "High-Airflow Technical Mesh Underarm Ventilation Panels",
+      "Dedicated Sleeve Pen/Tweezer Pocket & Chest Pocket with Coral Welt",
+      "Custom Venue Logo & Chef Name Embroidery Available",
+      "Minimum Order: 1 Piece (Single & Brigade Orders Available)",
+      "Worldwide Express Shipping with USA DDP Delivery Included"
+    ],
+    "customizable": true,
+    "seo": {
+      "metaTitle": "POP Utility Chef Jacket — Women | Luxury Color-Blocked Culinary Uniform — Klever",
+      "metaDescription": "Modern color-blocked women’s chef jacket in premium stretch gabardine with teal, yellow and coral accents. Underarm mesh ventilation, concealed snaps. Min. 1 pc.",
+      "metaKeywords": [
+        "pop utility chef jacket",
+        "women chef jacket",
+        "color blocked chef uniform",
+        "luxury female chef jacket",
+        "modern culinary uniform",
+        "custom embroidered chef jacket",
+        "klever textile"
+      ]
+    }
+  },
+  {
+    "_id": "product-53010105",
+    "title": "POP Utility Chef Jacket — Men | Luxury Color-Blocked Chef Jacket",
+    "slug": {
+      "current": "pop-utility-chef-jacket-men-53010105"
+    },
+    "shopierId": "53010105",
+    "shopierUrl": "https://www.shopier.com/klevertextile/53010105",
+    "price": 17000,
+    "priceUsd": 340,
+    "currency": "TRY",
+    "category": "kitchen",
+    "badge": "POP UTILITY COLLECTION",
+    "minOrder": 1,
+    "inStock": true,
+    "stockQuantity": 100,
+    "imageUrl": "https://cdn.sanity.io/images/bsdd39m4/production/a4e6a8cc8bf14ef623553b1597c8953e4f6609d8-1122x1402.png",
+    "images": [
+      "https://cdn.sanity.io/images/bsdd39m4/production/a4e6a8cc8bf14ef623553b1597c8953e4f6609d8-1122x1402.png",
+      "https://cdn.sanity.io/images/bsdd39m4/production/511a140fe3fdc79896cd1471a3e583e7b6ccc8eb-1122x1402.png",
+      "https://cdn.sanity.io/images/bsdd39m4/production/7f72388809c9fd8150e6d18f648771a4e2fbed4e-1151x1367.png",
+      "https://cdn.sanity.io/images/bsdd39m4/production/14d6555b000c3b418c18836fefdd081e0f5d7dc3-1448x1086.png",
+      "https://cdn.sanity.io/images/bsdd39m4/production/329e8443f8e06d6d3ead92c5cd61118e18ec8592-1448x1086.png"
+    ],
+    "description": "POP Utility Chef Jacket — Men | Luxury Color-Blocked Culinary Collection (Single & Team Orders)\n\nA new-generation chef jacket designed specifically for male executive chefs, culinary brigades, and forward-thinking gastronomy concepts where high performance and bold streetwear-inspired utility meet.\n\nThe POP Utility Chef Jacket for men combines a clean, structured cream base with striking teal, sunflower yellow, and coral color-blocked accents. Engineered with an asymmetric front closure, functional utility pockets, and breathable stretch gabardine weave, it offers complete freedom of movement and thermal comfort through demanding, high-heat service shifts.\n\nProduct Details:\n• Fabric: 65% Polyester, 32% Viscose, 3% Elastane (200–220 g/m² Premium Stretch Gabardine)\n• Fit: Structured contemporary men's utility fit with extra room across the chest and shoulders\n• Closure: Modern asymmetric front closure with concealed snap buttons\n• Collar: Architectural split contrast teal & yellow stand collar\n• Cuffs: Generous turn-up contrast cuffs with snap fasteners\n• Utility: Dedicated sleeve tool/pen pocket + chest pocket with coral detail\n• Ventilation: Technical underarm mesh panels for active airflow in high-heat zones\n• Durability: Heavy-duty tear-resistant construction with reinforced stress points\n• Production: Designed & Handcrafted by Klever Textile — Türkiye\n• Suitable For: Executive chefs, grill & open-kitchen masters, high-energy modern restaurant teams\n\nCustom Branding & Brigade Orders:\n• Chef name & restaurant logo embroidery available\n• Custom placement options (chest, collar, sleeve)\n• Tailor-made sizing and bespoke dimension adjustments available\n\nProduction & Shipping:\n• Minimum Order: 1 piece (Single & Brigade Orders Available)\n• Production Time: Approx. 7 business days following artwork confirmation\n• Worldwide Express Delivery (USA DDP Shipping: customs duties included)",
+    "specs": [
+      "65% Polyester, 32% Viscose, 3% Elastane (200–220 g/m² Premium Stretch Gabardine)",
+      "Structured Contemporary Men's Utility Chef Cut",
+      "Modern Asymmetric Front Closure with Concealed Snaps",
+      "Architectural Split Contrast Teal & Yellow Mandarin Collar",
+      "Turn-Up Contrast Cuffs with Snap Fasteners",
+      "High-Airflow Technical Mesh Underarm Ventilation Panels",
+      "Dedicated Sleeve Tool Pocket & Chest Pocket with Coral Detail",
+      "Custom Venue Logo & Chef Name Embroidery Available",
+      "Minimum Order: 1 Piece (Single & Brigade Orders Available)",
+      "Worldwide Express Shipping with USA DDP Delivery Included"
+    ],
+    "customizable": true,
+    "seo": {
+      "metaTitle": "POP Utility Chef Jacket — Men | Luxury Color-Blocked Culinary Uniform — Klever",
+      "metaDescription": "Modern color-blocked men’s chef jacket in stretch gabardine with teal, yellow and coral accents. Asymmetric closure, underarm mesh ventilation. Min. 1 pc.",
+      "metaKeywords": [
+        "pop utility chef jacket",
+        "men chef jacket",
+        "color blocked chef uniform",
+        "streetwear chef jacket",
+        "luxury chef uniform",
+        "custom embroidered chef jacket",
+        "klever textile"
+      ]
+    }
+  },
+  {
+    "_id": "product-53010106",
+    "title": "POP Utility Chef Cargo Pants | Luxury Technical Culinary Trousers",
+    "slug": {
+      "current": "pop-utility-chef-cargo-pants-53010106"
+    },
+    "shopierId": "53010106",
+    "shopierUrl": "https://www.shopier.com/klevertextile/53010106",
+    "price": 16000,
+    "priceUsd": 320,
+    "currency": "TRY",
+    "category": "kitchen",
+    "badge": "POP UTILITY COLLECTION",
+    "minOrder": 1,
+    "inStock": true,
+    "stockQuantity": 100,
+    "imageUrl": "https://cdn.sanity.io/images/bsdd39m4/production/8e082051b4610208736418681a5a36afb3a0ad4a-1312x1199.png",
+    "images": [
+      "https://cdn.sanity.io/images/bsdd39m4/production/8e082051b4610208736418681a5a36afb3a0ad4a-1312x1199.png",
+      "https://cdn.sanity.io/images/bsdd39m4/production/329e8443f8e06d6d3ead92c5cd61118e18ec8592-1448x1086.png",
+      "https://cdn.sanity.io/images/bsdd39m4/production/7f72388809c9fd8150e6d18f648771a4e2fbed4e-1151x1367.png",
+      "https://cdn.sanity.io/images/bsdd39m4/production/6fb396d40f86418c2cb85ea571e118ba5a106f6b-1149x1369.png",
+      "https://cdn.sanity.io/images/bsdd39m4/production/a4e6a8cc8bf14ef623553b1597c8953e4f6609d8-1122x1402.png"
+    ],
+    "description": "POP Utility Chef Cargo Pants | Technical Stretch Culinary Collection (Single & Team Orders)\n\nFunctional chef trousers reinterpreted with a contemporary utility streetwear silhouette for modern culinary professionals.\n\nThe POP Utility Chef Cargo Pants feature a relaxed ergonomic cut, functional multi-pocket utility storage, and signature asymmetric color accents in teal, sunflower yellow, and coral. Made from high-performance stretch gabardine (65% Polyester / 32% Viscose / 3% Elastane), they provide superior wash durability, stain resistance, and unrestricted flexibility around the hips, knees, and ankles during long, fast-paced kitchen shifts.\n\nProduct Details:\n• Fabric: 65% Polyester, 32% Viscose, 3% Elastane (200–220 g/m² Stretch Gabardine)\n• Fit: Relaxed contemporary utility cargo fit (Unisex)\n• Pockets: Dual side hand pockets + deep cargo flap pockets with contrast color details\n• Ankles: Elastic jogger cuffs with distinctive color-blocking (one teal, one yellow)\n• Mobility: Stretch fabric engineered for squatting, bending, and extended kitchen mobility\n• Laundering: Tested for intensive commercial kitchen laundering with high color retention\n• Production: Designed & Produced by Klever Textile — Türkiye\n• Pairing: Designed to pair seamlessly with the POP Utility Chef Jacket for the complete brigade look\n\nCustom Tailoring & Orders:\n• Minimum Order: 1 piece (Single & Brigade Orders Available)\n• Available Sizes: XS, S, M, L, XL, XXL + Bespoke Custom Sizing\n• Worldwide Express Delivery (USA DDP Shipping: customs duties included)",
+    "specs": [
+      "65% Polyester, 32% Viscose, 3% Elastane (200–220 g/m² Premium Stretch Gabardine)",
+      "Relaxed Contemporary Utility Cargo Fit (Unisex)",
+      "Dual Side Hand Pockets & Deep Cargo Flap Pockets with Contrast Details",
+      "Elastic Jogger Ankle Cuffs with Asymmetric Teal & Yellow Color Blocking",
+      "Stretch Gabardine Engineered for Maximum Kitchen Mobility & Comfort",
+      "Pairs Perfectly with the POP Utility Chef Jacket",
+      "Minimum Order: 1 Piece (Single & Brigade Orders Available)",
+      "Worldwide Express Shipping with USA DDP Delivery Included"
+    ],
+    "customizable": true,
+    "seo": {
+      "metaTitle": "POP Utility Chef Cargo Pants | Technical Culinary Trousers — Klever",
+      "metaDescription": "Contemporary utility chef cargo pants in stretch gabardine with teal, yellow and coral accents. Elastic color-blocked cuffs, cargo pockets. Min. 1 pc.",
+      "metaKeywords": [
+        "pop utility chef pants",
+        "chef cargo pants",
+        "culinary trousers",
+        "color blocked chef trousers",
+        "luxury kitchen trousers",
+        "stretch chef pants",
+        "klever textile"
+      ]
+    }
   }
 ];

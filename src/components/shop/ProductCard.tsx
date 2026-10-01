@@ -14,6 +14,9 @@ function getProductType(product: Product, lang: string): string {
   const s = (product.slug?.current || '').toLowerCase();
   const isTr = lang === 'tr';
 
+  if (t.includes('pants') || s.includes('pants') || t.includes('pantolon') || s.includes('pantolon') || t.includes('trousers') || s.includes('trousers')) {
+    return isTr ? 'Lüks Şef Pantolonu' : 'Luxury Chef Trousers';
+  }
   if (t.includes('jacket') || s.includes('jacket') || t.includes('ceket') || s.includes('ceket')) {
     return isTr ? 'Lüks Şef Ceketi' : 'Luxury Chef Jacket';
   }
@@ -49,6 +52,7 @@ function getCollectionName(product: Product): string {
     return product.badge.toUpperCase();
   }
   const t = (product.title || '').toLowerCase();
+  if (t.includes('pop') || t.includes('utility')) return 'POP UTILITY COLLECTION';
   if (t.includes('linea')) return 'LINEA COLLECTION';
   if (t.includes('crepe') || t.includes('executive') || t.includes('atelier')) return 'ATELIER CHEF COLLECTION';
   if (t.includes('oversize')) return 'OVERSIZED CHEF COLLECTION';

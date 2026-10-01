@@ -134,8 +134,8 @@ klever2/
 
 ## 5. Core E-Commerce & Product System
 
-### 5.1 The Product Catalog (12 Aprons + 3 Luxury Chef Jackets)
-Per client requirements, all aprons and chef jackets are **individual, standalone products** rather than grouped products with style drop-downs. Each product has its own Sanity document and Shopier item ID.
+### 5.1 The Product Catalog (12 Aprons + 5 Luxury Chef Jackets + 1 Chef Trousers = 18 Standalone Products)
+Per client requirements, all aprons, chef jackets, and trousers are **individual, standalone products** rather than grouped products with style drop-downs. Each product has its own Sanity document and Shopier item ID.
 
 #### Apron Collection (MoQ = 10 Pieces, Standart Beden / One Size Only)
 | # | Product Title | Silhouette / Style | Collection Badge | Price (TRY / USD) | Shopier ID |
@@ -153,18 +153,21 @@ Per client requirements, all aprons and chef jackets are **individual, standalon
 | 11 | **Red Labyrinth Bib Apron** | Graphic Bib Apron (Grafik Boyundan) | `WEARABLE ART COLLECTION` | 3.200 ₺ / $65 | `52010102` |
 | 12 | **Red Labyrinth Waist Apron** | Graphic Waist Apron (Grafik Belden) | `WEARABLE ART COLLECTION` | 2.700 ₺ / $55 | `52010103` |
 
-#### Luxury Chef Jackets Collection (MoQ = 1 Piece, S / M / L / XL / XXL)
+#### Luxury Chef Apparel Collection (MoQ = 1 Piece, XS / S / M / L / XL / XXL)
 | # | Product Title | Silhouette / Fabric | Collection Badge | Price (TRY / USD) | Shopier ID |
 |---|---|---|---|---|---|
 | 13 | **Executive Chef Jacket – Double Crepe** | Luxury Crepe with Stand Collar | `ATELIER CHEF COLLECTION` | 9.450 ₺ / $189 | `53010101` |
 | 14 | **LINEA Premium Chef Jacket** | Technical Gabardine with Underarm Mesh | `LINEA COLLECTION` | 8.450 ₺ / $169 | `53010102` |
 | 15 | **Oversized Chef Jacket — Black** | Modern Gabardine Asymmetric Unisex Cut | `OVERSIZED CHEF COLLECTION` | 9.500 ₺ / $190 | `53010103` |
+| 16 | **POP Utility Chef Jacket — Women** | Color-Blocked Asymmetric Cut with Underarm Mesh | `POP UTILITY COLLECTION` | 17.000 ₺ / $340 | `53010104` |
+| 17 | **POP Utility Chef Jacket — Men** | Color-Blocked Asymmetric Cut with Underarm Mesh | `POP UTILITY COLLECTION` | 17.000 ₺ / $340 | `53010105` |
+| 18 | **POP Utility Chef Cargo Pants** | Relaxed Utility Cargo Trousers with Jogger Cuffs | `POP UTILITY COLLECTION` | 16.000 ₺ / $320 | `53010106` |
 
 > [!IMPORTANT]
-> **Apron Size Constraint**: All aprons have only **Standart Beden (One Size)** because of their fully adjustable neck straps and generous waist ties. Garment sizes (`S`, `M`, `L`, `XL`, `XXL`) are strictly reserved for chef jackets and tailored apparel.
+> **Apron Size Constraint**: All aprons have only **Standart Beden (One Size)** because of their fully adjustable neck straps and generous waist ties. Garment sizes (`XS`, `S`, `M`, `L`, `XL`, `XXL`) are strictly reserved for chef jackets, cargo pants, and tailored apparel.
 
 > [!NOTE]
-> **MoQ = 10 Rule**: Minimum 10 pieces applies **strictly to aprons**. Chef jackets have `minOrder: 1` supporting single chef orders and full brigade orders.
+> **MoQ = 10 Rule**: Minimum 10 pieces applies **strictly to aprons**. Chef apparel has `minOrder: 1` supporting single chef orders and full brigade orders.
 
 ### 5.2 Lifestyle Cover Imagery Standard
 - **Lifestyle Primary Focus:** Every product's primary cover image (`imageUrl` and `images[0]`) is a high-resolution **lifestyle photograph** depicting the garment in real hospitality settings (dining room, wine bar, specialty cafe, open kitchen).
@@ -299,6 +302,11 @@ node scripts/generate-sitemap.mjs && tsc && vite build && npm run build:server
   - $45 USD = 2.200 ₺
   - $55 USD = 2.700 ₺
   - $65 USD = 3.200 ₺
-  - (Step ratio: $10 USD difference = 500 ₺).
+  - $169 USD = 8.450 ₺
+  - $189 USD = 9.450 ₺
+  - $190 USD = 9.500 ₺
+  - $320 USD = 16.000 ₺
+  - $340 USD = 17.000 ₺
+  - (Step ratio: $10 USD difference = 500 ₺, ~50 ₺ / $1 USD).
 - **Use "Logo Nakış Opsiyonu":** Never use "Logo Nakışlı" (With Logo).
 - **Keep SEO meta tags accurate:** Ensure `public/sitemap.xml` is regenerated and product slugs remain stable.
