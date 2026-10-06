@@ -605,7 +605,60 @@ export const fallbackProducts: Product[] = [
       },
       "customizable": true
   },
-{
+  {
+    "_id": "product-52010104",
+    "title": "POP Line Chef Bib Apron | Modern Color-Blocked Hospitality Apron",
+    "slug": {
+      "current": "pop-line-chef-bib-apron-52010104"
+    },
+    "shopierId": "52010104",
+    "shopierUrl": "https://www.shopier.com/klevertextile/52010104",
+    "price": 3700,
+    "priceUsd": 75,
+    "currency": "TRY",
+    "category": "kitchen",
+    "badge": "POP LINE COLLECTION",
+    "minOrder": 10,
+    "inStock": true,
+    "stockQuantity": 100,
+    "imageUrl": "https://cdn.sanity.io/images/bsdd39m4/production/98f76a23aa3184c0a3fba7c0c06836db54cc6f14-1122x1402.png",
+    "images": [
+      "https://cdn.sanity.io/images/bsdd39m4/production/98f76a23aa3184c0a3fba7c0c06836db54cc6f14-1122x1402.png",
+      "https://cdn.sanity.io/images/bsdd39m4/production/4531b5cc543d588fbc76ec29110a1259011c6ae8-1182x1330.png",
+      "https://cdn.sanity.io/images/bsdd39m4/production/3025d1df38784d68299c063b06b2ce82535196d3-1175x1339.png",
+      "https://cdn.sanity.io/images/bsdd39m4/production/43d8723149f6c4e6b33693e20300c61bf63d3e0b-1122x1402.png",
+      "https://cdn.sanity.io/images/bsdd39m4/production/e748139ecac679dbd54dee02224639819d7dc13f-1150x1368.png",
+      "https://cdn.sanity.io/images/bsdd39m4/production/47e5e2507982ca0e6a2044a3dfbb58db8361af2a-1149x1369.png",
+      "https://cdn.sanity.io/images/bsdd39m4/production/8649d8b681f3beb6d2f1deddb7d89e52a2f4b38a-1122x1402.png"
+    ],
+    "description": "POP Line Chef Bib Apron – Modern Hospitality & Kitchen Apron (Min. 10 Pieces)\n\nModern chefwear, built for real culinary service.\n\nThe POP Line Chef Bib Apron combines a clean off-white natural canvas base with architectural teal, sunflower-yellow, and warm orange color accents for a fresh, contemporary kitchen look. Designed for executive chefs, culinary brigades, specialty cafés, cocktail lounges, and modern gastronomy concepts that demand distinctive visual identity alongside professional durability.\n\nEngineered with stain-repellent performance weave, an adjustable split-contrast neck strap with metal hardware, and multi-compartment utility storage, the POP Line apron delivers all-day comfort and ergonomic functionality throughout high-heat, fast-paced shifts.\n\nProduct Details:\n• Fabric: 65% Polyester, 35% Viscose (220 gsm Stain-Repellent Gabardine Weave)\n• Design: Contemporary color-blocked hospitality styling with clean off-white base\n• Neck Strap: Contrast teal & mustard-yellow adjustable neck strap with metal buckle\n• Storage: Small chest utility pocket with orange accent + dual large flapless front pockets with teal and mustard welt details\n• Fit: Ergonomic unisex professional culinary cut with generous coverage\n• Stitching: Industrial-grade reinforced stress points and clean straight hem\n• Performance: Liquid- and stain-repellent finish, wrinkle-resistant and breathable\n• Laundering: Tested for repeated commercial laundering with high color retention\n• Production: Designed & Handcrafted by Klever Textile — Türkiye\n\nMeasurements:\n• Total Length: 85 cm / 33.5 in | Width: 70 cm / 27.6 in\n• Bib Panel: 28 cm H × 26 cm W / 11.0 × 10.2 in\n• Front Pockets: Dual spacious utility pockets for order pads, tweezers, and chef tools\n• Waist Ties: 90 cm / 35.4 in on each side for front or back tying\n\nCustom Logo Embroidery & Brigade Orders:\nElevate your culinary brigade with custom logo embroidery or precision screen print. Logo placement options include upper chest, waist pockets, and custom coordinate embroidery. Minimum order is 10 pieces.\n\nProduction & Shipping:\n• Minimum Order: 10 pieces\n• Production Lead Time: Approx. 7 business days following artwork confirmation\n• Worldwide Express Delivery (USA DDP Shipping: customs duties and clearance included)",
+    "specs": [
+      "65% Polyester, 35% Viscose (220 gsm Premium Stain-Repellent Gabardine)",
+      "Contemporary Color-Blocked Natural Canvas Design with Teal, Yellow & Orange Accents",
+      "Full-Length Bib Coverage Silhouette (85 × 70 cm / 33.5 × 27.6 in)",
+      "Adjustable Contrast Teal & Mustard-Yellow Neck Strap with Metal Hardware",
+      "Small Chest Utility Pocket with Orange Accent + Dual Spacious Front Pockets",
+      "Extra-Long 90 cm / 35.4 in Reinforced Waist Ties (Front or Back Tie)",
+      "Liquid- & Stain-Resistant Performance Finish, Industrial Laundry Safe",
+      "Minimum Order: 10 Pieces (Custom Logo Embroidery Available)",
+      "Worldwide Express Shipping with USA DDP Delivery Included"
+    ],
+    "customizable": true,
+    "seo": {
+      "metaTitle": "POP Line Chef Bib Apron | Modern Color-Blocked Kitchen Apron — Klever",
+      "metaDescription": "Modern color-blocked chef bib apron in stain-repellent gabardine with teal, mustard, and orange accents. Dual front utility pockets. Min. 10 pcs.",
+      "metaKeywords": [
+        "pop line chef apron",
+        "color blocked chef apron",
+        "kitchen bib apron",
+        "modern hospitality apron",
+        "luxury chef uniform",
+        "custom embroidered chef apron",
+        "klever textile"
+      ]
+    }
+  },
+  {
     "_id": "product-53010101",
     "title": "Executive Chef Jacket – Double Crepe | Luxury Kitchen Uniform",
     "slug": {

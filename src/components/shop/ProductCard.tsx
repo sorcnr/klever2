@@ -52,6 +52,7 @@ function getCollectionName(product: Product): string {
     return product.badge.toUpperCase();
   }
   const t = (product.title || '').toLowerCase();
+  if (t.includes('pop line') || t.includes('pop-line')) return 'POP LINE COLLECTION';
   if (t.includes('pop') || t.includes('utility')) return 'POP UTILITY COLLECTION';
   if (t.includes('linea')) return 'LINEA COLLECTION';
   if (t.includes('crepe') || t.includes('executive') || t.includes('atelier')) return 'ATELIER CHEF COLLECTION';

@@ -132,9 +132,7 @@ klever2/
 
 ## 5. Core E-Commerce & Product System
 
-## 5. Core E-Commerce & Product System
-
-### 5.1 The Product Catalog (12 Aprons + 5 Luxury Chef Jackets + 1 Chef Trousers = 18 Standalone Products)
+### 5.1 The Product Catalog (13 Aprons + 5 Luxury Chef Jackets + 1 Chef Trousers = 19 Standalone Products)
 Per client requirements, all aprons, chef jackets, and trousers are **individual, standalone products** rather than grouped products with style drop-downs. Each product has its own Sanity document and Shopier item ID.
 
 #### Apron Collection (MoQ = 10 Pieces, Standart Beden / One Size Only)
@@ -152,16 +150,17 @@ Per client requirements, all aprons, chef jackets, and trousers are **individual
 | 10 | **Jardin Noir Wearable Art Waist Apron** | Botanical Waist Apron (Sanatsal Belden) | `WEARABLE ART COLLECTION` | 2.700 ₺ / $55 | `52010101` |
 | 11 | **Red Labyrinth Bib Apron** | Graphic Bib Apron (Grafik Boyundan) | `WEARABLE ART COLLECTION` | 3.200 ₺ / $65 | `52010102` |
 | 12 | **Red Labyrinth Waist Apron** | Graphic Waist Apron (Grafik Belden) | `WEARABLE ART COLLECTION` | 2.700 ₺ / $55 | `52010103` |
+| 13 | **POP Line Chef Bib Apron** | Color-Blocked Culinary Bib Apron | `POP LINE COLLECTION` | 3.700 ₺ / $75 | `52010104` |
 
 #### Luxury Chef Apparel Collection (MoQ = 1 Piece, XS / S / M / L / XL / XXL)
 | # | Product Title | Silhouette / Fabric | Collection Badge | Price (TRY / USD) | Shopier ID |
 |---|---|---|---|---|---|
-| 13 | **Executive Chef Jacket – Double Crepe** | Luxury Crepe with Stand Collar | `ATELIER CHEF COLLECTION` | 9.450 ₺ / $189 | `53010101` |
-| 14 | **LINEA Premium Chef Jacket** | Technical Gabardine with Underarm Mesh | `LINEA COLLECTION` | 8.450 ₺ / $169 | `53010102` |
-| 15 | **Oversized Chef Jacket — Black** | Modern Gabardine Asymmetric Unisex Cut | `OVERSIZED CHEF COLLECTION` | 9.500 ₺ / $190 | `53010103` |
-| 16 | **POP Utility Chef Jacket — Women** | Color-Blocked Asymmetric Cut with Underarm Mesh | `POP UTILITY COLLECTION` | 17.000 ₺ / $340 | `53010104` |
-| 17 | **POP Utility Chef Jacket — Men** | Color-Blocked Asymmetric Cut with Underarm Mesh | `POP UTILITY COLLECTION` | 17.000 ₺ / $340 | `53010105` |
-| 18 | **POP Utility Chef Cargo Pants** | Relaxed Utility Cargo Trousers with Jogger Cuffs | `POP UTILITY COLLECTION` | 16.000 ₺ / $320 | `53010106` |
+| 14 | **Executive Chef Jacket – Double Crepe** | Luxury Crepe with Stand Collar | `ATELIER CHEF COLLECTION` | 9.450 ₺ / $189 | `53010101` |
+| 15 | **LINEA Premium Chef Jacket** | Technical Gabardine with Underarm Mesh | `LINEA COLLECTION` | 8.450 ₺ / $169 | `53010102` |
+| 16 | **Oversized Chef Jacket — Black** | Modern Gabardine Asymmetric Unisex Cut | `OVERSIZED CHEF COLLECTION` | 9.500 ₺ / $190 | `53010103` |
+| 17 | **POP Utility Chef Jacket — Women** | Color-Blocked Asymmetric Cut with Underarm Mesh | `POP UTILITY COLLECTION` | 17.000 ₺ / $340 | `53010104` |
+| 18 | **POP Utility Chef Jacket — Men** | Color-Blocked Asymmetric Cut with Underarm Mesh | `POP UTILITY COLLECTION` | 17.000 ₺ / $340 | `53010105` |
+| 19 | **POP Utility Chef Cargo Pants** | Relaxed Utility Cargo Trousers with Jogger Cuffs | `POP UTILITY COLLECTION` | 16.000 ₺ / $320 | `53010106` |
 
 > [!IMPORTANT]
 > **Apron Size Constraint**: All aprons have only **Standart Beden (One Size)** because of their fully adjustable neck straps and generous waist ties. Garment sizes (`XS`, `S`, `M`, `L`, `XL`, `XXL`) are strictly reserved for chef jackets, cargo pants, and tailored apparel.
@@ -283,7 +282,7 @@ node scripts/generate-sitemap.mjs && tsc && vite build && npm run build:server
 ## 9. Critical Invariants & Rules for Future Agents (Do's and Don'ts)
 
 ### ⛔ NEVER DO:
-- **Do NOT combine products into variants:** The client explicitly decided against variant drop-downs for aprons. Keep all 12 products as separate standalone entries.
+- **Do NOT combine products into variants:** The client explicitly decided against variant drop-downs for aprons. Keep all 19 products as separate standalone entries.
 - **Do NOT obscure apron visuals:** Never place floating tags, stickers, or badges that overlap the neckline, straps, or body of the apron image.
 - **Do NOT force rigid grid boxes on catalog cards:** The catalog uses a Pinterest-style CSS column masonry (`.shop-masonry-grid`) with natural image aspect ratios (`w-full h-auto object-cover block`). Do not force artificial fixed aspect ratios (`aspect-[4/5]`) or letterboxing padding.
 - **Do NOT use flat studio shots as primary covers:** Primary cover photos (`images[0]` / `imageUrl`) must be lifestyle photos showing the garment worn in context. Flat studio shots belong in secondary gallery positions.
@@ -302,6 +301,7 @@ node scripts/generate-sitemap.mjs && tsc && vite build && npm run build:server
   - $45 USD = 2.200 ₺
   - $55 USD = 2.700 ₺
   - $65 USD = 3.200 ₺
+  - $75 USD = 3.700 ₺
   - $169 USD = 8.450 ₺
   - $189 USD = 9.450 ₺
   - $190 USD = 9.500 ₺
