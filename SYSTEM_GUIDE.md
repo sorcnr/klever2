@@ -132,7 +132,7 @@ klever2/
 
 ## 5. Core E-Commerce & Product System
 
-### 5.1 The Product Catalog (13 Aprons + 5 Luxury Chef Jackets + 1 Chef Trousers = 19 Standalone Products)
+### 5.1 The Product Catalog (13 Aprons + 7 Luxury Chef Jackets + 3 Chef Trousers = 23 Standalone Products)
 Per client requirements, all aprons, chef jackets, and trousers are **individual, standalone products** rather than grouped products with style drop-downs. Each product has its own Sanity document and Shopier item ID.
 
 #### Apron Collection (MoQ = 10 Pieces, Standart Beden / One Size Only)
@@ -161,6 +161,10 @@ Per client requirements, all aprons, chef jackets, and trousers are **individual
 | 17 | **POP Utility Chef Jacket — Women** | Color-Blocked Asymmetric Cut with Underarm Mesh | `POP UTILITY COLLECTION` | 17.000 ₺ / $340 | `53010104` |
 | 18 | **POP Utility Chef Jacket — Men** | Color-Blocked Asymmetric Cut with Underarm Mesh | `POP UTILITY COLLECTION` | 17.000 ₺ / $340 | `53010105` |
 | 19 | **POP Utility Chef Cargo Pants** | Relaxed Utility Cargo Trousers with Jogger Cuffs | `POP UTILITY COLLECTION` | 16.000 ₺ / $320 | `53010106` |
+| 20 | **OFF GRID Asymmetric Chef Jacket — Women** | Asymmetric Olive & Black Gabardine with Back Action Pleat | `OFF GRID COLLECTION` | 16.000 ₺ / $320 | `53010107` |
+| 21 | **OFF GRID Asymmetric Chef Jacket — Men** | Asymmetric Olive & Black Gabardine with Back Action Pleat | `OFF GRID COLLECTION` | 16.000 ₺ / $320 | `53010108` |
+| 22 | **OFF GRID Wide-Leg Cargo Chef Pants — Women** | Oversized Wide-Leg Black Gabardine with Olive Cargo Pockets | `OFF GRID COLLECTION` | 14.500 ₺ / $290 | `53010109` |
+| 23 | **OFF GRID Wide-Leg Cargo Chef Pants — Men** | Oversized Wide-Leg Black Gabardine with Olive Cargo Pockets | `OFF GRID COLLECTION` | 14.500 ₺ / $290 | `53010110` |
 
 > [!IMPORTANT]
 > **Apron Size Constraint**: All aprons have only **Standart Beden (One Size)** because of their fully adjustable neck straps and generous waist ties. Garment sizes (`XS`, `S`, `M`, `L`, `XL`, `XXL`) are strictly reserved for chef jackets, cargo pants, and tailored apparel.
@@ -282,7 +286,7 @@ node scripts/generate-sitemap.mjs && tsc && vite build && npm run build:server
 ## 9. Critical Invariants & Rules for Future Agents (Do's and Don'ts)
 
 ### ⛔ NEVER DO:
-- **Do NOT combine products into variants:** The client explicitly decided against variant drop-downs for aprons. Keep all 19 products as separate standalone entries.
+- **Do NOT combine products into variants:** The client explicitly decided against variant drop-downs for aprons. Keep all 23 products as separate standalone entries.
 - **Do NOT obscure apron visuals:** Never place floating tags, stickers, or badges that overlap the neckline, straps, or body of the apron image.
 - **Do NOT force rigid grid boxes on catalog cards:** The catalog uses a Pinterest-style CSS column masonry (`.shop-masonry-grid`) with natural image aspect ratios (`w-full h-auto object-cover block`). Do not force artificial fixed aspect ratios (`aspect-[4/5]`) or letterboxing padding.
 - **Do NOT use flat studio shots as primary covers:** Primary cover photos (`images[0]` / `imageUrl`) must be lifestyle photos showing the garment worn in context. Flat studio shots belong in secondary gallery positions.
@@ -305,6 +309,7 @@ node scripts/generate-sitemap.mjs && tsc && vite build && npm run build:server
   - $169 USD = 8.450 ₺
   - $189 USD = 9.450 ₺
   - $190 USD = 9.500 ₺
+  - $290 USD = 14.500 ₺
   - $320 USD = 16.000 ₺
   - $340 USD = 17.000 ₺
   - (Step ratio: $10 USD difference = 500 ₺, ~50 ₺ / $1 USD).

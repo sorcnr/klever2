@@ -980,5 +980,246 @@ export const fallbackProducts: Product[] = [
         "klever textile"
       ]
     }
+  },
+  {
+    "_id": "product-53010107",
+    "title": "OFF GRID Asymmetric Chef Jacket — Women | Contemporary Utility Culinary Uniform",
+    "slug": {
+      "current": "off-grid-asymmetric-chef-jacket-women-53010107"
+    },
+    "shopierId": "53010107",
+    "shopierUrl": "https://www.shopier.com/klevertextile/53010107",
+    "price": 16000,
+    "priceUsd": 320,
+    "currency": "TRY",
+    "category": "kitchen",
+    "badge": "OFF GRID COLLECTION",
+    "minOrder": 1,
+    "inStock": true,
+    "stockQuantity": 100,
+    "imageUrl": "https://cdn.sanity.io/images/bsdd39m4/production/657849f4e16c05920972cf94c8e680f80c482f6c-1122x1402.png",
+    "images": [
+      "https://cdn.sanity.io/images/bsdd39m4/production/657849f4e16c05920972cf94c8e680f80c482f6c-1122x1402.png",
+      "https://cdn.sanity.io/images/bsdd39m4/production/8eb2dbcdc9e6b7de3e2be35f87dbc611e66a56f9-1122x1402.png",
+      "https://cdn.sanity.io/images/bsdd39m4/production/7ac314fba8005d7368f8c2ad477ea7809d8e967a-1122x1402.png",
+      "https://cdn.sanity.io/images/bsdd39m4/production/03420c5fcccc09021e0fc73e4f0dbbd9f89265b2-1122x1402.png",
+      "https://cdn.sanity.io/images/bsdd39m4/production/5a7287c3abe86d8c2de58654cd47c2f17f7eaa76-1122x1402.png"
+    ],
+    "description": "OFF GRID Asymmetric Chef Jacket — Women | Contemporary Luxury Chefwear (Single & Brigade Orders)\n\nBreak the rules of traditional chefwear.\n\nThe OFF GRID Asymmetric Chef Jacket by Klever Textile combines contemporary streetwear aesthetics with professional kitchen functionality, tailored specifically with an ergonomic women's culinary cut. Crafted from high-density premium gabardine, the jacket features a bold olive and black color-block design, an asymmetric front closure, and a modern structured silhouette.\n\nEngineered for executive chefs, culinary pioneers, and modern gastronomy brigades who refuse to compromise between avant-garde visual identity and shift-long comfort.\n\nKey Features & Construction:\n• Premium Gabardine Fabric: High-density, stain- and heat-resistant gabardine built for high-tempo professional kitchens\n• Asymmetric Design: Distinctive olive khaki and deep black geometric panels with contrasting black snap-button closures\n• Back Action Pleat: Engineered center-back box pleat provides unrestricted shoulder and torso mobility during fast-paced service\n• Adjustable Roll-Up Sleeves: Engineered roll-up sleeves with secure snap-button tabs\n• Functional Sleeve Pocket: Dedicated compartment for culinary tweezers, tasting spoons, and pens\n• Contemporary Women's Cut: Sculpted feminine silhouette offering tailored elegance without restricting kitchen agility\n• Custom Logo Embroidery: Custom venue branding and chef name embroidery available (\"Logo Nakış Opsiyonu\")\n• Tailor-Made Sizing: Available in standard XS–XXL or bespoke custom body measurements upon request\n\nProduction & Shipping:\n• Minimum Order: 1 piece (Single & Brigade Orders Available)\n• Production Time: Approx. 7 business days following design approval\n• Worldwide Express Shipping (USA Orders: DDP delivery included — import duties and taxes covered)\n• Designed by Klever Textile. Made in Türkiye.\n• Beyond the Kitchen. Beyond the Uniform.",
+    "specs": [
+      "Premium High-Density Performance Gabardine (Stain & Heat Resistant)",
+      "Ergonomic Contemporary Women's Utility Culinary Silhouette",
+      "Distinctive Asymmetric Olive Khaki & Deep Black Geometric Color-Blocking",
+      "Engineered Center-Back Action Box Pleat for Maximum Arm Mobility",
+      "Roll-Up Sleeves with Heavy-Duty Snap-Button Fastening Tabs",
+      "Dedicated Upper Sleeve Instrument Pocket (Tweezers & Pens)",
+      "Chef Name & Restaurant Logo Embroidery Option Available",
+      "Minimum Order: 1 Piece (Single & Brigade Orders Available)",
+      "Available Sizes: XS, S, M, L, XL, XXL + Bespoke Custom Tailoring",
+      "Worldwide Express Delivery with USA DDP Duties Included"
+    ],
+    "customizable": true,
+    "seo": {
+      "metaTitle": "OFF GRID Asymmetric Chef Jacket — Women | Luxury Culinary Uniform — Klever",
+      "metaDescription": "Contemporary olive khaki and black asymmetric chef jacket for women in premium gabardine. Back action pleat, snap-button closure. Min. 1 pc.",
+      "metaKeywords": [
+        "off grid chef jacket",
+        "women chef jacket",
+        "asymmetric chef jacket",
+        "khaki chef jacket",
+        "luxury culinary uniform",
+        "custom embroidered chef jacket",
+        "klever textile"
+      ]
+    }
+  },
+  {
+    "_id": "product-53010108",
+    "title": "OFF GRID Asymmetric Chef Jacket — Men | Contemporary Utility Culinary Uniform",
+    "slug": {
+      "current": "off-grid-asymmetric-chef-jacket-men-53010108"
+    },
+    "shopierId": "53010108",
+    "shopierUrl": "https://www.shopier.com/klevertextile/53010108",
+    "price": 16000,
+    "priceUsd": 320,
+    "currency": "TRY",
+    "category": "kitchen",
+    "badge": "OFF GRID COLLECTION",
+    "minOrder": 1,
+    "inStock": true,
+    "stockQuantity": 100,
+    "imageUrl": "https://cdn.sanity.io/images/bsdd39m4/production/66e4f9fb64d303bbed0322f7c28566b08adf825e-1122x1402.png",
+    "images": [
+      "https://cdn.sanity.io/images/bsdd39m4/production/66e4f9fb64d303bbed0322f7c28566b08adf825e-1122x1402.png",
+      "https://cdn.sanity.io/images/bsdd39m4/production/ce49bd8e8872c8e99ea94baf5a7b8474ba923e6c-1122x1402.png",
+      "https://cdn.sanity.io/images/bsdd39m4/production/5a7287c3abe86d8c2de58654cd47c2f17f7eaa76-1122x1402.png",
+      "https://cdn.sanity.io/images/bsdd39m4/production/8eb2dbcdc9e6b7de3e2be35f87dbc611e66a56f9-1122x1402.png",
+      "https://cdn.sanity.io/images/bsdd39m4/production/223b6973de10bcd22c0feefadb917d84c095fca0-1122x1402.png",
+      "https://cdn.sanity.io/images/bsdd39m4/production/a33c7f7c025b4851a8179b0ed57abfcc2fad0ab7-1122x1402.png",
+      "https://cdn.sanity.io/images/bsdd39m4/production/fb6b90517ae5ebf1aba0cddea1e496d6eb64f762-1151x1367.png",
+      "https://cdn.sanity.io/images/bsdd39m4/production/03420c5fcccc09021e0fc73e4f0dbbd9f89265b2-1122x1402.png"
+    ],
+    "description": "OFF GRID Asymmetric Chef Jacket — Men | Contemporary Luxury Chefwear (Single & Brigade Orders)\n\nBreak the rules of traditional chefwear.\n\nThe OFF GRID Asymmetric Chef Jacket by Klever Textile combines contemporary streetwear aesthetics with professional kitchen functionality, tailored with a bold, structured men's culinary cut. Crafted from high-density premium gabardine, the jacket features a bold olive and black color-block design, an asymmetric front closure, and a modern architectural silhouette.\n\nBuilt for executive chefs, grill masters, and forward-thinking culinary teams demanding heavy-duty service resilience and cutting-edge aesthetics.\n\nKey Features & Construction:\n• Premium Gabardine Fabric: High-density, stain- and heat-resistant gabardine built for intense kitchen heat and extended shifts\n• Asymmetric Design: Distinctive olive khaki and deep black geometric panels with contrasting black snap-button closures\n• Back Action Pleat: Engineered center-back box pleat provides extra chest and shoulder mobility during demanding service\n• Adjustable Roll-Up Sleeves: Engineered roll-up sleeves with secure snap-button tabs\n• Functional Sleeve Pocket: Dedicated compartment for culinary tweezers, tasting spoons, and pens\n• Contemporary Men's Cut: Structured masculine utility silhouette with room for full movement\n• Custom Logo Embroidery: Custom venue branding and chef name embroidery available (\"Logo Nakış Opsiyonu\")\n• Tailor-Made Sizing: Available in standard XS–XXL or bespoke custom body measurements upon request\n\nProduction & Shipping:\n• Minimum Order: 1 piece (Single & Brigade Orders Available)\n• Production Time: Approx. 7 business days following design approval\n• Worldwide Express Shipping (USA Orders: DDP delivery included — import duties and taxes covered)\n• Designed by Klever Textile. Made in Türkiye.\n• Beyond the Kitchen. Beyond the Uniform.",
+    "specs": [
+      "Premium High-Density Performance Gabardine (Stain & Heat Resistant)",
+      "Structured Contemporary Men's Utility Culinary Silhouette",
+      "Distinctive Asymmetric Olive Khaki & Deep Black Geometric Color-Blocking",
+      "Engineered Center-Back Action Box Pleat for Maximum Arm Mobility",
+      "Roll-Up Sleeves with Heavy-Duty Snap-Button Fastening Tabs",
+      "Dedicated Upper Sleeve Instrument Pocket (Tweezers & Pens)",
+      "Chef Name & Restaurant Logo Embroidery Option Available",
+      "Minimum Order: 1 Piece (Single & Brigade Orders Available)",
+      "Available Sizes: XS, S, M, L, XL, XXL + Bespoke Custom Tailoring",
+      "Worldwide Express Delivery with USA DDP Duties Included"
+    ],
+    "customizable": true,
+    "seo": {
+      "metaTitle": "OFF GRID Asymmetric Chef Jacket — Men | Luxury Culinary Uniform — Klever",
+      "metaDescription": "Contemporary olive khaki and black asymmetric chef jacket for men in premium gabardine. Back action pleat, snap-button closure. Min. 1 pc.",
+      "metaKeywords": [
+        "off grid chef jacket",
+        "men chef jacket",
+        "asymmetric chef jacket",
+        "khaki chef jacket",
+        "luxury culinary uniform",
+        "custom embroidered chef jacket",
+        "klever textile"
+      ]
+    }
+  },
+  {
+    "_id": "product-53010109",
+    "title": "OFF GRID Wide-Leg Cargo Chef Pants — Women | Luxury Utility Culinary Trousers",
+    "slug": {
+      "current": "off-grid-wide-leg-cargo-chef-pants-women-53010109"
+    },
+    "shopierId": "53010109",
+    "shopierUrl": "https://www.shopier.com/klevertextile/53010109",
+    "price": 14500,
+    "priceUsd": 290,
+    "currency": "TRY",
+    "category": "kitchen",
+    "badge": "OFF GRID COLLECTION",
+    "minOrder": 1,
+    "inStock": true,
+    "stockQuantity": 100,
+    "imageUrl": "https://cdn.sanity.io/images/bsdd39m4/production/7ac314fba8005d7368f8c2ad477ea7809d8e967a-1122x1402.png",
+    "images": [
+      "https://cdn.sanity.io/images/bsdd39m4/production/7ac314fba8005d7368f8c2ad477ea7809d8e967a-1122x1402.png",
+      "https://cdn.sanity.io/images/bsdd39m4/production/5d6c84b3e997a7570ea5feab8677fead24a7fdb1-1122x1402.png",
+      "https://cdn.sanity.io/images/bsdd39m4/production/8eb2dbcdc9e6b7de3e2be35f87dbc611e66a56f9-1122x1402.png",
+      "https://cdn.sanity.io/images/bsdd39m4/production/657849f4e16c05920972cf94c8e680f80c482f6c-1122x1402.png"
+    ],
+    "variations": [
+      {
+        "id": "women",
+        "name": "Women's Fit",
+        "nameTr": "Kadın Kalıp",
+        "imageUrl": "https://cdn.sanity.io/images/bsdd39m4/production/7ac314fba8005d7368f8c2ad477ea7809d8e967a-1122x1402.png"
+      },
+      {
+        "id": "men",
+        "name": "Men's Fit",
+        "nameTr": "Erkek Kalıp",
+        "imageUrl": "https://cdn.sanity.io/images/bsdd39m4/production/a33c7f7c025b4851a8179b0ed57abfcc2fad0ab7-1122x1402.png"
+      }
+    ],
+    "description": "OFF GRID Wide-Leg Cargo Chef Pants — Women | Luxury Utility Culinary Trousers (Single & Brigade Orders)\n\nProfessional functionality meets contemporary streetwear.\n\nDesigned as part of the OFF GRID Collection, these wide-leg cargo chef pants redefine traditional kitchen uniforms through bold proportions, practical detailing, and a relaxed silhouette tailored for women. Made from premium-quality deep black gabardine with contrasting olive cargo accents, the pants combine durability, comfort, and a distinctive oversized aesthetic.\n\nEngineered to coordinate seamlessly with the OFF GRID Asymmetric Chef Jacket for the complete avant-garde culinary brigade uniform.\n\nKey Features & Construction:\n• Premium Gabardine Fabric: High-density, tear-resistant performance fabric engineered for heavy-duty kitchen environments\n• Oversized Wide-Leg Fit: Relaxed full-length silhouette tailored for women, offering complete ease and effortless fluidity of motion\n• Functional Cargo Pockets: Spacious side cargo pockets with contrasting olive flap details and secure snap-button closures\n• Dual Side Hand Pockets: Deep slash pockets for daily service essentials\n• Coordinating Olive & Black Palette: Perfectly matches the OFF GRID Asymmetric Chef Jacket\n• Tailor-Made Sizing: Send us your waist, hip, inseam, and length measurements for bespoke custom tailoring\n• Custom Logo Embroidery: Venue logo or monogram embroidery available upon request\n\nProduction & Shipping:\n• Minimum Order: 1 piece (Single & Brigade Orders Available)\n• Available Sizes: XS, S, M, L, XL, XXL + Bespoke Custom Sizing\n• Worldwide Express Delivery (USA DDP Shipping: import duties and taxes included)\n• Designed by Klever Textile. Made in Türkiye.\n• Beyond the Kitchen. Beyond the Uniform.",
+    "specs": [
+      "Premium High-Density Performance Black Gabardine",
+      "Oversized Wide-Leg Relaxed Silhouette (Tailored Women's Cut)",
+      "Spacious Dual Side Cargo Pockets with Contrast Olive Flaps & Snap Closures",
+      "Deep Front Slash Hand Pockets & Reinforced Stress Points",
+      "Designed to Coordinate Perfectly with the OFF GRID Asymmetric Chef Jacket",
+      "Industrial Commercial Laundry Tested for Color Fastness & Wear Durability",
+      "Chef Monogram & Restaurant Logo Embroidery Option Available",
+      "Minimum Order: 1 Piece (Single & Brigade Orders Available)",
+      "Available Sizes: XS, S, M, L, XL, XXL + Bespoke Tailor-Made Measurements",
+      "Worldwide Express Shipping with USA DDP Duties Included"
+    ],
+    "customizable": true,
+    "seo": {
+      "metaTitle": "OFF GRID Wide-Leg Cargo Chef Pants — Women | Luxury Culinary Trousers — Klever",
+      "metaDescription": "Contemporary black and olive wide-leg cargo chef pants for women in premium gabardine. Oversized fit, spacious cargo pockets. Min. 1 pc.",
+      "metaKeywords": [
+        "off grid chef pants",
+        "women chef cargo pants",
+        "wide leg chef trousers",
+        "oversized culinary pants",
+        "luxury kitchen trousers",
+        "custom chef uniform",
+        "klever textile"
+      ]
+    }
+  },
+  {
+    "_id": "product-53010110",
+    "title": "OFF GRID Wide-Leg Cargo Chef Pants — Men | Luxury Utility Culinary Trousers",
+    "slug": {
+      "current": "off-grid-wide-leg-cargo-chef-pants-men-53010110"
+    },
+    "shopierId": "53010110",
+    "shopierUrl": "https://www.shopier.com/klevertextile/53010110",
+    "price": 14500,
+    "priceUsd": 290,
+    "currency": "TRY",
+    "category": "kitchen",
+    "badge": "OFF GRID COLLECTION",
+    "minOrder": 1,
+    "inStock": true,
+    "stockQuantity": 100,
+    "imageUrl": "https://cdn.sanity.io/images/bsdd39m4/production/a33c7f7c025b4851a8179b0ed57abfcc2fad0ab7-1122x1402.png",
+    "images": [
+      "https://cdn.sanity.io/images/bsdd39m4/production/a33c7f7c025b4851a8179b0ed57abfcc2fad0ab7-1122x1402.png",
+      "https://cdn.sanity.io/images/bsdd39m4/production/5d6c84b3e997a7570ea5feab8677fead24a7fdb1-1122x1402.png",
+      "https://cdn.sanity.io/images/bsdd39m4/production/fb6b90517ae5ebf1aba0cddea1e496d6eb64f762-1151x1367.png",
+      "https://cdn.sanity.io/images/bsdd39m4/production/223b6973de10bcd22c0feefadb917d84c095fca0-1122x1402.png",
+      "https://cdn.sanity.io/images/bsdd39m4/production/8eb2dbcdc9e6b7de3e2be35f87dbc611e66a56f9-1122x1402.png",
+      "https://cdn.sanity.io/images/bsdd39m4/production/66e4f9fb64d303bbed0322f7c28566b08adf825e-1122x1402.png",
+      "https://cdn.sanity.io/images/bsdd39m4/production/ce49bd8e8872c8e99ea94baf5a7b8474ba923e6c-1122x1402.png",
+      "https://cdn.sanity.io/images/bsdd39m4/production/5a7287c3abe86d8c2de58654cd47c2f17f7eaa76-1122x1402.png"
+    ],
+    "variations": [
+      {
+        "id": "women",
+        "name": "Women's Fit",
+        "nameTr": "Kadın Kalıp",
+        "imageUrl": "https://cdn.sanity.io/images/bsdd39m4/production/7ac314fba8005d7368f8c2ad477ea7809d8e967a-1122x1402.png"
+      },
+      {
+        "id": "men",
+        "name": "Men's Fit",
+        "nameTr": "Erkek Kalıp",
+        "imageUrl": "https://cdn.sanity.io/images/bsdd39m4/production/a33c7f7c025b4851a8179b0ed57abfcc2fad0ab7-1122x1402.png"
+      }
+    ],
+    "description": "OFF GRID Wide-Leg Cargo Chef Pants — Men | Luxury Utility Culinary Trousers (Single & Brigade Orders)\n\nProfessional functionality meets contemporary streetwear.\n\nDesigned as part of the OFF GRID Collection, these wide-leg cargo chef pants redefine traditional kitchen uniforms through bold proportions, practical detailing, and a relaxed silhouette tailored for men. Made from premium-quality deep black gabardine with contrasting olive cargo accents, the pants combine durability, comfort, and a distinctive oversized aesthetic.\n\nEngineered to coordinate seamlessly with the OFF GRID Asymmetric Chef Jacket for the complete avant-garde culinary brigade uniform.\n\nKey Features & Construction:\n• Premium Gabardine Fabric: High-density, tear-resistant performance fabric engineered for heavy-duty kitchen environments\n• Oversized Wide-Leg Fit: Relaxed full-length silhouette tailored for men, offering complete ease and effortless fluidity of motion\n• Functional Cargo Pockets: Spacious side cargo pockets with contrasting olive flap details and secure snap-button closures\n• Dual Side Hand Pockets: Deep slash pockets for daily service essentials\n• Coordinating Olive & Black Palette: Perfectly matches the OFF GRID Asymmetric Chef Jacket\n• Tailor-Made Sizing: Send us your waist, hip, inseam, and length measurements for bespoke custom tailoring\n• Custom Logo Embroidery: Venue logo or monogram embroidery available upon request\n\nProduction & Shipping:\n• Minimum Order: 1 piece (Single & Brigade Orders Available)\n• Available Sizes: XS, S, M, L, XL, XXL + Bespoke Custom Sizing\n• Worldwide Express Delivery (USA DDP Shipping: import duties and taxes included)\n• Designed by Klever Textile. Made in Türkiye.\n• Beyond the Kitchen. Beyond the Uniform.",
+    "specs": [
+      "Premium High-Density Performance Black Gabardine",
+      "Oversized Wide-Leg Relaxed Silhouette (Tailored Men's Cut)",
+      "Spacious Dual Side Cargo Pockets with Contrast Olive Flaps & Snap Closures",
+      "Deep Front Slash Hand Pockets & Reinforced Stress Points",
+      "Designed to Coordinate Perfectly with the OFF GRID Asymmetric Chef Jacket",
+      "Industrial Commercial Laundry Tested for Color Fastness & Wear Durability",
+      "Chef Monogram & Restaurant Logo Embroidery Option Available",
+      "Minimum Order: 1 Piece (Single & Brigade Orders Available)",
+      "Available Sizes: XS, S, M, L, XL, XXL + Bespoke Tailor-Made Measurements",
+      "Worldwide Express Shipping with USA DDP Duties Included"
+    ],
+    "customizable": true,
+    "seo": {
+      "metaTitle": "OFF GRID Wide-Leg Cargo Chef Pants — Men | Luxury Culinary Trousers — Klever",
+      "metaDescription": "Contemporary black and olive wide-leg cargo chef pants for men in premium gabardine. Oversized fit, spacious cargo pockets. Min. 1 pc.",
+      "metaKeywords": [
+        "off grid chef pants",
+        "men chef cargo pants",
+        "wide leg chef trousers",
+        "oversized culinary pants",
+        "luxury kitchen trousers",
+        "custom chef uniform",
+        "klever textile"
+      ]
+    }
   }
 ];
