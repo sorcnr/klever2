@@ -1,5 +1,6 @@
 import { siteCopy } from "../lib/siteCopy";
 import { useRef, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import ReCAPTCHA from "react-google-recaptcha";
 import { useTranslation } from "react-i18next";
 import emailjs from '@emailjs/browser';
@@ -13,7 +14,8 @@ function ContactForm() {
     const [sector, setSector] = useState('otel');
     const [productType, setProductType] = useState('mix');
     const [quantity, setQuantity] = useState(50);
-    const [message, setMessage] = useState('');
+    const [params] = useSearchParams();
+    const [message, setMessage] = useState(() => (params.get("product") || "").slice(0, 250));
     const [sending, setSending] = useState(false);
     const [sendFailed, setSendFailed] = useState(false);
     const { t, i18n } = useTranslation();

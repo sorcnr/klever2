@@ -267,22 +267,6 @@ async function generatePages() {
           '@type': 'Brand',
           name: SITE_NAME,
         },
-        offers: {
-          '@type': 'Offer',
-          url: pageUrl,
-          priceCurrency: product.currency || 'TRY',
-          price: product.price,
-          availability:
-            product.inStock !== false
-              ? 'https://schema.org/InStock'
-              : 'https://schema.org/OutOfStock',
-          priceValidUntil: '2027-12-31',
-          itemCondition: 'https://schema.org/NewCondition',
-          seller: {
-            '@type': 'Organization',
-            name: SITE_NAME,
-          },
-        },
       },
     };
 

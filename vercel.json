@@ -11,6 +11,9 @@
     }
   ],
   "redirects": [
+    { "source": "/shop/checkout", "destination": "/shop", "permanent": false },
+    { "source": "/shop/cancel", "destination": "/shop", "permanent": false },
+    { "source": "/shop/success", "destination": "/shop/track", "permanent": false },
     {
       "source": "/blog/kumas-seciminde-kaliteyi-belirleyen-faktorler",
       "destination": "/blog/key-factors-defining-fabric-quality-workwear",

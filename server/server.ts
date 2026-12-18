@@ -3,7 +3,7 @@ import cors from 'cors';
 import path from 'path';
 import fs from 'fs';
 import { fileURLToPath } from 'url';
-import { createShopierCheckoutSession, handleShopierWebhook } from './shopierService';
+import { handleShopierWebhook } from './shopierService';
 import {
   readOrders,
   getOrderById,
@@ -14,7 +14,6 @@ import {
   readCustomProducts,
   writeCustomProducts,
 } from './db';
-import type { CartItem, BuyerInfo } from './types';
 import type { Order } from '../src/types/shop';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -138,57 +137,8 @@ app.delete('/api/admin/products/:id', (req: Request, res: Response) => {
 // -------------------------------------------------------------
 // SHOPIER CHECKOUT & WEBHOOK
 // -------------------------------------------------------------
-app.post('/api/shopier/checkout', express.json(), async (req: Request, res: Response) => {
-  try {
-    const { cart, buyer, totalAmount } = req.body as {
-      cart: CartItem[];
-      buyer: BuyerInfo;
-      totalAmount: number;
-    };
-    console.log('[Shopier API - Prod] Checkout request for total:', totalAmount);
-    const result = await createShopierCheckoutSession(cart, buyer, totalAmount);
-
-    if (result.orderId) {
-      createOrder({
-        id: result.orderId,
-        buyer: {
-          firstName: buyer.firstName,
-          lastName: buyer.lastName,
-          email: buyer.email,
-          phone: buyer.phone,
-          city: buyer.city,
-          district: buyer.district,
-          address: buyer.address,
-          postcode: buyer.postcode,
-          orderNote: buyer.orderNote,
-          companyName: buyer.companyName,
-          taxNumber: buyer.taxNumber,
-        },
-        items: (cart || []).map((c) => ({
-          id: c.id,
-          productId: c.productId,
-          title: c.title,
-          price: c.price,
-          quantity: c.quantity,
-          imageUrl: c.imageUrl,
-          variation: c.variation?.name || c.variant?.style,
-          size: c.variant?.size,
-          color: c.variant?.color,
-        })),
-        subtotal: totalAmount,
-        totalAmount,
-        status: 'pending',
-        paymentMethod: 'Shopier Güvenli Ödeme',
-        paymentStatus: 'pending',
-      });
-    }
-
-    res.json(result);
-  } catch (error: unknown) {
-    const err = error as Error;
-    console.error('[Shopier API - Prod] Checkout error:', err);
-    res.status(500).json({ error: err.message });
-  }
+app.all('/api/shopier/checkout', (_req: Request, res: Response) => {
+  res.status(410).json({ error: 'Online checkout is currently unavailable.' });
 });
 
 app.post('/api/shopier/webhook', express.raw({ type: 'application/json' }), async (req: Request, res: Response) => {

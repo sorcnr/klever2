@@ -18,11 +18,6 @@ function Footer() {
                             KLEVER
                         </div>
                         <div className="space-y-4 text-klever-text-muted text-[11px] leading-relaxed tracking-wide">
-                            <p className="text-klever-text-secondary font-medium uppercase tracking-widest mb-2">Klever Textile LTD</p>
-                            <p>
-                                <span className="text-klever-text-disabled uppercase text-[9px] block mb-1">{copy.headquarters}</span>
-                                71-75, Shelton Street, Covent Garden, London, WC2H 9JQ England & Wales
-                            </p>
                             <p>
                                 <span className="text-klever-text-disabled uppercase text-[9px] block mb-1">{copy.atelier}</span>
                                 Meriç Mah. 5745/1 Sok. NO:16/1 Bornova / İzmir / Türkiye
@@ -47,7 +42,7 @@ function Footer() {
                                 <li><Link to="/#products" className="hover:text-klever-text-primary transition-colors">{t("Nav.products")}</Link></li>
                                 <li><Link to="/#ref" className="hover:text-klever-text-primary transition-colors">{t("Nav.ref")}</Link></li>
                                 <li><Link to="/#contact" className="hover:text-klever-text-primary transition-colors">{t("Nav.contact")}</Link></li>
-                                <li><Link to="/shop" className="hover:text-klever-gold-primary transition-colors font-medium">{t("Nav.shop", "Shop")}</Link></li>
+                                <li><Link to="/shop" className="hover:text-klever-gold-primary transition-colors font-medium">{copy.catalogNav}</Link></li>
                                 <li><Link to="/shop/track" className="hover:text-klever-gold-primary transition-colors">{copy.track}</Link></li>
                                 <li><Link to="/blog" className="hover:text-klever-text-primary transition-colors">{t("Nav.blog", "Blog")}</Link></li>
                             </ul>
