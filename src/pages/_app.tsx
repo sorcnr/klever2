@@ -1,8 +1,6 @@
 import { Outlet, ScrollRestoration, useLocation } from "react-router-dom"
 import { useEffect } from "react"
 import { Footer, NavbarComponent } from "../components"
-import { CartProvider } from "../context/CartContext"
-import { CartDrawer } from "../components/shop/CartDrawer"
 
 function ScrollToAnchor() {
     const { pathname, hash } = useLocation();
@@ -53,7 +51,7 @@ function ScrollToAnchor() {
 
 function App() {
     return (
-        <CartProvider>
+        <>
             <ScrollRestoration />
             <ScrollToAnchor />
             <div className="flex flex-col min-h-screen bg-klever-primary text-klever-text-primary select-none selection:bg-klever-gold-primary selection:text-klever-primary transition-colors duration-300">
@@ -64,9 +62,8 @@ function App() {
                 </div>
 
                 <Footer />
-                <CartDrawer />
             </div>
-        </CartProvider>
+        </>
     )
 }
 
