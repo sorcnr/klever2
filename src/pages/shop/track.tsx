@@ -339,11 +339,11 @@ export default function OrderTrackingPage() {
 
               <div className="flex items-center gap-3">
                 <a
-                  href="tel:+905332533204"
+                  href="tel:+905396193582"
                   className="btn-secondary !py-2.5 !px-4 text-xs font-semibold flex items-center gap-1.5"
                 >
                   <PhoneIcon className="w-4 h-4 text-klever-gold-primary" />
-                  <span>0533 253 32 04</span>
+                  <span>0539 619 35 82</span>
                 </a>
 
                 <a
