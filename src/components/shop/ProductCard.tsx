@@ -74,8 +74,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
 
   // Clean short editorial title (stripping long SEO pipes for card display)
   const shortTitle = product.title.split('|')[0].trim();
-  const isTr = (i18n?.resolvedLanguage || i18n?.language || 'en').toLowerCase().startsWith('tr');
-  const usdPrice = product.priceUsd ?? Math.round(product.price / 35);
+  const copy = siteCopy(i18n.resolvedLanguage || i18n.language);
   const collectionName = getCollectionName(product);
   const productType = getProductType(product, i18n.language);
 
@@ -157,44 +156,16 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
           </p>
         </div>
 
-        {/* 3. Pricing, MoQ & B2B Order Button */}
-        <div className="mt-5 pt-3.5 border-t border-klever-border/10 flex items-end justify-between gap-3">
-          <div>
-            {/* Main Price */}
-            <div className="flex items-baseline gap-1">
-              <span className="text-lg font-semibold font-mono text-klever-text-primary dark:text-white tracking-tight">
-                {isTr ? `${product.price.toLocaleString('tr-TR')} ₺` : `$${usdPrice}`}
-              </span>
-              <span className="text-[11px] text-klever-text-muted font-mono">
-                {t('shop.product.unitSuffix', isTr ? '/ adet' : '/ pc')}
-              </span>
-            </div>
-
-            {/* Minimum Order Quantity (High contrast, clearly visible) */}
-            {(product.minOrder || 1) > 1 && (
-              <span className="block text-xs font-medium text-klever-text-primary mt-1">
-                {siteCopy(i18n.resolvedLanguage || i18n.language).minimumTotal}: {isTr
-                  ? `${(product.price * (product.minOrder || 1)).toLocaleString("tr-TR")} ₺`
-                  : `$${(usdPrice * (product.minOrder || 1)).toLocaleString("en-US")}`}
-              </span>
-            )}
-            <span className="block text-[11px] font-mono text-klever-text-secondary dark:text-neutral-300 font-medium mt-0.5">
-              {(product.minOrder || 1) > 1
-                ? t('shop.product.minOrder', { count: product.minOrder || 10 })
-                : isTr
-                ? 'Tekil / Kurumsal Sipariş'
-                : 'Individual / Team Order'}
+        <div className="mt-5 pt-3.5 border-t border-klever-border/10 flex flex-wrap items-center justify-between gap-3">
+          {(product.minOrder || 1) > 1 && (
+            <span className="text-[11px] font-mono text-klever-text-secondary">
+              {t('shop.product.minOrder', { count: product.minOrder })}
             </span>
-          </div>
-
-          {/* B2B Order CTA */}
-          <Link
-            to={`/shop/${product.slug.current}`}
-            aria-label={`${shortTitle} - ${t('shop.product.orderNow', 'Sipariş Ver')}`}
-            className="px-3.5 py-2 rounded-sm bg-klever-void text-klever-gold-primary hover:bg-klever-gold-primary hover:text-klever-text-dark border border-klever-gold-primary/30 hover:border-klever-gold-primary font-mono text-xs font-semibold tracking-wider transition-all duration-200 shadow-sm flex items-center gap-1.5 whitespace-nowrap active:scale-95 flex-shrink-0"
-          >
-            <span>{t('shop.product.orderNow', 'Sipariş Ver')}</span>
-            <span className="text-xs transition-transform duration-200 group-hover:translate-x-0.5">→</span>
+          )}
+          <Link to={`/shop/${product.slug.current}`}
+            aria-label={`${shortTitle} · ${copy.viewDetails}`}
+            className="btn-secondary !py-2 !px-3 text-xs">
+            {copy.viewDetails}
           </Link>
         </div>
       </div>
