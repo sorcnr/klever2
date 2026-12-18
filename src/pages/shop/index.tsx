@@ -17,7 +17,6 @@ export default function ShopIndex() {
   const [loading, setLoading] = useState(true);
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState('');
-  const [sortBy, setSortBy] = useState<'featured' | 'price-asc' | 'price-desc'>('featured');
 
   useEffect(() => {
     let isMounted = true;
@@ -62,13 +61,8 @@ export default function ShopIndex() {
           product.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
           product.description.toLowerCase().includes(searchQuery.toLowerCase());
         return matchesCategory && matchesSearch;
-      })
-      .sort((a, b) => {
-        if (sortBy === 'price-asc') return a.price - b.price;
-        if (sortBy === 'price-desc') return b.price - a.price;
-        return 0;
       });
-  }, [products, activeCategory, searchQuery, sortBy]);
+  }, [products, activeCategory, searchQuery]);
 
   return (
     <div className="min-h-screen bg-klever-primary text-klever-text-primary pb-24 transition-colors duration-300">
@@ -77,7 +71,7 @@ export default function ShopIndex() {
         <div className="container-max">
           <div className="max-w-3xl">
             <span className="text-xs uppercase tracking-widest text-klever-gold-primary font-mono block mb-3">
-              {t('shop.index.tagline')}
+              {copy.catalogTitle}
             </span>
             <h1 className="text-3xl md:text-5xl font-serif text-klever-text-primary dark:text-white font-light mb-4 tracking-tight leading-tight">
               {i18n.language === 'tr' ? (
@@ -125,29 +119,13 @@ export default function ShopIndex() {
               )}
             </h1>
             <p className="text-sm md:text-base text-klever-text-secondary leading-relaxed font-sans">
-              {t('shop.index.heroDesc')}
+              {copy.catalogIntro}
             </p>
           </div>
 
-          {/* Quick Features */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-8 pt-8 border-t border-klever-border/10 text-xs">
-            <div className="flex items-center gap-2">
-              <span className="text-klever-gold-primary">✦</span>
-              <span className="text-klever-text-secondary">{t('shop.index.feature1')}</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="text-klever-gold-primary">✦</span>
-              <span className="text-klever-text-secondary">{t('shop.index.feature2')}</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="text-klever-gold-primary">✦</span>
-              <span className="text-klever-text-secondary">{copy.shipping}</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="text-klever-gold-primary">✦</span>
-              <span className="text-klever-text-secondary">{t('shop.index.feature4')}</span>
-            </div>
-          </div>
+          <Link to="/#contact" className="btn-primary inline-flex mt-6 !px-6 !py-3 text-xs">
+            {copy.quote}
+          </Link>
         </div>
       </section>
 
@@ -225,25 +203,6 @@ export default function ShopIndex() {
                 />
               </div>
 
-              {/* Sort Dropdown */}
-              <div className="relative">
-                <select
-                  value={sortBy}
-                  aria-label={t('shop.sort.featured')}
-                  onChange={(e) => setSortBy(e.target.value as 'featured' | 'price-asc' | 'price-desc')}
-                  className="bg-klever-surface border border-klever-border/15 rounded-full px-4 py-2 text-xs text-klever-text-secondary focus:outline-none focus:border-klever-gold-primary cursor-pointer transition-colors"
-                >
-                  <option value="featured" className="bg-klever-surface text-klever-text-primary">
-                    {t('shop.sort.featured')}
-                  </option>
-                  <option value="price-asc" className="bg-klever-surface text-klever-text-primary">
-                    {t('shop.sort.priceAsc')}
-                  </option>
-                  <option value="price-desc" className="bg-klever-surface text-klever-text-primary">
-                    {t('shop.sort.priceDesc')}
-                  </option>
-                </select>
-              </div>
             </div>
           </div>
         </div>

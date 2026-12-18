@@ -1,19 +1,14 @@
 import { siteCopy } from "../../lib/siteCopy";
-import { useState, useEffect, useRef } from 'react';
-import { useParams, Link, useNavigate } from 'react-router-dom';
+import { useState, useEffect } from 'react';
+import { useParams, Link } from 'react-router-dom';
 import { productService } from '../../services/productService';
 import { Product, ProductVariation } from '../../types/shop';
-import { useCart } from '../../context/CartContext';
 import { useTranslation, Trans } from 'react-i18next';
 import { ProductGallery } from '../../components/shop/ProductGallery';
 import { useSeo } from '../../lib/useSeo';
 import {
-  ShoppingBagIcon,
   SparklesIcon,
   ShieldCheckIcon,
-  TruckIcon,
-  ArrowPathIcon,
-  CheckIcon,
 } from '@heroicons/react/24/outline';
 
 function isApronProduct(p: Product): boolean {
@@ -24,26 +19,14 @@ function isApronProduct(p: Product): boolean {
 
 export default function ProductDetailPage() {
   const { id } = useParams<{ id: string }>();
-  const navigate = useNavigate();
-  const { addItem } = useCart();
   const { t, i18n } = useTranslation();
   const copy = siteCopy(i18n.resolvedLanguage || i18n.language);
   const isTr = (i18n?.resolvedLanguage || i18n?.language || 'en').toLowerCase().startsWith('tr');
 
   const [product, setProduct] = useState<Product | null>(null);
   const [loading, setLoading] = useState(true);
-  const [quantity, setQuantity] = useState<number>(1);
   const [selectedVariation, setSelectedVariation] = useState<ProductVariation | null>(null);
   const [selectedSize, setSelectedSize] = useState<string>('Standart');
-  const [added, setAdded] = useState(false);
-  const addedTimerRef = useRef<NodeJS.Timeout | null>(null);
-
-  useEffect(() => {
-    return () => {
-      if (addedTimerRef.current) clearTimeout(addedTimerRef.current);
-    };
-  }, []);
-
   useEffect(() => {
     if (product) {
       if (isApronProduct(product)) {
@@ -67,7 +50,6 @@ export default function ProductDetailPage() {
         if (!isMounted) return;
         if (data) {
           setProduct(data);
-          setQuantity(data.minOrder || 1);
           if (data.variations && data.variations.length > 0) {
             setSelectedVariation(data.variations[0]);
           }
@@ -121,36 +103,6 @@ export default function ProductDetailPage() {
 
   const minOrder = product.minOrder || 1;
 
-  const handleAddToCart = () => {
-    const finalQty = Math.max(minOrder, quantity || minOrder);
-    const variationStyle = selectedVariation
-      ? (isTr && selectedVariation.nameTr ? selectedVariation.nameTr : selectedVariation.name)
-      : undefined;
-    addItem(
-      product,
-      finalQty,
-      { size: selectedSize, style: variationStyle },
-      selectedVariation || undefined
-    );
-    setAdded(true);
-    if (addedTimerRef.current) clearTimeout(addedTimerRef.current);
-    addedTimerRef.current = setTimeout(() => setAdded(false), 2000);
-  };
-
-  const handleBuyNow = () => {
-    const finalQty = Math.max(minOrder, quantity || minOrder);
-    const variationStyle = selectedVariation
-      ? (isTr && selectedVariation.nameTr ? selectedVariation.nameTr : selectedVariation.name)
-      : undefined;
-    addItem(
-      product,
-      finalQty,
-      { size: selectedSize, style: variationStyle },
-      selectedVariation || undefined
-    );
-    navigate('/shop/checkout');
-  };
-
   const isApron = product ? isApronProduct(product) : false;
   const sizes = isApron ? ['Standart'] : ['XS', 'S', 'M', 'L', 'XL', 'XXL'];
 
@@ -163,7 +115,7 @@ export default function ProductDetailPage() {
         </Link>
         <span>/</span>
         <Link to="/shop" className="hover:text-klever-text-primary transition-colors">
-          {t('Nav.shop')}
+          {copy.catalogNav}
         </Link>
         <span>/</span>
         <span className="text-klever-gold-primary truncate max-w-xs">{product.title}</span>
@@ -190,21 +142,6 @@ export default function ProductDetailPage() {
                 {product.title}
               </h1>
 
-              <div className="flex items-baseline gap-3">
-                <span className="text-2xl md:text-3xl font-mono font-semibold text-klever-text-primary dark:text-white">
-                  {isTr
-                    ? `${product.price.toLocaleString('tr-TR')} ₺`
-                    : `$${product.priceUsd ?? Math.round(product.price / 35)}`}
-                </span>
-                <span className="text-xs text-klever-text-muted font-mono">
-                  {t('shop.detail.unitPrice')}
-                </span>
-                {!isTr && (
-                  <span className="text-xs text-klever-text-muted font-mono">
-                    (~{product.price.toLocaleString('tr-TR')} ₺)
-                  </span>
-                )}
-              </div>
             </div>
 
             {/* Customization / Min Order Notice */}
@@ -336,110 +273,12 @@ export default function ProductDetailPage() {
               )}
             </div>
 
-            {/* Quantity Stepper */}
-            <div className="py-4 border-t border-klever-border/10">
-              <span id="quantity-stepper-label" className="text-xs uppercase tracking-wider text-klever-text-muted font-mono block mb-2">
-                {t('shop.detail.quantity')}
-              </span>
-              <div className="flex items-center gap-4">
-                <div className="flex items-center border border-klever-border/20 rounded bg-klever-surface overflow-hidden">
-                  <button
-                    type="button"
-                    aria-label={t('shop.detail.decreaseQuantity', 'Miktarı Azalt')}
-                    onClick={() => setQuantity((q) => Math.max(minOrder, (q || minOrder) - 1))}
-                    disabled={quantity <= minOrder}
-                    className="px-3 py-2 text-sm text-klever-text-secondary hover:text-klever-text-primary disabled:opacity-30 disabled:cursor-not-allowed hover:bg-klever-elevated/40 transition-colors"
-                  >
-                    -
-                  </button>
-                  <input
-                    type="number"
-                    min={minOrder}
-                    value={quantity === 0 ? '' : quantity}
-                    onChange={(e) => {
-                      const val = e.target.value;
-                      if (val === '') {
-                        setQuantity(0);
-                      } else {
-                        const parsed = parseInt(val, 10);
-                        if (!isNaN(parsed)) setQuantity(parsed);
-                      }
-                    }}
-                    onBlur={() => {
-                      if (quantity < minOrder) {
-                        setQuantity(minOrder);
-                      }
-                    }}
-                    aria-label={t('shop.detail.quantity')}
-                    className="w-14 py-2 text-sm font-mono font-medium text-klever-text-primary bg-transparent text-center focus:outline-none focus:bg-klever-elevated/30 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
-                  />
-                  <button
-                    type="button"
-                    aria-label={t('shop.detail.increaseQuantity', 'Miktarı Artır')}
-                    onClick={() => setQuantity((q) => (q || minOrder) + 1)}
-                    className="px-3 py-2 text-sm text-klever-text-secondary hover:text-klever-text-primary hover:bg-klever-elevated/40 transition-colors"
-                  >
-                    +
-                  </button>
-                </div>
-
-                <div className="text-xs text-klever-text-muted font-mono">
-                  {t('shop.detail.total')}{' '}
-                  <strong className="text-klever-text-primary">
-                    {isTr
-                      ? `${(product.price * (quantity < minOrder ? minOrder : quantity)).toLocaleString('tr-TR')} ₺`
-                      : `$${((product.priceUsd ?? Math.round(product.price / 35)) * (quantity < minOrder ? minOrder : quantity)).toLocaleString('en-US')}`}
-                  </strong>
-                  {!isTr && (
-                    <span className="ml-1 text-[11px] text-klever-text-muted">
-                      (~{(product.price * (quantity < minOrder ? minOrder : quantity)).toLocaleString('tr-TR')} ₺)
-                    </span>
-                  )}
-                </div>
-              </div>
-            </div>
-
-            {/* CTAs */}
-            <div className="pt-6 border-t border-klever-border/10 flex flex-col sm:flex-row gap-3">
-              <button
-                onClick={handleAddToCart}
-                className="flex-1 btn-primary !py-3.5 flex items-center justify-center gap-2 text-xs tracking-widest uppercase font-semibold"
-              >
-                {added ? (
-                  <>
-                    <CheckIcon className="w-4 h-4 text-emerald-400" />
-                    <span>{t('shop.detail.addedToCart')}</span>
-                  </>
-                ) : (
-                  <>
-                    <ShoppingBagIcon className="w-4 h-4" />
-                    <span>{copy.cart}</span>
-                  </>
-                )}
-              </button>
-
-              <button
-                onClick={handleBuyNow}
-                className="flex-1 btn-secondary !py-3.5 flex items-center justify-center gap-2 text-xs tracking-widest uppercase font-semibold"
-              >
-                <span>{copy.checkout}</span>
-              </button>
-            </div>
-
-            {/* Trust Badges */}
-            <div className="grid grid-cols-3 gap-3 mt-8 pt-6 border-t border-klever-border/10 text-[11px] text-klever-text-muted">
-              <div className="flex flex-col items-center text-center p-3 rounded bg-klever-surface border border-klever-border/10">
-                <TruckIcon className="w-5 h-5 text-klever-gold-primary mb-1.5" />
-                <span>{t('shop.detail.trustShipping')}</span>
-              </div>
-              <div className="flex flex-col items-center text-center p-3 rounded bg-klever-surface border border-klever-border/10">
-                <ShieldCheckIcon className="w-5 h-5 text-klever-gold-primary mb-1.5" />
-                <span>{t('shop.detail.trustSecure')}</span>
-              </div>
-              <div className="flex flex-col items-center text-center p-3 rounded bg-klever-surface border border-klever-border/10">
-                <ArrowPathIcon className="w-5 h-5 text-klever-gold-primary mb-1.5" />
-                <span>{t('shop.detail.trustQuality')}</span>
-              </div>
+            <div className="pt-6 border-t border-klever-border/10">
+              <Link to={`/?product=${encodeURIComponent(product.title)}#contact`}
+                className="btn-primary inline-flex !px-6 !py-3.5 text-xs">
+                {copy.quote}
+              </Link>
+              <p className="mt-3 text-xs text-klever-text-secondary">{copy.catalogIntro}</p>
             </div>
 
             {/* Specs & Description Section */}
