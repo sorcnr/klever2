@@ -1,5 +1,5 @@
 import type { Plugin, ViteDevServer } from 'vite';
-import { createShopierCheckoutSession, handleShopierWebhook } from './shopierService';
+import { handleShopierWebhook } from './shopierService';
 import {
   readOrders,
   getOrderById,
@@ -10,7 +10,6 @@ import {
   readCustomProducts,
   writeCustomProducts,
 } from './db';
-import type { CartItem, BuyerInfo } from './types';
 import type { Order } from '../src/types/shop';
 
 export function shopierApiPlugin(): Plugin {
@@ -167,55 +166,8 @@ export function shopierApiPlugin(): Plugin {
         // -------------------------------------------------------------
         // SHOPIER CHECKOUT & WEBHOOK API
         // -------------------------------------------------------------
-        if (urlPath === '/api/shopier/checkout' && method === 'POST') {
-          try {
-            const body = await readBody<{ cart: CartItem[]; buyer: BuyerInfo; totalAmount: number }>();
-            const { cart, buyer, totalAmount } = body;
-            console.log('[Shopier API] Processing checkout request for total:', totalAmount);
-            const result = await createShopierCheckoutSession(cart, buyer, totalAmount);
-
-            // Also persist this order in our local database so admin sees it!
-            if (result.orderId) {
-              createOrder({
-                id: result.orderId,
-                buyer: {
-                  firstName: buyer.firstName,
-                  lastName: buyer.lastName,
-                  email: buyer.email,
-                  phone: buyer.phone,
-                  city: buyer.city,
-                  district: buyer.district,
-                  address: buyer.address,
-                  postcode: buyer.postcode,
-                  orderNote: buyer.orderNote,
-                  companyName: buyer.companyName,
-                  taxNumber: buyer.taxNumber,
-                },
-                items: (cart || []).map((c) => ({
-                  id: c.id,
-                  productId: c.productId,
-                  title: c.title,
-                  price: c.price,
-                  quantity: c.quantity,
-                  imageUrl: c.imageUrl,
-                  variation: c.variation?.name || c.variant?.style,
-                  size: c.variant?.size,
-                  color: c.variant?.color,
-                })),
-                subtotal: totalAmount,
-                totalAmount,
-                status: 'pending',
-                paymentMethod: 'Shopier Güvenli Ödeme',
-                paymentStatus: 'pending',
-              });
-            }
-
-            return sendJson(result);
-          } catch (e: unknown) {
-            const err = e as Error;
-            console.error('[Shopier API] Checkout error:', err);
-            return sendJson({ error: err.message }, 500);
-          }
+        if (urlPath === '/api/shopier/checkout') {
+          return sendJson({ error: 'Online checkout is currently unavailable.' }, 410);
         }
 
         if (urlPath === '/api/shopier/webhook' && method === 'POST') {
