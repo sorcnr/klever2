@@ -1,6 +1,7 @@
+import { siteCopy } from "../../lib/siteCopy";
 import { useState, useEffect, useMemo } from 'react';
 import { Link } from 'react-router-dom';
-import { MagnifyingGlassIcon, FunnelIcon, TruckIcon, ShieldCheckIcon } from '@heroicons/react/24/outline';
+import { MagnifyingGlassIcon, FunnelIcon, TruckIcon } from '@heroicons/react/24/outline';
 import { fallbackProducts } from '../../data/shopProducts';
 import { productService } from '../../services/productService';
 import { Product } from '../../types/shop';
@@ -11,6 +12,7 @@ import { useSeo } from '../../lib/useSeo';
 export default function ShopIndex() {
   useSeo({ type: 'shop-list' });
   const { t, i18n } = useTranslation();
+  const copy = siteCopy(i18n.resolvedLanguage || i18n.language);
   const [products, setProducts] = useState<Product[]>(fallbackProducts);
   const [loading, setLoading] = useState(true);
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
@@ -46,13 +48,15 @@ export default function ShopIndex() {
     { id: 'hotel', label: t('shop.categories.hotel') },
     { id: 'spa', label: t('shop.categories.spa') },
     { id: 'corporate', label: t('shop.categories.corporate') },
-  ];
+  ].filter((cat) => cat.id === "all" || products.some((product) => product.category === cat.id));
+
+  const activeCategory = categories.some((cat) => cat.id === selectedCategory) ? selectedCategory : "all";
 
   const filteredProducts = useMemo(() => {
     return products
       .filter((product) => {
         const matchesCategory =
-          selectedCategory === 'all' || product.category === selectedCategory;
+          activeCategory === 'all' || product.category === activeCategory;
         const matchesSearch =
           searchQuery.trim() === '' ||
           product.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -64,7 +68,7 @@ export default function ShopIndex() {
         if (sortBy === 'price-desc') return b.price - a.price;
         return 0;
       });
-  }, [products, selectedCategory, searchQuery, sortBy]);
+  }, [products, activeCategory, searchQuery, sortBy]);
 
   return (
     <div className="min-h-screen bg-klever-primary text-klever-text-primary pb-24 transition-colors duration-300">
@@ -137,7 +141,7 @@ export default function ShopIndex() {
             </div>
             <div className="flex items-center gap-2">
               <span className="text-klever-gold-primary">✦</span>
-              <span className="text-klever-text-secondary">{t('shop.index.feature3')}</span>
+              <span className="text-klever-text-secondary">{copy.shipping}</span>
             </div>
             <div className="flex items-center gap-2">
               <span className="text-klever-gold-primary">✦</span>
@@ -156,16 +160,10 @@ export default function ShopIndex() {
             className="flex items-center gap-1.5 text-klever-gold-primary hover:text-klever-gold-light transition-colors font-mono text-[11px] tracking-wider"
           >
             <TruckIcon className="w-4 h-4" />
-            <span>Siparişini Canlı Takip Et</span>
+            <span>{copy.track}</span>
           </Link>
 
-          <Link
-            to="/admin"
-            className="flex items-center gap-1.5 text-klever-text-muted hover:text-klever-gold-primary transition-colors text-[11px] font-mono"
-          >
-            <ShieldCheckIcon className="w-3.5 h-3.5" />
-            <span>Yönetici Paneli</span>
-          </Link>
+
         </div>
 
         {/* Filters & Search Bar */}
@@ -174,10 +172,11 @@ export default function ShopIndex() {
           <div className="relative -mx-5 w-[calc(100%+2.5rem)] md:mx-0 md:w-full overflow-hidden">
             <div className="flex items-center md:flex-wrap gap-2 sm:gap-2.5 overflow-x-auto no-scrollbar py-1 px-5 md:px-0 scroll-smooth">
               {categories.map((cat) => {
-                const isSelected = selectedCategory === cat.id;
+                const isSelected = activeCategory === cat.id;
                 return (
                   <button
                     key={cat.id}
+                    aria-pressed={isSelected}
                     onClick={(e) => {
                       setSelectedCategory(cat.id);
                       e.currentTarget.scrollIntoView({

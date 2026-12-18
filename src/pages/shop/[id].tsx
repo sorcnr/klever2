@@ -1,3 +1,4 @@
+import { siteCopy } from "../../lib/siteCopy";
 import { useState, useEffect, useRef } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { productService } from '../../services/productService';
@@ -26,6 +27,7 @@ export default function ProductDetailPage() {
   const navigate = useNavigate();
   const { addItem } = useCart();
   const { t, i18n } = useTranslation();
+  const copy = siteCopy(i18n.resolvedLanguage || i18n.language);
   const isTr = (i18n?.resolvedLanguage || i18n?.language || 'en').toLowerCase().startsWith('tr');
 
   const [product, setProduct] = useState<Product | null>(null);
@@ -411,7 +413,7 @@ export default function ProductDetailPage() {
                 ) : (
                   <>
                     <ShoppingBagIcon className="w-4 h-4" />
-                    <span>{t('shop.product.addToCart')}</span>
+                    <span>{copy.cart}</span>
                   </>
                 )}
               </button>
@@ -420,7 +422,7 @@ export default function ProductDetailPage() {
                 onClick={handleBuyNow}
                 className="flex-1 btn-secondary !py-3.5 flex items-center justify-center gap-2 text-xs tracking-widest uppercase font-semibold"
               >
-                <span>{t('shop.detail.buyNow')}</span>
+                <span>{copy.checkout}</span>
               </button>
             </div>
 
