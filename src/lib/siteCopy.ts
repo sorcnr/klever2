@@ -7,8 +7,18 @@ const copy = {
   ar: ['تصفح المجموعات', 'اطلب عرض سعر', 'تصميم فقط أو خدمة متكاملة من التصميم إلى التسليم.', 'الكتالوج العام', 'كتالوج دبي والسعودية', 'تتبع طلبك', 'استكشف', 'وسائل التواصل الاجتماعي', 'المقر الرئيسي', 'المشغل', 'استفسارات الخصوصية', 'استفسارات حول شروط الطلب', 'نستخدم اسمك وبريدك وتفاصيل مشروعك للرد على استفسارك.', 'تظهر تكلفة الشحن عند إتمام الشراء', 'أضف إلى السلة', 'انتقل إلى إتمام الشراء', 'الحد الأدنى لقيمة الطلب', 'تعذر إرسال طلبك. حاول مجددًا أو راسلنا.'],
 } as const;
 
+const catalog = {
+  en: ['Catalogue', 'Klever Textile Catalogue', 'Explore uniforms for hotels, restaurants and culinary teams. Request a tailored quote for pricing, customization and delivery.','View details'],
+  tr: ['Katalog', 'Klever Textile Kataloğu', 'Otel, restoran ve mutfak ekipleri için üniforma koleksiyonlarını inceleyin. Fiyat, kişiselleştirme ve teslimat için projenize özel teklif alın.', 'Ürünü incele'],
+  de: ['Katalog', 'Klever Textile Katalog', 'Entdecken Sie Uniformen für Hotels, Restaurants und Küchenteams. Fragen Sie ein individuelles Angebot für Preise, Anpassungen und Lieferung an.', 'Details ansehen'],
+  es: ['Catálogo', 'Catálogo de Klever Textile', 'Descubre uniformes para hoteles, restaurantes y equipos de cocina. Solicita un presupuesto para precios, personalización y entrega.', 'Ver detalles'],
+  ru: ['Каталог', 'Каталог Klever Textile', 'Изучите коллекции униформы для отелей, ресторанов и кухонных команд. Запросите предложение с ценами, условиями персонализации и доставки.', 'Подробнее'],
+  ar: ['الكتالوج', 'كتالوج كليفر تكستايل', 'تصفح مجموعات الزي الموحد للفنادق والمطاعم وفرق المطابخ. اطلب عرض سعر مخصصًا يشمل التخصيص والتسليم.', 'عرض التفاصيل'],
+} as const;
+
 export function siteCopy(language?: string) {
   const locale = language?.toLowerCase().split('-')[0] as keyof typeof copy | undefined;
   const [collections, quote, service, catalogue, gulfCatalogue, track, navigate, social, headquarters, atelier, privacy, orderTerms, privacyNote, shipping, cart, checkout, minimumTotal, formError] = locale && Object.prototype.hasOwnProperty.call(copy, locale) ? copy[locale] : copy.en;
-  return { collections, quote, service, catalogue, gulfCatalogue, track, navigate, social, headquarters, atelier, privacy, orderTerms, privacyNote, shipping, cart, checkout, minimumTotal, formError };
+  const [catalogNav, catalogTitle, catalogIntro, viewDetails] = locale && Object.prototype.hasOwnProperty.call(catalog, locale) ? catalog[locale] : catalog.en;
+  return { catalogNav, catalogTitle, catalogIntro, viewDetails, collections, quote, service, catalogue, gulfCatalogue, track, navigate, social, headquarters, atelier, privacy, orderTerms, privacyNote, shipping, cart, checkout, minimumTotal, formError };
 }

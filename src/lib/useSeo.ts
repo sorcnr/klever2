@@ -244,7 +244,7 @@ export function useSeo(props: SeoProps) {
     }
 
     if (activeProps.type === 'shop-list') {
-      const title = formatTitle('Shop — Luxury Hospitality Uniforms & Aprons');
+      const title = formatTitle('Catalogue: Luxury Hospitality Uniforms & Aprons');
       const description =
         'Discover Klever Textile’s bespoke collection of luxury chef aprons, artisanal service attire, and premium hospitality workwear engineered for fine dining and hotels.';
       const url = `${SITE_URL}/shop`;
@@ -356,22 +356,6 @@ export function useSeo(props: SeoProps) {
           '@type': 'Brand',
           name: SITE_NAME,
         },
-        offers: {
-          '@type': 'Offer',
-          url,
-          priceCurrency: product.currency || 'TRY',
-          price: product.price,
-          availability:
-            product.inStock !== false
-              ? 'https://schema.org/InStock'
-              : 'https://schema.org/OutOfStock',
-          priceValidUntil: '2027-12-31',
-          itemCondition: 'https://schema.org/NewCondition',
-          seller: {
-            '@type': 'Organization',
-            name: SITE_NAME,
-          },
-        },
       });
 
       // --- JSON-LD: BreadcrumbList ---
@@ -380,7 +364,7 @@ export function useSeo(props: SeoProps) {
         '@type': 'BreadcrumbList',
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
-          { '@type': 'ListItem', position: 2, name: 'Shop', item: `${SITE_URL}/shop` },
+          { '@type': 'ListItem', position: 2, name: 'Catalogue', item: `${SITE_URL}/shop` },
           { '@type': 'ListItem', position: 3, name: product.title, item: url },
         ],
       });
