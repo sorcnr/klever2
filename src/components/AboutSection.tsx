@@ -1,6 +1,5 @@
 import { useTranslation } from "react-i18next";
 import burcakAvatar from '../img/burcak-avatar.jpg';
-import cagilAvatar from '../img/cagil-avatar.jpg';
 import burcuAvatar from '../img/burcu-avatar.jpg';
 
 function AboutSection() {
@@ -8,13 +7,12 @@ function AboutSection() {
 
     const team = [
         { id: 'burcak', avatar: burcakAvatar },
-        { id: 'cagil', avatar: cagilAvatar },
         { id: 'burcu', avatar: burcuAvatar }
     ];
 
     return (
-        <section className="bg-klever-primary section-padding relative overflow-hidden transition-colors duration-300" id="about">
-            <div className="container-max px-5 md:px-8 lg:px-20">
+        <section className="bg-klever-primary section-padding relative overflow-hidden transition-colors duration-300 scroll-mt-16" id="info">
+            <div id="about" className="container-max px-5 md:px-8 lg:px-20 scroll-mt-16">
                 {/* ── About Content ── */}
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-24 mb-24 lg:mb-32">
                     {/* Sticky Sidebar */}
@@ -54,7 +52,7 @@ function AboutSection() {
                         <div className="h-[1px] flex-1 bg-klever-border/10"></div>
                     </div>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-12 lg:gap-16 max-w-3xl mx-auto">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-12 lg:gap-16 max-w-3xl mx-auto">
                         {team.map((member) => (
                             <div key={member.id} className="group flex flex-col items-center text-center">
                                 {/* Avatar */}

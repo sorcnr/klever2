@@ -51,7 +51,7 @@ function RefSlider() {
     ];
 
     return (
-        <section className="bg-klever-primary section-padding border-t border-klever-border/10 transition-colors duration-300" id="ref">
+        <section className="bg-klever-primary section-padding border-t border-klever-border/10 transition-colors duration-300 scroll-mt-16" id="ref">
             <div className="container-max px-5 md:px-8 lg:px-20">
                 {/* Section Header */}
                 <div className="flex items-center gap-6 mb-16">

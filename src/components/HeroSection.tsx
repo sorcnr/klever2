@@ -1,8 +1,10 @@
+import { siteCopy } from "../lib/siteCopy";
 import { useTranslation } from "react-i18next";
-import bg from '../img/main-klever.jpg';
+import bg from '../img/masonry/masonry1.webp';
 
 function HeroSection() {
-    const { t } = useTranslation();
+    const { t, i18n } = useTranslation();
+    const copy = siteCopy(i18n.resolvedLanguage || i18n.language);
 
     return (
         <section className="relative min-h-[85vh] bg-klever-primary flex flex-col lg:flex-row overflow-hidden transition-colors duration-300" id="hero">
@@ -16,21 +18,22 @@ function HeroSection() {
                         {t("hero.head") || "Kurumsal kimliğinizi"} <br />
                         <span className="text-klever-gold-primary italic font-serif">{t("hero.head_italic") || "kumaşa taşıyoruz."}</span>
                     </h1>
-                    <p className="text-klever-text-secondary text-sm md:text-base leading-relaxed max-w-[380px] mb-12">
+                    <p className="text-klever-text-secondary text-sm md:text-base leading-relaxed max-w-[380px] mb-4">
                         {t("hero.subtext")}
                     </p>
+                    <p className="text-klever-text-primary mb-8 font-medium">{copy.service}</p>
                     <div className="flex flex-wrap gap-5">
                         <button 
                             onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
                             className="btn-primary"
                         >
-                            {t("Nav.contact")}
+                            {copy.quote}
                         </button>
                         <button 
                             onClick={() => document.getElementById('products')?.scrollIntoView({ behavior: 'smooth' })}
                             className="btn-ghost"
                         >
-                            {t("Nav.products")}
+                            {copy.collections}
                         </button>
                     </div>
                 </div>
@@ -40,7 +43,7 @@ function HeroSection() {
             <div className="flex-1 relative min-h-[40vh] lg:min-h-full overflow-hidden">
                 <img 
                     src={bg} 
-                    alt="Klever Textile Production" 
+                    alt=""
                     className="absolute inset-0 w-full h-full object-cover animate-in fade-in zoom-in-105 duration-1000"
                 />
                 {/* Overlay Gradient */}

@@ -1,3 +1,4 @@
+import { siteCopy } from "../lib/siteCopy";
 import { useRef, useState } from "react";
 import ReCAPTCHA from "react-google-recaptcha";
 import { useTranslation } from "react-i18next";
@@ -9,7 +10,15 @@ function ContactForm() {
     const [step, setStep] = useState(1);
     const [isSubmitted, setIsSubmitted] = useState(false);
     const [capActivated, setCapActivated] = useState(false);
-    const { t } = useTranslation();
+    const [sector, setSector] = useState('otel');
+    const [productType, setProductType] = useState('mix');
+    const [quantity, setQuantity] = useState(50);
+    const [message, setMessage] = useState('');
+    const [sending, setSending] = useState(false);
+    const [sendFailed, setSendFailed] = useState(false);
+    const { t, i18n } = useTranslation();
+    const copy = siteCopy(i18n.resolvedLanguage || i18n.language);
+    const productOptions = ['mix', 'uniform', 'textile', 'custom'];
     const { theme } = useTheme();
     const form = useRef<HTMLFormElement>(null);
 
@@ -29,23 +38,28 @@ function ContactForm() {
         { id: 'health', label: t("sectors_home.items.health.title"), desc: t("sectors_home.items.health.desc") }
     ];
 
-    const sendEmail = (e: React.FormEvent) => {
+    const sendEmail = async (e: React.FormEvent) => {
         e.preventDefault();
-        if (form.current && capActivated) {
-            emailjs.sendForm(
+        if (step !== 4 || !form.current || !capActivated || sending) return;
+        setSending(true);
+        setSendFailed(false);
+        try {
+            await emailjs.sendForm(
                 import.meta.env.VITE_EMAILJS_SERVICE_ID,
                 import.meta.env.VITE_EMAILJS_TEMP_ID,
                 form.current,
                 import.meta.env.VITE_EMAILJS_API_KEY
-            ).then(() => {
-                setIsSubmitted(true);
-                form.current?.reset();
-            });
+            );
+            setIsSubmitted(true);
+        } catch {
+            setSendFailed(true);
+        } finally {
+            setSending(false);
         }
     };
 
     return (
-        <section className="bg-klever-primary section-padding border-t border-klever-border/10 transition-colors duration-300" id="contact">
+        <section className="bg-klever-primary section-padding border-t border-klever-border/10 transition-colors duration-300 scroll-mt-16" id="contact">
             <div className="container-max max-w-[640px] mx-auto animate-in fade-in duration-700">
                 {/* Step Indicator */}
                 <div className="flex items-center justify-between mb-16 relative">
@@ -73,8 +87,8 @@ function ContactForm() {
                                 <div className="grid grid-cols-2 gap-3">
                                     {sectors.map((sec) => (
                                         <label key={sec.id} className="cursor-pointer">
-                                            <input type="radio" name="sector" value={sec.id} className="peer hidden" defaultChecked={sec.id === 'otel'} />
-                                            <div className="p-5 border border-klever-border/15 bg-klever-surface peer-checked:border-klever-gold-primary transition-all hover:border-klever-gold-primary/50">
+                                            <input type="radio" name="sector" value={sec.id} className="peer sr-only" checked={sector === sec.id} onChange={() => setSector(sec.id)} />
+                                            <div className="p-5 border border-klever-border/15 bg-klever-surface peer-checked:border-klever-gold-primary peer-focus-visible:ring-2 peer-focus-visible:ring-klever-gold-primary transition-all hover:border-klever-gold-primary/50">
                                                 <span className="text-[13px] font-medium text-klever-text-primary block mb-1">{sec.label}</span>
                                                 <span className="text-[10px] text-klever-text-muted uppercase tracking-widest">{sec.desc}</span>
                                             </div>
@@ -88,11 +102,8 @@ function ContactForm() {
                         {step === 2 && (
                             <div className="animate-in fade-in slide-in-from-right-4 duration-300">
                                 <h2 className="text-xl font-serif text-klever-text-primary mb-8 border-l-2 border-klever-gold-primary pl-4">{t("form_wizard.questions.product")}</h2>
-                                <select className="w-full bg-klever-surface border border-klever-border/15 text-klever-text-primary p-4 text-sm outline-none focus:border-klever-gold-primary" name="product_type">
-                                    <option>{t("form_wizard.options.mix")}</option>
-                                    <option>{t("form_wizard.options.uniform")}</option>
-                                    <option>{t("form_wizard.options.textile")}</option>
-                                    <option>{t("form_wizard.options.custom")}</option>
+                                <select className="w-full bg-klever-surface border border-klever-border/15 text-klever-text-primary p-4 text-sm outline-none focus:border-klever-gold-primary" aria-label={t("form_wizard.questions.product")} value={productType} onChange={(e) => setProductType(e.target.value)}>
+                                    {productOptions.map((option) => <option key={option} value={option}>{t(`form_wizard.options.${option}`)}</option>)}
                                 </select>
                             </div>
                         )}
@@ -102,11 +113,13 @@ function ContactForm() {
                             <div className="animate-in fade-in slide-in-from-right-4 duration-300 space-y-6">
                                 <h2 className="text-xl font-serif text-klever-text-primary mb-8 border-l-2 border-klever-gold-primary pl-4">{t("form_wizard.questions.details")}</h2>
                                 <div>
-                                    <label className="text-[10px] uppercase tracking-widest text-klever-text-disabled block mb-3">{t("form_wizard.placeholders.quantity")}</label>
-                                    <input type="range" min="50" max="5000" step="50" className="w-full accent-klever-gold-primary" name="quantity" />
+                                    <label htmlFor="quote-quantity" className="text-[10px] uppercase tracking-widest text-klever-text-disabled block mb-3">{t("form_wizard.placeholders.quantity")}: {quantity}</label>
+                                    <input id="quote-quantity" type="range" min="50" max="5000" step="50" className="w-full accent-klever-gold-primary" value={quantity} onChange={(e) => setQuantity(Number(e.target.value))} />
                                 </div>
                                 <textarea 
-                                    name="message" 
+                                    value={message}
+                                    onChange={(e) => setMessage(e.target.value)}
+                                    aria-label={t("form_wizard.placeholders.note")}
                                     placeholder={t("form_wizard.placeholders.note")} 
                                     className="w-full h-32 bg-klever-surface border border-klever-border/15 text-klever-text-primary p-4 text-sm outline-none focus:border-klever-gold-primary resize-none"
                                 ></textarea>
@@ -117,10 +130,19 @@ function ContactForm() {
                         {step === 4 && (
                             <div className="animate-in fade-in slide-in-from-right-4 duration-300 space-y-4">
                                 <h2 className="text-xl font-serif text-klever-text-primary mb-8 border-l-2 border-klever-gold-primary pl-4">{t("form_wizard.questions.contact")}</h2>
-                                <input type="text" name="user_name" placeholder={t("form_wizard.placeholders.name")} required className="w-full bg-klever-surface border border-klever-border/15 text-klever-text-primary p-4 text-sm outline-none focus:border-klever-gold-primary" />
-                                <input type="email" name="user_email" placeholder={t("form_wizard.placeholders.email")} required className="w-full bg-klever-surface border border-klever-border/15 text-klever-text-primary p-4 text-sm outline-none focus:border-klever-gold-primary" />
+                                <input type="hidden" name="sector" value={sector} />
+                                <input type="hidden" name="product_type" value={t(`form_wizard.options.${productType}`)} />
+                                <input type="hidden" name="quantity" value={quantity} />
+                                <input type="hidden" name="message" value={message} />
+                                <input type="text" name="user_name" aria-label={t("form_wizard.placeholders.name")} autoComplete="name" placeholder={t("form_wizard.placeholders.name")} required className="w-full bg-klever-surface border border-klever-border/15 text-klever-text-primary p-4 text-sm outline-none focus:border-klever-gold-primary" />
+                                <input type="email" name="user_email" aria-label={t("form_wizard.placeholders.email")} autoComplete="email" placeholder={t("form_wizard.placeholders.email")} required className="w-full bg-klever-surface border border-klever-border/15 text-klever-text-primary p-4 text-sm outline-none focus:border-klever-gold-primary" />
+                                <p className="text-xs leading-relaxed text-klever-text-secondary">
+                                    {copy.privacyNote}{' '}
+                                    <a href="mailto:info@klevertextile.com?subject=Privacy%20enquiry" className="underline underline-offset-2">{copy.privacy}</a>
+                                </p>
+                                {sendFailed && <p role="alert" className="text-sm text-klever-text-primary">{copy.formError}{' '}<a href="mailto:info@klevertextile.com" className="underline">info@klevertextile.com</a></p>}
                                 <div className="py-4">
-                                    <ReCAPTCHA key={theme} sitekey={siteKey} onChange={() => setCapActivated(true)} theme={theme === 'light' ? 'light' : 'dark'} />
+                                    <ReCAPTCHA key={theme} sitekey={siteKey} onChange={(token) => setCapActivated(Boolean(token))} onExpired={() => setCapActivated(false)} onErrored={() => setCapActivated(false)} theme={theme === 'light' ? 'light' : 'dark'} />
                                 </div>
                             </div>
                         )}
@@ -128,7 +150,7 @@ function ContactForm() {
                         {/* Navigation Buttons */}
                         <div className="mt-12 flex justify-between items-center pt-8 border-t border-klever-border/10">
                             {step > 1 ? (
-                                <button type="button" onClick={() => setStep(s => s - 1)} className="text-klever-text-muted text-[11px] uppercase tracking-widest hover:text-klever-text-primary">
+                                <button type="button" disabled={sending} onClick={() => { setCapActivated(false); setStep(s => s - 1); }} className="text-klever-text-muted text-[11px] uppercase tracking-widest hover:text-klever-text-primary">
                                     {t("form_wizard.btns.back")}
                                 </button>
                             ) : <div></div>}
@@ -138,7 +160,7 @@ function ContactForm() {
                                     {t("form_wizard.btns.next")}
                                 </button>
                             ) : (
-                                <button type="submit" className="btn-primary" disabled={!capActivated}>
+                                <button type="submit" className="btn-primary" disabled={!capActivated || sending} aria-busy={sending}>
                                     {t("form_wizard.btns.submit")}
                                 </button>
                             )}

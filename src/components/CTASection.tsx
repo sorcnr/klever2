@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 
 function CTASection() {
-    const { t } = useTranslation();
+    const { t, i18n } = useTranslation();
 
     const scrollToContact = () => {
         document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
@@ -17,7 +17,7 @@ function CTASection() {
             <div className="container-max relative z-10 px-5 md:px-8 lg:px-20">
                 {/* Eyebrow */}
                 <span className="inline-block text-[10px] md:text-[11px] uppercase tracking-[0.2em] text-klever-text-dark/60 mb-8 font-medium">
-                    {t("cta_home.eyebrow")}
+                    {(i18n.resolvedLanguage || i18n.language || "en").startsWith("en") ? "Bespoke Projects" : t("cta_home.eyebrow")}
                 </span>
 
                 {/* Combined Typography Heading */}
