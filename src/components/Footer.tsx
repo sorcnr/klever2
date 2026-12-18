@@ -26,8 +26,8 @@ function Footer() {
                                 Meriç Mah. 5745/1 Sok. NO:16/1 Bornova / İzmir / Türkiye
                             </p>
                             <div className="pt-4 flex flex-col gap-2 border-t border-klever-border/10">
-                                <a href='tel:+905332533204' className="hover:text-klever-gold-primary transition-colors flex items-center gap-2">
-                                    +90 533 253 32 04
+                                <a href='tel:+905396193582' className="hover:text-klever-gold-primary transition-colors flex items-center gap-2">
+                                    +90 539 619 35 82
                                 </a>
                                 <a href='mailto:info@klevertextile.com' className="hover:text-klever-gold-primary transition-colors flex items-center gap-2">
                                     info@klevertextile.com
