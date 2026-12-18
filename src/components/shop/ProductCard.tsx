@@ -1,3 +1,4 @@
+import { siteCopy } from "../../lib/siteCopy";
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { SparklesIcon } from '@heroicons/react/24/outline';
@@ -170,6 +171,13 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
             </div>
 
             {/* Minimum Order Quantity (High contrast, clearly visible) */}
+            {(product.minOrder || 1) > 1 && (
+              <span className="block text-xs font-medium text-klever-text-primary mt-1">
+                {siteCopy(i18n.resolvedLanguage || i18n.language).minimumTotal}: {isTr
+                  ? `${(product.price * (product.minOrder || 1)).toLocaleString("tr-TR")} ₺`
+                  : `$${(usdPrice * (product.minOrder || 1)).toLocaleString("en-US")}`}
+              </span>
+            )}
             <span className="block text-[11px] font-mono text-klever-text-secondary dark:text-neutral-300 font-medium mt-0.5">
               {(product.minOrder || 1) > 1
                 ? t('shop.product.minOrder', { count: product.minOrder || 10 })
