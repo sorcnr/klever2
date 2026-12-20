@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { client, urlFor } from '../../lib/sanity';
+import { localJournalPosts, mergeJournalPosts } from '../../lib/localJournal';
 import { useSeo } from '../../lib/useSeo';
 
 interface Post {
@@ -10,7 +11,7 @@ interface Post {
   title: string;
   slug: { current: string };
   publishedAt: string;
-  mainImage: Parameters<typeof urlFor>[0];
+  mainImage: Parameters<typeof urlFor>[0] | null;
   seo?: { metaDescription?: string };
   authorName?: string;
   categories?: { title: string }[];
@@ -21,7 +22,7 @@ export default function BlogIndex() {
   const { i18n } = useTranslation();
   const isTr = i18n.language === 'tr';
 
-  const [posts, setPosts] = useState<Post[]>([]);
+  const [posts, setPosts] = useState<Post[]>(localJournalPosts);
   const [loading, setLoading] = useState(true);
   const [selectedCategory, setSelectedCategory] = useState('All');
 
@@ -45,7 +46,7 @@ export default function BlogIndex() {
       )
       .then((data) => {
         if (!isMounted) return;
-        setPosts(data || []);
+        setPosts(mergeJournalPosts(data || []));
         setLoading(false);
       })
       .catch((err) => {

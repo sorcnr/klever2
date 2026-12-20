@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { client, urlFor } from '../../lib/sanity';
+import { localJournalPosts } from '../../lib/localJournal';
 import { useSeo } from '../../lib/useSeo';
 import { PortableText, PortableTextComponents } from '@portabletext/react';
 import ReadingProgress from '../../components/ReadingProgress';
@@ -9,7 +10,7 @@ import ReadingProgress from '../../components/ReadingProgress';
 interface Post {
   _id: string;
   title: string;
-  mainImage: Parameters<typeof urlFor>[0];
+  mainImage: Parameters<typeof urlFor>[0] | null;
   body: Array<Record<string, unknown>>;
   publishedAt: string;
   _updatedAt?: string;
@@ -127,14 +128,15 @@ export default function BlogPost() {
   const { i18n } = useTranslation();
   const isTr = i18n.language === 'tr';
 
-  const [post, setPost] = useState<Post | null>(null);
+  const localPost = localJournalPosts.find((item) => item.slug.current === slug);
+  const [post, setPost] = useState<Post | null>(localPost ?? null);
   const [relatedPosts, setRelatedPosts] = useState<Post[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(!localPost);
   const [copied, setCopied] = useState(false);
 
   // SEO hook — generates metadata for each post dynamically
   useSeo(
-    post && slug
+    post && post.slug.current === slug
       ? {
           type: 'blog-post',
           title: post.seo?.metaTitle || post.title,
@@ -143,17 +145,18 @@ export default function BlogPost() {
           slug,
           publishedAt: post.publishedAt,
           updatedAt: post._updatedAt,
-          mainImage: post.seo?.ogImage ?? post.mainImage,
+          mainImage: post.seo?.ogImage ?? post.mainImage ?? undefined,
           authorName: post.authorName,
           categories: post.categories,
         }
-      : { type: 'blog-list' }
+      : loading ? null : { type: 'blog-list' }
   );
 
   useEffect(() => {
     if (!slug) return;
     let isMounted = true;
-    setLoading(true);
+    setPost(localPost ?? null);
+    setLoading(!localPost);
 
     client
       .fetch<Post>(
@@ -174,11 +177,12 @@ export default function BlogPost() {
       )
       .then((data) => {
         if (!isMounted) return;
-        setPost(data);
+        const activePost = data ?? localPost;
+        setPost(activePost ?? null);
         setLoading(false);
 
         // Fetch related posts matching current categories
-        const currentCategories = data?.categories?.map((c) => c.title) || [];
+        const currentCategories = activePost?.categories?.map((c) => c.title) || [];
         if (currentCategories.length > 0) {
           client
             .fetch<Post[]>(
@@ -233,7 +237,7 @@ export default function BlogPost() {
     return () => {
       isMounted = false;
     };
-  }, [slug]);
+  }, [slug, localPost]);
 
   // Extract Table of Contents from h2 headers in body
   const toc =
