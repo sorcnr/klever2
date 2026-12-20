@@ -1,3 +1,4 @@
+import localJournalPosts from '../src/lib/localJournalPosts.json' with { type: 'json' };
 const BASE_URL = 'https://www.klevertextile.com';
 const SANITY_PROJECT_ID = 'bsdd39m4';
 const SANITY_DATASET = 'production';
@@ -33,6 +34,11 @@ export default async function handler(_req, res) {
     } catch (err) {
       console.error('[Sitemap API] Error fetching from Sanity:', err);
     }
+
+    const existingPostSlugs = new Set(dynamicItems.filter((item) => item._type === 'post').map((item) => item.slug));
+    dynamicItems.push(...localJournalPosts
+      .filter((item) => /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(item.slug) && !existingPostSlugs.has(item.slug))
+      .map((item) => ({ _type: 'post', slug: item.slug, publishedAt: item.publishedAt })));
 
     const xmlUrls = [];
 

@@ -88,11 +88,12 @@ function formatTitle(title: string): string {
   return `${trimmed} — ${SITE_NAME}`;
 }
 
-export function useSeo(props: SeoProps) {
+export function useSeo(props: SeoProps | null) {
   const serialized = JSON.stringify(props);
 
   useEffect(() => {
-    const activeProps = JSON.parse(serialized) as SeoProps;
+    const activeProps = JSON.parse(serialized) as SeoProps | null;
+    if (!activeProps) return;
 
     if (activeProps.type === 'blog-list') {
       const title = formatTitle('Blog');
