@@ -1,3 +1,4 @@
+import localJournalPosts from '../src/lib/localJournalPosts.json' with { type: 'json' };
 import fs from 'fs/promises';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -43,6 +44,11 @@ async function generateSitemap() {
   } catch (err) {
     console.error('⚠️ Could not fetch from Sanity during build, using fallback:', err.message);
   }
+
+  const existingPostSlugs = new Set(dynamicItems.filter((item) => item._type === 'post').map((item) => item.slug));
+  dynamicItems.push(...localJournalPosts
+    .filter((item) => /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(item.slug) && !existingPostSlugs.has(item.slug))
+    .map((item) => ({ _type: 'post', slug: item.slug, publishedAt: item.publishedAt })));
 
   const xmlUrls = [];
 
