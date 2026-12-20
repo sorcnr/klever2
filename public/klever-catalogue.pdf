@@ -76246,3 +76246,40 @@ trailer
 startxref
 19343928
 %%EOF
+
+3 0 obj
+<</Type/Metadata/Subtype/XML/Length 950>>
+stream
+<rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:ns2="http://ns.adobe.com/pdf/1.3/" xmlns:ns3="http://ns.adobe.com/xap/1.0/" xmlns:ns4="http://www.aiim.org/pdfua/ns/id/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+  <rdf:Description rdf:about="" dc:language="tr-TR" dc:format="application/pdf" ns2:Producer="Canva" ns2:Keywords="DAHP1E7COh8,BAEsbLEwZys" ns2:Trapped="False" ns3:CreatorTool="Canva" ns3:CreateDate="2026-07-19T13:24:09.457Z" ns3:ModifyDate="2026-07-19T13:24:09.457Z" ns3:MetadataDate="2026-07-19T13:24:09.457Z" ns4:part="1">
+    <dc:title>
+      <rdf:Alt>
+        <rdf:li xml:lang="x-default">Klever Textile | Hospitality Uniform Catalogue</rdf:li>
+        <rdf:li xml:lang="tr-TR">Klever Textile | Hospitality Uniform Catalogue</rdf:li>
+      </rdf:Alt>
+    </dc:title>
+    <dc:creator>
+      <rdf:Seq>
+        <rdf:li>Çağıl Çınar</rdf:li>
+      </rdf:Seq>
+    </dc:creator>
+  </rdf:Description>
+</rdf:RDF>
+endstream
+endobj
+
+9 0 obj
+<</Title(Klever Textile | Hospitality Uniform Catalogue)/Creator(Canva)/Producer(Canva)/CreationDate(D:20260719132409+00'00')/ModDate(D:20260719132409+00'00')/Keywords(DAHP1E7COh8,BAEsbLEwZys)/Author<FEFF00C70061011F0131006C002000C70131006E00610072>/Trapped null/containsAiGeneratedContent(Yes)/Subject null>>
+endobj
+
+xref
+3 1
+0019348875 00000 n 
+9 1
+0019349901 00000 n 
+
+trailer
+<</Size 238/Info 9 0 R/Root 1 0 R/ID[<0D981ACDC9D866BE5407028A7C75B08276690F1499503132C24F7344CB29832B><7CB6C877BE4807F4886AC6E1B972486C>]/Prev 19343928>>
+startxref
+19350227
+%%EOF
